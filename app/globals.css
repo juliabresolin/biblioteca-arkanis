@@ -1,3 +1,20 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes shooting {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(500px) translateY(-500px);
+    opacity: 0;
+  }
+  }
+  
+  .animate-shooting {
+  animation: shooting 10s forwards;
+  }
