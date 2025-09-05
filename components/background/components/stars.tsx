@@ -16,7 +16,7 @@ export function Stars() {
       return (
         <div
           key={index}
-          className="w-[1px] h-[1px] dark:size-px bg-neutral-50 rounded-full absolute top-1/2 left-1/2"
+          className="size-px dark:size-px bg-neutral-50 rounded-full absolute top-1/2 left-1/2"
           style={{
             top: `${top}%`,
             left: `${left}%`,

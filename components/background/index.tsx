@@ -24,7 +24,7 @@ export function Background() {
       ></div>
       <div
         ref={ref}
-        className="w-[500px] h-[500px] bg-cyan-300 dark:bg-cyan-400 rounded-full -mb-80 dark:-mb-400 -ml-40 opacity-90 dark:opacity-40"
+        className="w-[500px] h-[500px] bg-cyan-300 dark:bg-cyan-400 rounded-full -mb-80 dark:-mb-300 -ml-40 opacity-90 dark:opacity-40"
         style={{ filter: 'blur(100px)' }}
       ></div>
 
