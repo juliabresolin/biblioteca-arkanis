@@ -10,6 +10,7 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 import { Pacifico } from 'next/font/google'
 import { useTheme } from 'next-themes'
+import { useState } from 'react'
 
 const pacifico = Pacifico({
   subsets: ['latin'],
@@ -29,7 +30,7 @@ const Background = () => {
       xmlns="http://www.w3.org/2000/svg"
       className="absolute inset-0 -z-1"
     >
-      <g clip-path="url(#clip0_2664_38)">
+      <g clipPath="url(#clip0_2664_38)">
         <path
           d="M126.304 0V4.662H4.93043V176.508H0V0H126.304Z"
           fill={bookColor}
@@ -273,7 +274,7 @@ export const LogoArkanis = () => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <g clip-path="url(#clip0_2656_56)">
+      <g clipPath="url(#clip0_2656_56)">
         <path
           d="M94.1114 58.1967L92.9442 58.1866L85.8774 52.5501C84.8712 51.509 84.6752 50.6366 84.8881 49.1644C85.4966 44.9498 85.8729 40.5532 86.2402 36.2537C86.6672 31.2662 86.8126 26.0094 87.3523 21.1079C87.4954 19.8055 87.3804 18.5555 88.5207 17.7914C89.893 16.8721 92.5476 16.0746 94.1464 15.3954C94.8258 15.1072 95.8421 13.7891 96.7817 14.886C96.4347 16.1505 96.5384 17.6027 96.3513 18.8694C96.3018 19.2067 95.8905 19.4983 95.9299 19.7384C95.9761 20.021 96.6353 20.2902 96.7603 20.7047C96.9181 21.223 96.4854 25.4141 96.3491 26.2206C96.2781 26.6417 95.779 26.9377 95.9097 27.4538L104.609 19.2503C104.916 19.181 105.148 19.3039 105.406 19.4402C106.557 20.049 108.524 23.3855 110.069 24.0479C110.109 24.4568 110.131 24.841 109.938 25.2253C109.663 25.7726 107.249 27.5912 106.954 28.5149C106.768 28.9193 107.534 29.3784 107.356 29.67C107.344 29.6901 107.052 29.661 106.921 29.8431C104.884 32.6513 102.029 35.1222 100.253 37.8768C100.081 38.1449 99.6143 38.2834 99.5095 38.709L106.923 45.7183L107.362 45.5798C107.585 44.3857 108.203 43.3078 108.647 42.193C111.142 35.9253 113.479 28.6144 116.201 22.2975C117.696 18.8292 117.436 20.2065 120.083 18.446C120.785 17.9791 120.493 17.4831 120.767 17.186C121.195 16.7213 124.995 15.678 125.846 15.4088C126.049 15.3451 126.015 15.0234 126.172 14.9866C126.595 14.8883 127.141 15.0268 127.591 14.9799C127.639 15.5909 127.502 16.2656 127.601 16.8632C128.537 22.5355 127.689 28.4781 128.5 34.2386C128.642 35.2473 128.258 40.7933 128.49 41.0436C129.233 40.6213 129.53 41.2301 130.162 41.2804C131.021 41.3485 132.065 41.1419 132.882 41.2558C133.586 41.3541 134.142 41.9662 135.004 41.7127V23.5576C135.004 23.5341 134.914 23.3978 134.904 23.2023C134.897 23.0784 135.142 22.8628 135.137 22.6773C135.086 21.9792 132.175 17.9758 131.539 17.0877C131.24 16.6711 130.597 16.5895 130.724 15.9941C130.877 15.2792 131.251 15.3563 131.844 15.5496C133.204 15.9919 135.398 17.0665 136.843 17.6809C138.326 18.3109 140.391 19.1051 142.011 19.9518C143.591 20.7773 143.03 21.3045 143.561 22.6092C143.991 23.667 145.1 25.3616 145.326 26.6908C145.481 27.5945 145.188 28.4714 145.468 29.4454C145.561 29.7671 147.396 33.3394 147.574 33.5349C147.933 33.9303 148.591 33.8756 149.022 34.1671C150.371 35.0786 151.847 40.1343 153.203 41.4904C152.954 38.4889 153.547 34.958 153.205 32.0224C153.085 30.9825 152.427 30.3893 152.306 29.3494C151.967 26.4306 152.34 23.1443 152.096 20.2053C152.037 19.505 152.102 18.7979 152.081 18.0986C153.404 17.9657 154.614 18.866 155.79 19.4346C156.129 19.5988 157.175 19.8501 157.224 19.906C157.405 20.1104 157.017 21.1939 157.458 21.7926C157.742 22.1791 159.876 23.0683 159.951 23.3799C160.019 25.3169 159.403 27.0885 161.275 28.3016C161.848 42.4063 161.347 56.6395 161.528 70.7923L161.066 72.6768C159.788 72.5427 159.96 71.5229 159.467 70.6404C154.592 61.9298 149.111 52.9053 144.369 44.3377C144.086 43.8272 144.135 42.9637 143.543 43.0497V63.9896C142.602 64.251 142.612 63.5562 142.095 63.1898C139.775 61.5455 137.449 59.8644 135.238 58.037C135.153 54.7428 134.547 51.4934 134.779 48.1736H129.836C130.025 49.9362 129.585 52.1681 129.825 53.866C130.24 56.8049 129.912 59.5092 130.274 62.1085C130.367 62.7676 130.789 63.0167 130.76 63.8824C130.712 65.358 129.606 65.3479 129.427 65.9243C129.291 66.3644 129.307 68.8945 129.376 69.4575C129.538 70.7443 130.734 71.009 130.734 71.1196V78.4708C130.057 78.8875 129.432 78.7009 128.658 78.4529C128.464 78.3904 128.519 78.1178 128.322 78.0329C128.131 77.9514 127.755 78.0821 127.421 77.957C127.196 77.8743 126.57 76.6121 126.049 76.2702C125.386 75.8346 124.111 75.2906 123.319 75.3498V74.0127L121.971 74.0138V69.1134C121.971 69.052 121.13 68.9135 121.058 68.3416C120.808 66.3823 121.262 63.9572 121.203 61.9655C121.348 61.3903 119.725 60.4821 119.725 60.3135V48.1725H115.343C114.889 48.5232 114.72 49.0583 114.479 49.543C112.949 52.6272 111.959 57.0629 110.332 59.9091C110.151 60.2241 109.986 60.6117 109.546 60.5938L94.1092 47.2799V58.1956L94.1114 58.1967ZM120.177 41.7115V35.6963C119.556 35.8449 119.851 36.5442 119.71 36.8625C119.18 38.0566 118.819 38.843 118.363 40.2058C118.294 40.4113 117.545 40.7878 117.93 41.7127H120.178L120.177 41.7115Z"
           fill={colorLogo}
@@ -314,55 +315,69 @@ export const LogoArkanis = () => {
 }
 
 export default function Home() {
+  const [wasScrolled, setWasScrolled] = useState(false)
   const posts = allPosts.sort((a, b) => a.title.localeCompare(b.title))
 
   return (
-    <Swiper
-      className=""
-      modules={[Mousewheel]}
-      slidesPerView={'auto'}
-      spaceBetween={32}
-      mousewheel
-    >
-      {posts.map((post) => {
-        const { title, _id, description, author, slug } = post
-        const authorLabel = `Por: ${author}`
+    <div className="w-full! flex flex-col gap-8">
+      <Swiper
+        className="w-full"
+        modules={[Mousewheel]}
+        slidesPerView={'auto'}
+        spaceBetween={32}
+        mousewheel
+        onSlideChange={() => {
+          if (wasScrolled) setWasScrolled(false)
+        }}
+        onReachEnd={() => {
+          setWasScrolled(true)
+        }}
+      >
+        {posts.map((post) => {
+          const { title, _id, description, author, slug } = post
+          const authorLabel = `Por: ${author}`
 
-        return (
-          <SwiperSlide
-            key={_id}
-            className="relative flex! max-w-[260px] min-h-[360px] p-10 transition-all hover:bg-current/5"
-          >
-            <Background />
-
-            <Link
-              href={slug}
-              className="flex flex-col items-center justify-center flex-1"
+          return (
+            <SwiperSlide
+              key={_id}
+              className="relative flex! max-w-[260px] min-h-[360px] p-10 transition-all hover:bg-current/5"
             >
-              <LogoArkanis />
+              <Background />
 
-              <div className="flex-1 flex items-center justify-center flex-col gap-8">
-                <strong
-                  className={`${pacifico.className} text-2xl text-center text-neutral-600 dark:text-neutral-50`}
-                >
-                  {title}
-                </strong>
-                <span
-                  className={`${pacifico.className} text-lg text-neutral-600 dark:text-neutral-50`}
-                >
-                  {description}
-                </span>
-              </div>
-
-              <small
-                className={`${pacifico.className} text-base text-neutral-600 dark:text-neutral-50`}
+              <Link
+                href={slug}
+                className="flex flex-col items-center justify-center flex-1"
               >
-                {author && authorLabel}
-              </small>
-            </Link>
-          </SwiperSlide>
-        )
-      })}
-    </Swiper>
+                <LogoArkanis />
+
+                <div className="flex-1 flex items-center justify-center flex-col gap-8">
+                  <strong
+                    className={`${pacifico.className} text-2xl text-center text-neutral-600 dark:text-neutral-50`}
+                  >
+                    {title}
+                  </strong>
+                  <span
+                    className={`${pacifico.className} text-lg text-neutral-600 dark:text-neutral-50`}
+                  >
+                    {description}
+                  </span>
+                </div>
+
+                <small
+                  className={`${pacifico.className} text-base text-neutral-600 dark:text-neutral-50`}
+                >
+                  {author && authorLabel}
+                </small>
+              </Link>
+            </SwiperSlide>
+          )
+        })}
+      </Swiper>
+      <small
+        className={`italic ml-[30%] opacity-40 animate-bounce transition-all ${wasScrolled ? 'invisible' : 'visible'}`}
+      >
+        Utilize o scroll para visualizar mais ⇢
+      </small>
+    </div>
   )
 }

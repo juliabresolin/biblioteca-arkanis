@@ -3,10 +3,20 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {}
+@theme {
+  --animate-bounce: bounce 1s ease-in-out infinite;
 
-
-/* background */
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateX(-0.2%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+    50% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+}
 @keyframes shooting {
   0% {
     opacity: 0.5;
@@ -22,53 +32,9 @@
   }
 }
 
+
+
 .animate-shooting {
   animation: shooting 10s forwards;
 }
 
-/* @utility shelf {
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  height: 16px;
-  background: white;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.3;
-
-  &::after, &::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 24px;
-    background: white;
-    border-radius: 8px;
-    margin-top: 16px;
-  }
-
-  &::after {
-     transform: translateX(80px);
-  }
-
-    &::before {
-     transform: translateX(-80px);
-  }
-}
-
-@utility bg-book-01 {
-  background-image: url("/book-01.svg");
-}
-
-@utility bg-book-02 {
-  background-image: url("/book-02.svg");
-}
-
-@utility bg-book-03 {
-  background-image: url("/book-03.svg");
-}
-
-@utility bg-book-04 {
-  background-image: url("/book-04.svg");
-} */
