@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { useAnimationFrame } from 'motion/react'
 import { Stars } from './components/stars'
+import { Binary } from './components/binary'
 
 export function Background() {
   const ref = useRef<HTMLDivElement>(null)
@@ -16,7 +17,7 @@ export function Background() {
   })
 
   return (
-    <div className="-z-0 absolute w-full flex flex-col justify-between h-full overflow-hidden">
+    <div className="-z-0 fixed w-full flex flex-col justify-between h-full overflow-hidden">
       <div
         ref={ref}
         className="w-[500px] h-[500px] bg-pink-500 rounded-full -mt-80 -ml-40 opacity-80 dark:opacity-40"
@@ -24,13 +25,13 @@ export function Background() {
       ></div>
       <div
         ref={ref}
-        className="w-[500px] h-[500px] bg-cyan-300 dark:bg-cyan-400 rounded-full -mb-80 dark:-mb-300 -ml-40 opacity-90 dark:opacity-40"
+        className="w-[500px] h-[500px] bg-cyan-300 dark:bg-cyan-400 rounded-full -mb-200 dark:-mb-300 -ml-40 opacity-90 dark:opacity-40"
         style={{ filter: 'blur(100px)' }}
       ></div>
 
-      {<Stars />}
+      <Stars />
 
-      {/* <Binary /> */}
+      <Binary />
     </div>
   )
 }

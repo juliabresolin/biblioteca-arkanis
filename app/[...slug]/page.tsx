@@ -1,8 +1,8 @@
-import { notFound } from "next/navigation"
-import { Metadata } from "next"
-import { allPages } from "contentlayer/generated"
+import { notFound } from 'next/navigation'
+import { Metadata } from 'next'
+import { allPages } from 'contentlayer/generated'
 
-import { Mdx } from "@/components/mdx-components"
+import { Mdx } from '@/components/mdx-components'
 
 interface PageProps {
   params: {
@@ -10,13 +10,11 @@ interface PageProps {
   }
 }
 
-async function getPageFromParams(params: PageProps["params"]) {
-  const slug = params?.slug?.join("/")
+async function getPageFromParams(params: PageProps['params']) {
+  const slug = params?.slug?.join('/')
   const page = allPages.find((page) => page.slugAsParams === slug)
 
-  if (!page) {
-    null
-  }
+  if (!page) return null
 
   return page
 }
@@ -36,10 +34,25 @@ export async function generateMetadata({
   }
 }
 
-export async function generateStaticParams(): Promise<PageProps["params"][]> {
+export async function generateStaticParams(): Promise<PageProps['params'][]> {
   return allPages.map((page) => ({
-    slug: page.slugAsParams.split("/"),
+    slug: page.slugAsParams.split('/'),
   }))
+}
+
+const Corners = () => {
+  return (
+    <>
+      <div className="absolute top-0 left-0">
+        <div className="w-10 h-[1px] bg-neutral-400 dark:bg-neutral-50"></div>
+        <div className="w-[1px] h-10 bg-neutral-400 dark:bg-neutral-50"></div>
+      </div>
+      <div className="absolute right-0 bottom-0 rotate-180">
+        <div className="w-10 h-[1px] bg-neutral-400 dark:bg-neutral-50"></div>
+        <div className="w-[1px] h-10 bg-neutral-400 dark:bg-neutral-50"></div>
+      </div>
+    </>
+  )
 }
 
 export default async function PagePage({ params }: PageProps) {
@@ -50,11 +63,14 @@ export default async function PagePage({ params }: PageProps) {
   }
 
   return (
-    <article className="py-6 prose dark:prose-invert">
-      <h1>{page.title}</h1>
-      {page.description && <p className="text-xl">{page.description}</p>}
-      <hr />
-      <Mdx code={page.body.code} />
+    <article className="w-full flex justify-center h-fit m-auto">
+      <div className="w-[600px] h-auto text-center p-16 z-10 relative flex flex-col gap-12">
+        <Corners />
+        <h2 className="text-3xl text-neutral-700 dark:text-neutral-50 font-bold underline underline-offset-4">
+          {page.title}
+        </h2>
+        <Mdx code={page.body.code} />
+      </div>
     </article>
   )
 }
