@@ -5,7 +5,6 @@ import {
   RiArrowLeftWideLine,
   RiBug2Line,
   RiInformation2Line,
-  RiSearch2Line,
 } from 'react-icons/ri'
 
 import { usePathname, useRouter } from 'next/navigation'
@@ -19,16 +18,6 @@ export function Navbar() {
   const isHome = pathname === '/'
 
   const links = [
-    {
-      id: 'search',
-      icon: (
-        <RiSearch2Line
-          size={24}
-          className="text-neutral-900 dark:text-neutral-100"
-        />
-      ),
-      path: '',
-    },
     {
       id: 'info',
       icon: (
