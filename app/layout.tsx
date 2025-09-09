@@ -23,7 +23,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ptBR" suppressHydrationWarning>
       <body
-        className={`flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${inter.className}`}
+        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${inter.className}`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Background />

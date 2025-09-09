@@ -68,7 +68,7 @@ export function Navbar() {
         {!isHome && (
           <a
             onClick={() => push('/')}
-            className="items-center text-neutral-800 dark:text-neutral-100 hidden md:flex gap-1 transition-all underline-offset-6 cursor-pointer hover:underline"
+            className="items-center text-neutral-600 dark:text-neutral-100 hidden md:flex gap-1 transition-all underline-offset-6 cursor-pointer hover:underline"
           >
             <RiArrowLeftWideLine size={16} />
             Voltar para o início

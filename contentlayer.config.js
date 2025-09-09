@@ -30,7 +30,7 @@ export const Page = defineDocumentType(() => ({
 
 export const Post = defineDocumentType(() => ({
   name: 'Post',
-  filePathPattern: `posts/**/*.mdx`,
+  filePathPattern: `books/**/*.mdx`,
   contentType: 'mdx',
   fields: {
     title: {

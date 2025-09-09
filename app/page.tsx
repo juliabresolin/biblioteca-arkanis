@@ -374,7 +374,7 @@ export default function Home() {
         })}
       </Swiper>
       <small
-        className={`italic ml-[30%] opacity-40 animate-bounce transition-all ${wasScrolled ? 'invisible' : 'visible'}`}
+        className={`italic ml-[36%] opacity-40 animate-bounce transition-all ${wasScrolled ? 'invisible' : 'visible'}`}
       >
         Utilize o scroll para visualizar mais ⇢
       </small>

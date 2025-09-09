@@ -8,6 +8,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import qrCode from '../public/qrcode.svg'
 import logo from '../public/logo.svg'
 import logoColorfull from '../public/logo-colorful.svg'
+import Link from 'next/link'
 
 export const Qrcode = () => {
   return (
@@ -39,10 +40,12 @@ export function Sidebar() {
       className={`${asideShowingClass} w-full lg:max-w-[30%] p-6 pt-0 flex-col justify-between items-center`}
     >
       <aside className="flex flex-1 flex-col items-center justify-center gap-6 transition-all">
-        <Image
-          src={!theme || theme === 'dark' ? logo : logoColorfull}
-          alt="Logo arkanis"
-        />
+        <Link href="/">
+          <Image
+            src={!theme || theme === 'dark' ? logo : logoColorfull}
+            alt="Logo arkanis"
+          />
+        </Link>
 
         <span className="flex flex-col italic max-w-[500px] text-center text-sm lg:text-base text-neutral-600 dark:text-neutral-50 transition-all">
           &quot;Se o amor é a única constante que atravessa mundos e dobra o
