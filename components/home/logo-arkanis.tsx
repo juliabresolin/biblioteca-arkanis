@@ -3,8 +3,10 @@
 import { useTheme } from 'next-themes'
 
 export function LogoArkanis() {
-  const { theme } = useTheme()
-  const colorLogo = theme === 'dark' ? '#f9f9f9' : '#525252'
+  const { theme, systemTheme } = useTheme()
+  const currentTheme = theme === 'system' ? systemTheme : theme
+  const colorLogo =
+    !currentTheme || currentTheme === 'dark' ? '#f9f9f9' : '#525252'
 
   return (
     <svg
