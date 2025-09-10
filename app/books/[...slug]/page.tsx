@@ -3,18 +3,12 @@ import { allPosts } from 'contentlayer/generated'
 
 import { Metadata } from 'next'
 import { Mdx } from '@/components/mdx-components'
-import { Pacifico } from 'next/font/google'
 
 interface PostProps {
   params: {
     slug: string[]
   }
 }
-
-const pacifico = Pacifico({
-  subsets: ['latin'],
-  weight: '400',
-})
 
 async function getPostFromParams(params: PostProps['params']) {
   const slug = params?.slug?.join('/')
@@ -46,12 +40,6 @@ export async function generateStaticParams(): Promise<PostProps['params'][]> {
   }))
 }
 
-const Gradient = () => {
-  return (
-    <div className="hidden lg:flex bg-gradient-to-t dark:from-neutral-950 from-neutral-100 to-transparent w-full p-8 sticky bottom-0 left-0 right-0 m-auto items-center justify-center"></div>
-  )
-}
-
 export default async function PostPage({ params }: PostProps) {
   const post = await getPostFromParams(params)
 
@@ -68,19 +56,23 @@ export default async function PostPage({ params }: PostProps) {
 
   return (
     <article className=" flex flex-col justify-start gap-8 relative max-w-[700px] m-auto mt-10 mb-10 h-full overflow-hidden lg:overflow-y-scroll pr-10 pl-10 [&::-webkit-scrollbar]:w-0">
+      <div className="hidden lg:flex bg-gradient-to-b dark:from-neutral-950 from-neutral-100 to-transparent w-full p-8 sticky top-0 left-0 right-0 m-auto items-center justify-center"></div>
+
       <div
-        className={`text-center ${pacifico.className} flex flex-col gap-4 text-neutral-600 dark:text-neutral-50`}
+        className={`text-center font-pacifico flex flex-col gap-4 text-neutral-600 dark:text-neutral-50`}
       >
         <h2 className="text-4xl">{title}</h2>
         {description && <h3 className="text-2xl">{description}</h3>}
-        {author && <strong>{`Por: ${author}`}</strong>}
+        {author && <strong className="text-xl">{`Por: ${author}`}</strong>}
       </div>
 
-      <div className="flex-1 text-center leading-relaxed ident-4 space-y-4">
+      <div
+        className={`flex-1 text-center leading-relaxed ident-4 space-y-4 [&_h2]:font-pacifico [&_h3]:font-pacifico [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_h2]:text-neutral-600 dark:[&_h2]:text-neutral-50 [&_h3]:text-neutral-600 dark:[&_h3]:text-neutral-50 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:text-left [&_ol]:leading-loose`}
+      >
         <Mdx code={code} />
       </div>
 
-      <Gradient />
+      <div className="hidden lg:flex bg-gradient-to-t dark:from-neutral-950 from-neutral-100 to-transparent w-full p-8 sticky bottom-0 left-0 right-0 m-auto items-center justify-center"></div>
     </article>
   )
 }

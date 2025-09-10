@@ -8,14 +8,8 @@ import { allPosts } from '@/.contentlayer/generated'
 
 import 'swiper/css'
 import 'swiper/css/pagination'
-import { Pacifico } from 'next/font/google'
 import { useTheme } from 'next-themes'
 import { useState } from 'react'
-
-const pacifico = Pacifico({
-  subsets: ['latin'],
-  weight: '400',
-})
 
 const Background = () => {
   const { theme } = useTheme()
@@ -352,19 +346,19 @@ export default function Home() {
 
                 <div className="flex-1 flex items-center justify-center flex-col gap-8">
                   <strong
-                    className={`${pacifico.className} text-2xl text-center text-neutral-600 dark:text-neutral-50`}
+                    className={`font-pacifico text-2xl text-center text-neutral-600 dark:text-neutral-50`}
                   >
                     {title}
                   </strong>
                   <span
-                    className={`${pacifico.className} text-lg text-neutral-600 dark:text-neutral-50`}
+                    className={`font-pacifico text-lg text-neutral-600 dark:text-neutral-50`}
                   >
                     {description}
                   </span>
                 </div>
 
                 <small
-                  className={`${pacifico.className} text-base text-neutral-600 dark:text-neutral-50`}
+                  className={`font-pacifico text-base text-neutral-600 dark:text-neutral-50`}
                 >
                   {author && authorLabel}
                 </small>

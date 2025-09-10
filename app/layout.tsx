@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import './globals.css'
-import { Inter } from 'next/font/google'
+import { Inter, Pacifico } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@/components/analytics'
 import { Background } from '@/components/background'
@@ -9,6 +9,11 @@ import { Sidebar } from '@/components/sidebar'
 import { TWITTER_URL } from './utils/constants'
 
 const inter = Inter({ subsets: ['latin'] })
+const pacifico = Pacifico({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-pacifico-sans',
+})
 
 export const metadata = {
   title: 'Acervo Arkanis',
@@ -23,7 +28,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="ptBR" suppressHydrationWarning>
       <body
-        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${inter.className}`}
+        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${inter.className} ${pacifico.variable}`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Background />
