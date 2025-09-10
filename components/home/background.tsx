@@ -2,6 +2,7 @@ import { useTheme } from 'next-themes'
 
 export function BookBackground() {
   const { theme } = useTheme()
+  console.log('🚀 theme:', theme)
   const bookColor = !theme || theme === 'dark' ? '#f9f9f9' : '#5252522b'
 
   return (
