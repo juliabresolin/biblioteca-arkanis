@@ -5,12 +5,6 @@ export function BookBackground() {
   const currentTheme = theme === 'system' ? systemTheme : theme
   const bookColor = !theme || currentTheme === 'dark' ? '#f9f9f9' : '#5252522b'
 
-  console.log('🚀 theme:', {
-    theme,
-    systemTheme,
-    currentTheme,
-  })
-
   return (
     <svg
       width="260"
