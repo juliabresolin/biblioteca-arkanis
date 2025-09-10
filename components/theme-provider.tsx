@@ -16,7 +16,7 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   }
 
   return (
-    <NextThemesProvider defaultTheme="dark" {...props}>
+    <NextThemesProvider defaultTheme="dark" enableSystem={false} {...props}>
       {children}
     </NextThemesProvider>
   )
