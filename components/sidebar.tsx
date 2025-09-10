@@ -16,7 +16,7 @@ export const Qrcode = () => {
       <a
         href={QR_CODE_URL}
         target="_blank"
-        className="flex flex-col items-center justify-center mt-16 hover:scale-105 transition-all duration-300"
+        className="flex flex-col items-center justify-center lg:mt-16 hover:scale-105 transition-all duration-300"
       >
         <Image src={qrCode} alt="Qrcode" className="w-24 h-24 rounded-sm " />
       </a>

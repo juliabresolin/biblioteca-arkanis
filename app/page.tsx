@@ -313,7 +313,7 @@ export default function Home() {
   const posts = allPosts.sort((a, b) => a.title.localeCompare(b.title))
 
   return (
-    <div className="w-full! flex flex-col gap-8">
+    <div className="w-full! flex flex-col gap-8 pl-8">
       <Swiper
         className="w-full"
         modules={[Mousewheel]}
@@ -345,21 +345,15 @@ export default function Home() {
                 <LogoArkanis />
 
                 <div className="flex-1 flex items-center justify-center flex-col gap-8">
-                  <strong
-                    className={`font-pacifico text-2xl text-center text-neutral-600 dark:text-neutral-50`}
-                  >
+                  <strong className="font-pacifico text-2xl text-center text-neutral-600 dark:text-neutral-50">
                     {title}
                   </strong>
-                  <span
-                    className={`font-pacifico text-lg text-neutral-600 dark:text-neutral-50`}
-                  >
+                  <span className="font-pacifico text-lg text-neutral-600 dark:text-neutral-50">
                     {description}
                   </span>
                 </div>
 
-                <small
-                  className={`font-pacifico text-base text-neutral-600 dark:text-neutral-50`}
-                >
+                <small className="font-pacifico text-base text-neutral-600 dark:text-neutral-50">
                   {author && authorLabel}
                 </small>
               </Link>
@@ -368,9 +362,12 @@ export default function Home() {
         })}
       </Swiper>
       <small
-        className={`italic ml-[36%] opacity-40 animate-bounce transition-all ${wasScrolled ? 'invisible' : 'visible'}`}
+        className={`italic m-auto lg:ml-[36%] opacity-40 animate-bounce transition-all ${wasScrolled ? 'invisible' : 'visible'}`}
       >
-        Utilize o scroll para visualizar mais ⇢
+        <span className="hidden lg:block">
+          Utilize o scroll para visualizar mais ⇢
+        </span>
+        <span className="block lg:hidden">Arraste para visualizar mais ⇢</span>
       </small>
     </div>
   )
