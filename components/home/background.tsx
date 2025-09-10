@@ -2,7 +2,7 @@ import { useTheme } from 'next-themes'
 
 export function BookBackground() {
   const { theme } = useTheme()
-  const bookColor = theme === 'dark' ? '#f9f9f9' : '#5252522b'
+  const bookColor = !theme || theme === 'dark' ? '#f9f9f9' : '#5252522b'
 
   return (
     <svg

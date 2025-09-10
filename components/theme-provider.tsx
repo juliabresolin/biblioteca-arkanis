@@ -15,5 +15,9 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
     return null // Or a placeholder for initial render
   }
 
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+  return (
+    <NextThemesProvider defaultTheme="dark" {...props}>
+      {children}
+    </NextThemesProvider>
+  )
 }
