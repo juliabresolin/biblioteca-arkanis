@@ -38,9 +38,3 @@
 .animate-shooting {
   animation: shooting 10s forwards;
 }
-
-.code {
-  h2 {
-    font-family: "Pacifico";
-  }
-}
