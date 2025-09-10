@@ -9,7 +9,7 @@
 
   @keyframes bounce {
     0%, 100% {
-      transform: translateX(-0.2%);
+      transform: translateX(-3%);
       animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
     }
     50% {

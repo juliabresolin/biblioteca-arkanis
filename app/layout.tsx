@@ -30,7 +30,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body
         className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${inter.className} ${pacifico.variable}`}
       >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="system">
           <Background />
           <Navbar />
 
