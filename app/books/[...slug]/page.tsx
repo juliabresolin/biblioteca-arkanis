@@ -55,7 +55,7 @@ export default async function PostPage({ params }: PostProps) {
   } = post
 
   return (
-    <article className="flex flex-col justify-start gap-8 relative max-w-[700px] m-auto mt-10 mb-10 h-full pl-8 pr-8 overflow-hidden lg:overflow-y-scroll lg:pr-10 lg:pl-10 [&::-webkit-scrollbar]:w-0">
+    <article className="flex flex-col justify-start gap-8 relative max-w-[700px] m-auto mt-10 mb-10 h-full pl-8 pr-8 overflow-hidden lg:overflow-y-scroll lg:pr-10 lg:pl-10 [&::-webkit-scrollbar]:w-0 outline-0">
       <div className="hidden lg:flex bg-gradient-to-b dark:from-neutral-950 from-neutral-100 to-transparent w-full p-8 sticky top-0 left-0 right-0 m-auto items-center justify-center"></div>
 
       <div className="text-center font-pacifico flex flex-col gap-4 text-neutral-600 dark:text-neutral-50">
