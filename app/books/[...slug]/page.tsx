@@ -64,7 +64,7 @@ export default async function PostPage({ params }: PostProps) {
         {author && <strong className="text-xl">{`Por: ${author}`}</strong>}
       </div>
 
-      <div className="flex-1 text-center leading-relaxed ident-4 space-y-4 [&_h2]:font-pacifico [&_h3]:font-pacifico [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_h2]:text-neutral-600 dark:[&_h2]:text-neutral-50 [&_h3]:text-neutral-600 dark:[&_h3]:text-neutral-50 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-xs [&_blockquote]:p-8 [&_blockquote]:mb-16">
+      <div className="flex-1 text-center text-sm lg:text-base leading-relaxed ident-4 space-y-4 [&_h2]:font-pacifico [&_h3]:font-pacifico [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_h2]:text-neutral-600 dark:[&_h2]:text-neutral-50 [&_h3]:text-neutral-600 dark:[&_h3]:text-neutral-50 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-xs [&_blockquote]:p-8 [&_blockquote]:mb-16">
         <Mdx code={code} />
       </div>
 
