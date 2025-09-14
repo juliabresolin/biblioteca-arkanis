@@ -43,6 +43,10 @@ export const Post = defineDocumentType(() => ({
     author: {
       type: 'string',
     },
+    available: {
+      type: 'boolean',
+      required: true,
+    },
   },
   computedFields,
 }))

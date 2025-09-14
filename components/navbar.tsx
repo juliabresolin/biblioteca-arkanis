@@ -23,10 +23,11 @@ export function Navbar() {
       icon: (
         <RiInformation2Line
           size={24}
-          className="text-neutral-900 dark:text-neutral-100"
+          className="text-neutral-900 dark:text-neutral-200"
         />
       ),
       path: '/sobre',
+      label: 'Sobre',
     },
 
     {
@@ -34,10 +35,11 @@ export function Navbar() {
       icon: (
         <RiBug2Line
           size={24}
-          className="text-neutral-900 dark:text-neutral-100"
+          className="text-neutral-900 dark:text-neutral-200"
         />
       ),
       path: '/reportar',
+      label: 'Reportar',
     },
   ]
 
@@ -57,7 +59,7 @@ export function Navbar() {
         {!isHome && (
           <a
             onClick={() => push('/')}
-            className="items-center text-neutral-600 dark:text-neutral-100 hidden md:flex gap-1 transition-all underline-offset-6 cursor-pointer hover:underline"
+            className="items-center text-neutral-600 dark:text-neutral-200 hidden md:flex gap-1 transition-all underline-offset-6 cursor-pointer hover:underline"
           >
             <RiArrowLeftWideLine size={16} />
             Voltar para o início
@@ -70,8 +72,9 @@ export function Navbar() {
           return (
             <button
               key={link.id}
-              className="flex align-middle justify-center p-2 dark:border-neutral-100 cursor-pointer hover:border-b-2 transition-all"
+              className="flex align-middle justify-center p-2 dark:border-neutral-200 cursor-pointer hover:border-b-2 transition-all"
               onClick={() => push(link.path)}
+              aria-label={link.label}
             >
               {link.icon}
             </button>

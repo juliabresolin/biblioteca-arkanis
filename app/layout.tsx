@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import './globals.css'
-import { Inter, Pacifico } from 'next/font/google'
+import { Pacifico, Roboto_Slab as RobotoSlab } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@/components/analytics'
 import { Background } from '@/components/background'
@@ -8,7 +8,7 @@ import { Navbar } from '@/components/navbar'
 import { Sidebar } from '@/components/sidebar'
 import { TWITTER_URL } from './utils/constants'
 
-const inter = Inter({ subsets: ['latin'] })
+const roboto = RobotoSlab({ subsets: ['latin'] })
 const pacifico = Pacifico({
   subsets: ['latin'],
   weight: '400',
@@ -17,7 +17,8 @@ const pacifico = Pacifico({
 
 export const metadata = {
   title: 'Acervo Arkanis',
-  description: '',
+  description:
+    'O Acervo Arkanis nasceu da admiração e do carinho por Arkanis e toda sua lore. Um presente de fã para fã!',
 }
 
 interface RootLayoutProps {
@@ -26,9 +27,9 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="ptBR" suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${inter.className} ${pacifico.variable}`}
+        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${roboto.className} ${pacifico.variable}`}
       >
         <ThemeProvider attribute="class" defaultTheme="system">
           <Background />
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           </div>
 
           <footer className="w-full flex p-8 justify-center lg:justify-start">
-            <small className="text-[12px] text-center text-neutral-600 dark:text-neutral-50 opacity-30">
+            <small className="text-[12px] text-center text-neutral-600 dark:text-neutral-50 opacity-60">
               {new Date().getFullYear()} | Criado, desenhado e construído com
               muito amor por
               <a href={TWITTER_URL} target="_blank" className="ml-1">
