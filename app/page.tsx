@@ -67,10 +67,12 @@ export default function Home() {
                   <strong className="font-pacifico text-2xl text-center">
                     {title}
                   </strong>
-                  <span className="font-pacifico text-lg">{description}</span>
+                  <span className="font-pacifico text-lg text-center">
+                    {description}
+                  </span>
                 </div>
 
-                <small className="font-pacifico text-base">
+                <small className="font-pacifico text-base text-center">
                   {author && authorLabel}
                 </small>
               </Link>
