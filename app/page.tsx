@@ -21,6 +21,8 @@ export default function Home() {
     .sort((a, b) => a.title.localeCompare(b.title))
     .filter((post) => post.available)
 
+  console.log(posts)
+
   // const unavailablePosts = allPosts.filter((post) => !post.available)
   // console.log('unavailablePosts:', unavailablePosts)
 

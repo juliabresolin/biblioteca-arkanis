@@ -1,6 +1,10 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import './globals.css'
-import { Pacifico, Roboto_Slab as RobotoSlab } from 'next/font/google'
+import {
+  Pacifico,
+  Roboto_Slab as RobotoSlab,
+  Roboto_Mono as RobotoMono,
+} from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@/components/analytics'
 import { Background } from '@/components/background'
@@ -9,6 +13,10 @@ import { Sidebar } from '@/components/sidebar'
 import { TWITTER_URL } from './utils/constants'
 
 const roboto = RobotoSlab({ subsets: ['latin'] })
+const robotoMono = RobotoMono({
+  subsets: ['latin'],
+  variable: '--font-roboto-mono',
+})
 const pacifico = Pacifico({
   subsets: ['latin'],
   weight: '400',
@@ -29,7 +37,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${roboto.className} ${pacifico.variable}`}
+        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${roboto.className} ${pacifico.variable} ${robotoMono.variable}`}
       >
         <ThemeProvider attribute="class" defaultTheme="system">
           <Background />
