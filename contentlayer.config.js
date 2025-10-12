@@ -47,6 +47,9 @@ export const Post = defineDocumentType(() => ({
       type: 'boolean',
       required: true,
     },
+    section: {
+      type: 'string',
+    },
   },
   computedFields,
 }))

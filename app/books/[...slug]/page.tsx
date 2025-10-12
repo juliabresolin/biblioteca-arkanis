@@ -55,16 +55,16 @@ export default async function PostPage({ params }: PostProps) {
   } = post
 
   return (
-    <article className="flex flex-col justify-start gap-8 relative max-w-[700px] m-auto mt-10 mb-10 h-full pl-8 pr-8 overflow-hidden lg:overflow-y-scroll lg:pr-10 lg:pl-10 [&::-webkit-scrollbar]:w-0 outline-0">
+    <article className="w-full  max-w-[75%] flex flex-col justify-start gap-8 relative mt-10 mb-10 h-full pl-8 text-center pr-8 overflow-hidden lg:overflow-y-scroll lg:pr-10 lg:pl-10 [&::-webkit-scrollbar]:w-0 outline-0">
       <div className="hidden lg:flex bg-gradient-to-b dark:from-neutral-950 from-neutral-100 to-transparent w-full p-8 sticky top-0 left-0 right-0 m-auto items-center justify-center"></div>
 
-      <div className="text-center font-pacifico flex flex-col gap-4 text-neutral-600 dark:text-neutral-50">
+      <div className="font-pacifico flex flex-col gap-4 text-neutral-600 dark:text-neutral-200">
         <h2 className="text-4xl">{title}</h2>
         {description && <h3 className="text-2xl">{description}</h3>}
         {author && <strong className="text-xl">{`Por: ${author}`}</strong>}
       </div>
 
-      <div className="flex-1 text-center text-sm lg:text-base leading-relaxed ident-4 space-y-4 [&_h2]:font-pacifico [&_h3]:font-pacifico [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_h2]:text-neutral-600 dark:[&_h2]:text-neutral-50 [&_h3]:text-neutral-600 dark:[&_h3]:text-neutral-50 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-xs [&_blockquote]:p-8 [&_blockquote]:mb-16 [&_code]:font-bold [&_code]:text-sm">
+      <div className="text-sm lg:text-base leading-relaxed ident-4 space-y-4 [&_h2]:font-pacifico [&_h3]:font-pacifico [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_h2]:text-neutral-600 dark:[&_h2]:text-neutral-200 [&_h3]:text-neutral-600 dark:[&_h3]:text-neutral-200 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-sm [&_blockquote]:p-8 [&_blockquote]:mb-16 [&_code]:font-bold [&_code]:text-sm dark:[&_p]:text-neutral-200">
         <Mdx code={code} />
       </div>
 

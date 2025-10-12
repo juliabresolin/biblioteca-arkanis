@@ -49,7 +49,7 @@ export function Sidebar() {
 
   return (
     <div
-      className={`${asideShowingClass} w-full lg:max-w-[30%] p-6 pt-0 flex-col justify-between items-center`}
+      className={`${asideShowingClass} w-full lg:max-w-[40%] p-6 pt-0 flex-col justify-between items-center`}
     >
       <aside className="flex flex-1 flex-col items-center justify-center gap-6 transition-all text-neutral-600 dark:text-neutral-200">
         <Link href="/">

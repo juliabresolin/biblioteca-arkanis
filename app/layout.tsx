@@ -46,9 +46,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <div className="lg:overflow-hidden lg:max-h-screen relative z-10 flex flex-1 flex-col lg:flex-row justify-between align-middle">
             <Sidebar />
 
-            <div className="w-full flex flex-1 h-auto items-center overflow-hidden">
-              {children}
-            </div>
+            <div className="flex flex-1 h-auto items-center">{children}</div>
           </div>
 
           <footer className="w-full flex p-8 justify-center lg:justify-start">

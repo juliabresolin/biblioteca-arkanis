@@ -3,7 +3,6 @@
 import { useRef } from 'react'
 import { useAnimationFrame } from 'motion/react'
 import { Stars } from './components/stars'
-import { Binary } from './components/binary'
 
 export function Background() {
   const ref = useRef<HTMLDivElement>(null)
@@ -29,9 +28,15 @@ export function Background() {
         style={{ filter: 'blur(100px)' }}
       ></div>
 
+      <div
+        // ref={ref}
+        className="w-[10px] h-[10px] bg-transparent dark:bg-red-500 rounded-full ml-150 mt-80 dark:opacity-90"
+        style={{ filter: 'blur(8px)' }}
+      ></div>
+
       <Stars />
 
-      <Binary />
+      {/* <MatrixRainingCode /> */}
     </div>
   )
 }

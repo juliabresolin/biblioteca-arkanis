@@ -1,13 +1,17 @@
 @import 'tailwindcss';
 
+* {
+  outline: none !important;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --animate-bounce: bounce 1s ease-in-out infinite;
   --font-pacifico: var(--font-pacifico-sans);
-  --default-mono-font-family: var(--font-robotomono);
+  --default-mono-font-family: var(--font-roboto-mono);
   --color-regal-blue: linear-gradient(180deg,rgba(255, 0, 195, 1) 0%, rgba(0, 229, 255, 1) 100%);
+  --animate-scroll: scroll-text 5s linear infinite;
 
   @keyframes bounce {
     0%, 100% {
@@ -20,6 +24,7 @@
     }
   }
 }
+
 @keyframes shooting {
   0% {
     opacity: 0.5;
@@ -32,6 +37,15 @@
   100% {
     transform: translateX(500px) translateY(-500px);
     opacity: 0;
+  }
+}
+
+@keyframes scroll-text {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%); /* Adjust based on content height */
   }
 }
 
