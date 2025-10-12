@@ -3,8 +3,8 @@ import { allPosts } from '@/.contentlayer/generated'
 
 import 'swiper/css'
 import 'swiper/css/pagination'
-import { sections } from './utils/sections'
 import Link from 'next/link'
+import { sections } from '../utils/sections'
 
 export default function Home() {
   const orderedBooks = allPosts
