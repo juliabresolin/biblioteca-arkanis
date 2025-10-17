@@ -28,9 +28,7 @@ const Qrcode = () => {
         />
       </a>
 
-      <small className="font-mono text-[10px] uppercase">
-        Apoie o projeto!
-      </small>
+      <small className="font-mono text-[10px] uppercase">Apoie Arkanis!</small>
     </div>
   )
 }
