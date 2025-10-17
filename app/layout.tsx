@@ -8,9 +8,8 @@ import {
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@/components/analytics'
 import { Background } from '@/components/background'
-import { Navbar } from '@/components/navbar'
 import { Sidebar } from '@/components/sidebar'
-import { TWITTER_URL } from './utils/constants'
+import { Footer } from '@/components/footer'
 
 const roboto = RobotoSlab({ subsets: ['latin'] })
 const robotoMono = RobotoMono({
@@ -37,27 +36,20 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${roboto.className} ${pacifico.variable} ${robotoMono.variable}`}
+        className={`relative scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${roboto.className} ${pacifico.variable} ${robotoMono.variable}`}
       >
         <ThemeProvider attribute="class" defaultTheme="system">
           <Background />
-          <Navbar />
 
-          <div className="lg:overflow-hidden lg:max-h-screen relative z-10 flex flex-1 flex-col lg:flex-row justify-between align-middle">
+          <div className="overflow-hidden xl:max-h-screen max-xl:min-h-fit relative xl:absolute inset-0 z-10 flex flex-1 flex-col xl:flex-row justify-between align-middle">
             <Sidebar />
 
-            <div className="flex flex-1 h-auto items-center">{children}</div>
+            <div className="flex flex-1 h-full xl:z-10 xl:max-w-[1210px] mr-auto ml-auto overflow-x-scroll max-xl:max-w-screen max-xl:items-center max-xl:min-h-[400px]">
+              {children}
+            </div>
           </div>
 
-          <footer className="w-full flex p-8 justify-center lg:justify-start">
-            <small className="text-[12px] text-center text-neutral-600 dark:text-neutral-50 opacity-60">
-              {new Date().getFullYear()} | Criado, desenhado e construído com
-              muito amor por
-              <a href={TWITTER_URL} target="_blank" className="ml-1">
-                <strong>@omgitsxulia.</strong>
-              </a>
-            </small>
-          </footer>
+          <Footer />
 
           <Analytics />
         </ThemeProvider>

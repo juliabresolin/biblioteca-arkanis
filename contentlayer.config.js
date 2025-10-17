@@ -50,6 +50,11 @@ export const Post = defineDocumentType(() => ({
     section: {
       type: 'string',
     },
+    availableFromNavigation: {
+      type: 'boolean',
+      required: false,
+      default: true,
+    },
   },
   computedFields,
 }))

@@ -2,6 +2,10 @@
 
 * {
   outline: none !important;
+
+  &::-webkit-scrollbar {
+    width: 0 !important;
+  }
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -45,10 +49,14 @@
     transform: translateY(0);
   }
   100% {
-    transform: translateY(-100%); /* Adjust based on content height */
+    transform: translateY(-100%);
   }
 }
 
 .animate-shooting {
   animation: shooting 10s forwards;
+}
+
+.displaced {
+  transform: translateY(80px);
 }

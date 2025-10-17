@@ -26,7 +26,7 @@ export default function Home() {
   // console.log('unavailablePosts:', unavailablePosts)
 
   return (
-    <div className="w-full! flex flex-col gap-8 pl-8 pr-8 h-full border-l border-neutral-300 dark:border-neutral-600 overflow-auto [&::-webkit-scrollbar]:w-0">
+    <div className="w-full! flex flex-col gap-8 pl-8 pr-8 h-full border-l border-neutral-300 dark:border-neutral-600 overflow-auto">
       {orderedSections.map((section) => {
         const books = getBooksBySection(section.id)
 

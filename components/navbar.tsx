@@ -1,14 +1,9 @@
 'use client'
 
 import Image from 'next/image'
-import {
-  RiArrowLeftWideLine,
-  RiBug2Line,
-  RiInformation2Line,
-} from 'react-icons/ri'
+import { RiArrowLeftWideLine } from 'react-icons/ri'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { ModeToggle } from './mode-toggle'
 
 import maskFilled from '../public/mask-filled.svg'
 
@@ -17,35 +12,9 @@ export function Navbar() {
   const pathname = usePathname()
   const isHome = pathname === '/'
 
-  const links = [
-    {
-      id: 'info',
-      icon: (
-        <RiInformation2Line
-          size={24}
-          className="text-neutral-900 dark:text-neutral-200"
-        />
-      ),
-      path: '/sobre',
-      label: 'Sobre',
-    },
-
-    {
-      id: 'report',
-      icon: (
-        <RiBug2Line
-          size={24}
-          className="text-neutral-900 dark:text-neutral-200"
-        />
-      ),
-      path: '/reportar',
-      label: 'Reportar',
-    },
-  ]
-
   return (
-    <header className="w-full flex items-center justify-between z-10 p-4 md:p-8 relative">
-      <div className="flex gap-2 md:gap-8">
+    <header className="w-full flex items-center justify-between z-20 pt-4 pb-4 md:pt-8 md:pb-8 relative">
+      <div className="flex gap-2">
         <a
           onClick={() => push('/')}
           className="p-2 cursor-pointer transition-all hover:scale-105 hover:-rotate-6"
@@ -65,23 +34,6 @@ export function Navbar() {
             Voltar para o início
           </a>
         )}
-      </div>
-
-      <div className="flex align-middle gap-0.5 md:gap-4">
-        {links.map((link) => {
-          return (
-            <button
-              key={link.id}
-              className="flex align-middle justify-center p-2 dark:border-neutral-200 cursor-pointer hover:border-b-2 transition-all"
-              onClick={() => push(link.path)}
-              aria-label={link.label}
-            >
-              {link.icon}
-            </button>
-          )
-        })}
-
-        <ModeToggle />
       </div>
     </header>
   )

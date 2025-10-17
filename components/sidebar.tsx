@@ -9,6 +9,9 @@ import Link from 'next/link'
 import qrCode from '../public/qrcode.svg'
 import logo from '../public/logo.svg'
 import logoColorfull from '../public/logo-colorful.svg'
+import { Navbar } from './navbar'
+import { RiBug2Line, RiHome2Line, RiInformation2Line } from 'react-icons/ri'
+import { ModeToggle } from './mode-toggle'
 
 const Qrcode = () => {
   return (
@@ -38,21 +41,60 @@ const LogoAcervo = () => {
   const logoImg =
     !currentTheme || currentTheme === 'dark' ? logo : logoColorfull
 
-  return <Image src={logoImg} alt="Logo Acervo Arkanis" />
+  return <Image src={logoImg} alt="Logo Acervo Arkanis" width={240} />
 }
 
 export function Sidebar() {
   const { push } = useRouter()
   const pathname = usePathname()
 
-  const asideShowingClass = pathname === '/' ? 'flex' : 'hidden lg:flex'
+  const links = [
+    {
+      id: 'info',
+      icon: (
+        <RiHome2Line
+          size={24}
+          className="text-neutral-900 dark:text-neutral-200"
+        />
+      ),
+      path: '/',
+      label: 'Início',
+    },
+    {
+      id: 'info',
+      icon: (
+        <RiInformation2Line
+          size={24}
+          className="text-neutral-900 dark:text-neutral-200"
+        />
+      ),
+      path: '/sobre',
+      label: 'Sobre',
+    },
+
+    {
+      id: 'report',
+      icon: (
+        <RiBug2Line
+          size={24}
+          className="text-neutral-900 dark:text-neutral-200"
+        />
+      ),
+      path: '/reportar',
+      label: 'Reportar',
+    },
+  ]
 
   return (
     <div
-      className={`${asideShowingClass} w-full lg:max-w-[40%] p-6 pt-0 flex-col justify-between items-center`}
+      className={`${pathname === '/' ? 'flex' : 'lg:flex'} w-full xl:max-w-[30%] xl:min-w-xl p-6 pt-0 flex-col justify-between items-center`}
     >
-      <aside className="flex flex-1 flex-col items-center justify-center gap-6 transition-all text-neutral-600 dark:text-neutral-200">
-        <Link href="/">
+      <Navbar />
+
+      <aside
+        className={`${pathname !== '/' ? 'max-xl:hidden' : ''} flex flex-1 flex-col items-center justify-center gap-6 max-xl:mt-8 transition-all text-neutral-600 dark:text-neutral-200`}
+      >
+        <Link href="/" className="max-xl:max-w-40">
           <LogoAcervo />
         </Link>
 
@@ -65,13 +107,30 @@ export function Sidebar() {
           <strong>- Bia Raux</strong>
         </span>
 
+        <div className="flex gap-2">
+          {links.map((link) => {
+            return (
+              <button
+                key={link.id}
+                className="flex align-middle justify-center p-2 dark:border-neutral-200 cursor-pointer hover:border-b-2 transition-all"
+                onClick={() => push(link.path)}
+                aria-label={link.label}
+              >
+                {link.icon}
+              </button>
+            )
+          })}
+
+          <ModeToggle />
+        </div>
+
         <button
           type="button"
           className="mt-6 hover:opacity-75 cursor-pointer"
           onClick={() => push('/contribuir')}
         >
           <strong className="text-bold underline transition-all duration-300">
-            Quero contribuir para o acervo
+            Quero contribuir para a biblioteca
           </strong>
         </button>
 
