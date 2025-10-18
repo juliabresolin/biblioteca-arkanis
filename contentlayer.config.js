@@ -55,6 +55,9 @@ export const Post = defineDocumentType(() => ({
       required: false,
       default: true,
     },
+    date: {
+      type: 'string',
+    },
   },
   computedFields,
 }))
