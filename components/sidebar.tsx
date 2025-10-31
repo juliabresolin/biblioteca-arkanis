@@ -50,7 +50,7 @@ export function Sidebar() {
 
   const links = [
     {
-      id: 'info',
+      id: 'home',
       icon: (
         <RiHome2Line
           size={24}

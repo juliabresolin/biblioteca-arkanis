@@ -14,7 +14,6 @@ export default function Home() {
   const windowWidth = useWidth()
   const isDesktop = windowWidth >= 1280
   const gridSizeIsOdd = windowWidth >= 1478 && windowWidth < 1784
-
   const oddGridDisplacedIndexes = Array.from(
     { length: allPosts.length },
     (_, i) => {

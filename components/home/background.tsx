@@ -12,7 +12,7 @@ export function BookBackground() {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 289.9 400"
-      className="absolute inset-0 -z-1"
+      className="absolute inset-0 -z-1 w-full"
     >
       <g id="Layer_1" data-name="Layer 1">
         <g>

@@ -63,8 +63,8 @@ export default async function PagePage({ params }: PageProps) {
   }
 
   return (
-    <article className="w-full flex justify-center h-fit m-auto">
-      <div className="w-[600px] h-auto text-center p-16 z-10 relative flex flex-col gap-12">
+    <article className="w-full max-xl:p-8 flex justify-center h-fit m-auto">
+      <div className="w-[600px] h-auto text-center p-8 xl:p-16 z-10 relative flex flex-col gap-12">
         <Corners />
         <h2 className="text-3xl text-neutral-700 dark:text-neutral-50 font-bold underline underline-offset-4">
           {page.title}
