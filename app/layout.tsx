@@ -23,9 +23,9 @@ const pacifico = Pacifico({
 })
 
 export const metadata = {
-  title: 'Acervo Arkanis',
+  title: 'Biblioteca Arkanis',
   description:
-    'O Acervo Arkanis nasceu da admiração e do carinho por Arkanis e toda sua lore. Um presente de fã para fã!',
+    'A Biblioteca Arkanis nasceu da admiração e do carinho por Arkanis e toda sua lore. Um presente de fã para fã!',
 }
 
 interface RootLayoutProps {
