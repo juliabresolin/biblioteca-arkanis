@@ -6,13 +6,19 @@ import { Stars } from './components/stars'
 
 export function Background() {
   const ref = useRef<HTMLDivElement>(null)
+  const redRef = useRef<HTMLDivElement>(null)
 
   useAnimationFrame((t) => {
-    if (!ref.current) return
+    if (!ref.current || !redRef.current) return
 
     const rotate = Math.sin(t / 10000) * 50
     const y = (1 + Math.sin(t / 1000)) * -30
+
+    const redRotate = Math.sin(t / 10000) * 20
+    const redY = (1 + Math.sin(t / 1000)) * -0
+
     ref.current.style.transform = `translateY(${y}px) rotateX(${rotate}deg) rotateY(${rotate}deg)`
+    redRef.current.style.transform = `translateY(${redY}px) rotateX(${redRotate}deg) rotateY(${redRotate}deg)`
   })
 
   return (
@@ -29,8 +35,8 @@ export function Background() {
       ></div>
 
       <div
-        // ref={ref}
-        className="w-[10px] h-[10px] bg-transparent dark:bg-red-500 rounded-full ml-150 mt-80 dark:opacity-90"
+        ref={redRef}
+        className="w-[10px] h-[10px] bg-transparent dark:bg-red-500 rounded-full ml-[80%] xl:ml-150 mt-[-20%] xl:mt-80 dark:opacity-90"
         style={{ filter: 'blur(8px)' }}
       ></div>
 
