@@ -1,4 +1,4 @@
-User-Agent: *
+User-agent: *
 Allow: /
 
-Sitemap: https://acme.com/sitemap.xml
+Sitemap: https://www.biblioteca-arkanis.vercel.app/sitemap.xml
