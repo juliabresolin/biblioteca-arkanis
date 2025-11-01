@@ -63,7 +63,7 @@ export default async function PostPage({ params }: PostProps) {
         <h2 className="text-3xl md:text-4xl">{title}</h2>
         {description && <h3 className="text-xl md:text-2xl">{description}</h3>}
         {author && (
-          <strong className="text-md md:text-xl">{`Por: ${author}`}</strong>
+          <strong className="text-md md:text-xl font-normal">{`Por: ${author}`}</strong>
         )}
       </div>
 
