@@ -1,6 +1,5 @@
 import { writeFileSync } from 'fs'
 import { globby } from 'globby'
-import prettier from 'prettier'
 
 const pages = await globby(['content/**/*.mdx'])
 
@@ -13,13 +12,16 @@ const urlTags = pages
       .replace('.mdx', ''),
   )
   .map((path) => (path === '/index' ? '/' : path))
-  .map(
-    (path) => `
+  .map((path) => {
+    return `
       <url>
           <loc>https://biblioteca-arkanis.vercel.app/${path}</loc>
+          <lastmod>${new Date().toISOString()}</lastmod>
+          <changefreq>monthly</changefreq>
+          <priority>1</priority>
       </url>
-    `,
-  )
+    `
+  })
   .join('')
 
 const sitemap = `
