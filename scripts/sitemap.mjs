@@ -1,5 +1,6 @@
 import { writeFileSync } from 'fs'
 import { globby } from 'globby'
+import prettier from 'prettier'
 
 const pages = await globby(['content/**/*.mdx'])
 
@@ -31,4 +32,17 @@ const sitemap = `
   </urlset>
 `
 
-writeFileSync('public/sitemap.xml', sitemap)
+const prettierConfig = await prettier.resolveConfig('./prettierrc')
+
+prettier
+  .format(sitemap, {
+    ...prettierConfig,
+    parser: 'html',
+  })
+  .then((response) => {
+    writeFileSync('public/sitemap.xml', response)
+  })
+  .catch((error) => {
+    console.error('Error generating sitemap.xml!')
+    return error
+  })
