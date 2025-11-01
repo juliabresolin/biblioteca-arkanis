@@ -1,4 +1,3 @@
-import { TWITTER_URL } from '@/app/utils/constants'
 import React from 'react'
 
 export const Footer = () => {
@@ -7,7 +6,7 @@ export const Footer = () => {
       <small className="text-[12px] text-center text-neutral-600 dark:text-neutral-50 opacity-60">
         {new Date().getFullYear()} | Criado, desenhado e construído com muito
         amor por
-        <a href={TWITTER_URL} target="_blank" className="ml-1">
+        <a href="https://bento.me/xulia" target="_blank" className="ml-1">
           <strong>@omgitsxulia.</strong>
         </a>
       </small>
