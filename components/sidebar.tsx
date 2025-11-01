@@ -112,7 +112,7 @@ export function Sidebar() {
             return (
               <button
                 key={link.id}
-                className="flex align-middle justify-center p-2 dark:border-neutral-200 cursor-pointer hover:border-b-2 transition-all"
+                className="flex align-middle justify-center p-2 cursor-pointer border-b-2 border-transparent dark:hover:border-neutral-200 hover:border-neutral-800 transition-all"
                 onClick={() => push(link.path)}
                 aria-label={link.label}
               >

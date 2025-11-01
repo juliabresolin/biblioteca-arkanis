@@ -10,7 +10,7 @@ export function ModeToggle() {
     <button
       aria-label="Mudar o tema"
       onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-      className="flex items-center justify-center p-2 dark:border-neutral-100 cursor-pointer hover:border-b-2 transition-all"
+      className="flex items-center justify-center p-2 border-b-2 border-transparent hover:border-neutral-800 hover:dark:border-neutral-100 cursor-pointer transition-all"
     >
       {theme !== 'dark' ? (
         <RiSunLine size={24} />
