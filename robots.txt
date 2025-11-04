@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-Sitemap: https://www.biblioteca-arkanis.vercel.app/sitemap.xml
+Sitemap: https://www.bibliotecaarkanis.com.br/sitemap.xml

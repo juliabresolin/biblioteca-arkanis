@@ -16,7 +16,7 @@ const urlTags = pages
   .map((path) => {
     return `
       <url>
-          <loc>https://biblioteca-arkanis.vercel.app/${path}</loc>
+          <loc>https://bibliotecaarkanis.com.br/${path}</loc>
           <lastmod>${new Date().toISOString()}</lastmod>
           <changefreq>monthly</changefreq>
           <priority>1</priority>
