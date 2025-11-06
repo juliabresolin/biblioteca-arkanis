@@ -52,6 +52,7 @@ export default async function PostPage({ params }: PostProps) {
     description,
     author,
     date,
+    fontStyle,
     body: { code },
   } = post
 
@@ -76,7 +77,9 @@ export default async function PostPage({ params }: PostProps) {
         )}
       </ul>
 
-      <div className="text-sm lg:text-base leading-relaxed ident-4 space-y-4 [&_h2]:font-pacifico [&_h3]:font-pacifico [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_h2]:text-neutral-600 dark:[&_h2]:text-neutral-200 [&_h3]:text-neutral-600 dark:[&_h3]:text-neutral-200 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:ml-6 [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-left md:[&_blockquote]:text-center [&_blockquote]:text-sm [&_blockquote]:p-4 md:[&_blockquote]:p-8 [&_blockquote]:mb-16 [&_code]:font-bold [&_code]:text-sm dark:[&_p]:text-neutral-200">
+      <div
+        className={`text-sm lg:text-base leading-relaxed ident-4 space-y-4 [&_h2]:font-pacifico [&_h3]:font-pacifico [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_h2]:text-neutral-600 dark:[&_h2]:text-neutral-200 [&_h3]:text-neutral-600 dark:[&_h3]:text-neutral-200 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:ml-6 [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-left md:[&_blockquote]:text-center [&_blockquote]:text-sm [&_blockquote]:p-4 md:[&_blockquote]:p-8 [&_blockquote]:mb-16 [&_code]:font-bold [&_code]:text-sm dark:[&_p]:text-neutral-200 ${fontStyle && fontStyle === 'mono' && 'font-roboto-mono'}`}
+      >
         <Mdx code={code} />
       </div>
 

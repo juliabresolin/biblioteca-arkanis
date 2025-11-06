@@ -42,7 +42,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <Background />
 
           <div className="xl:overflow-hidden xl:max-h-screen max-xl:min-h-fit relative xl:absolute inset-0 z-10 flex flex-1 flex-col xl:flex-row justify-between align-middle">
-            {/* <div> */}
             <Sidebar />
 
             <div className="flex flex-1 h-full xl:z-10 xl:max-w-[1210px] mr-auto ml-auto overflow-x-scroll max-xl:max-w-screen max-xl:items-center max-xl:min-h-[400px]">
