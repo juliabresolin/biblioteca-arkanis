@@ -1,26 +1,32 @@
 'use client'
 
-import { Post } from '@/.contentlayer/generated'
 import React from 'react'
-import { FakeBooks } from '../fake-books'
-import { BookBackground } from './background'
 import Link from 'next/link'
-import { LogoArkanis } from './logo-arkanis'
+import Image from 'next/image'
+import { Post } from '@/.contentlayer/generated'
+import { FakeBooks } from '../fake-books'
+import { BookFrame } from './book-frame'
+import logoArkanis from '../../public/logo-arkanis.svg'
 
 interface IListBooksDesktop {
   posts: Post[]
-  oddGridDisplacedIndexes: number[]
+  gridSize: number
 }
 
-export const ListBooksDesktop = ({
-  posts,
-  oddGridDisplacedIndexes,
-}: IListBooksDesktop) => {
+export const ListBooksDesktop = ({ posts, gridSize }: IListBooksDesktop) => {
+  const getNthChildElements = () => {
+    if (gridSize === 5)
+      return 'nth-[5n+2]:translate-y-[80px] nth-[5n+4]:translate-y-[80px] nth-[5n+6]:translate-y-[80px]'
+    if (gridSize === 3)
+      return 'nth-[3n+1]:translate-y-[80px] nth-[3n+2]:translate-y-[80px]'
+    return 'nth-[2n]:translate-y-[80px]'
+  }
+
   return (
-    <div className="flex flex-wrap gap-4 justify-center overflow-y-scroll">
+    <div className="max-w-[2120px] flex flex-wrap gap-4 justify-center overflow-y-scroll">
       <FakeBooks position="top" />
 
-      {posts.map((post, index) => {
+      {posts.map((post) => {
         const {
           title,
           _id,
@@ -31,14 +37,12 @@ export const ListBooksDesktop = ({
         } = post
         const authorLabel = `Por: ${author}`
 
-        const isDisplaced = oddGridDisplacedIndexes.includes(index)
-
         return (
           <div
             key={_id}
-            className={`relative flex! w-[290px] h-[400px] p-10 transition-all hover:bg-current/5 text-neutral-600 dark:text-neutral-200 ${isDisplaced ? 'displaced' : 'not-displaced'} ${!availableFromNavigation ? 'opacity-20' : 'opacity-100'}`}
+            className={`relative flex! w-[290px] h-[400px] p-10 transition-all hover:bg-current/5 text-zinc-200 ${getNthChildElements()}  ${!availableFromNavigation ? 'opacity-20' : 'opacity-100'}`}
           >
-            <BookBackground />
+            <BookFrame />
 
             <Link
               onClick={(e) => {
@@ -47,18 +51,18 @@ export const ListBooksDesktop = ({
               href={slug}
               className="flex flex-col items-center justify-center flex-1"
             >
-              <LogoArkanis />
+              <Image src={logoArkanis} alt="Logo Arkanis" width={48} />
 
               <div className="flex-1 flex items-center justify-center flex-col gap-8 p-1">
-                <strong className="font-pacifico text-2xl text-center font-medium">
+                <strong className="font-berkshire text-2xl text-center">
                   {title}
                 </strong>
-                <span className="font-pacifico text-lg text-center">
+                <span className="font-berkshire text-lg text-center">
                   {description}
                 </span>
               </div>
 
-              <small className="font-pacifico text-base text-center">
+              <small className="font-berkshire text-base text-center">
                 {author && authorLabel}
               </small>
             </Link>

@@ -12,11 +12,14 @@
 
 @theme inline {
   --animate-bounce: bounce 1s ease-in-out infinite;
-  --font-pacifico: var(--font-pacifico-sans);
-  --font-roboto-mono: var(--font-roboto-mono);
-  --default-mono-font-family: var(--font-roboto-mono);
+  --font-berkshire: var(--font-berkshire-variable);
   --color-regal-blue: linear-gradient(180deg,rgba(255, 0, 195, 1) 0%, rgba(0, 229, 255, 1) 100%);
   --animate-scroll: scroll-text 5s linear infinite;
+
+  --breakpoint-xs: 56rem;
+  --breakpoint-2xl: 100rem;
+  --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 140rem;
 
   @keyframes bounce {
     0%, 100% {

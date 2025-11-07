@@ -7,8 +7,7 @@ export function Stars() {
   const [position, setPosition] = useState({ top: '40%', left: '10%' })
   const [isVisible, setIsVisible] = useState(false)
 
-  // get random stars
-  useEffect(() => {
+  const createStars = () => {
     const stars = Array.from({ length: 100 }).map((_, index) => {
       const top = Math.random() * 100
       const left = Math.random() * 100
@@ -26,10 +25,9 @@ export function Stars() {
     })
 
     setStars(stars)
-  }, [])
+  }
 
-  // turn to shooting star
-  useEffect(() => {
+  const createShootingStar = () => {
     const interval = setInterval(() => {
       const top = Math.random() * 100
       const left = Math.random() * 100
@@ -42,6 +40,11 @@ export function Stars() {
     }, 4000)
 
     return () => clearInterval(interval)
+  }
+
+  useEffect(() => {
+    createStars()
+    createShootingStar()
   }, [])
 
   return (

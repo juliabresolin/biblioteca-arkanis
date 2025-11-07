@@ -1,10 +1,8 @@
 export const getGridSize = (windowWidth: number) => {
-  // mobile
-  if (windowWidth < 902) return 2
-  if (windowWidth < 1208) return 3
+  if (windowWidth < 1289) return 2
+  if (windowWidth < 1726) return 3
+  if (windowWidth < 2163) return 4
+  if (windowWidth < 2600) return 5
 
-  if (windowWidth >= 1280 && windowWidth < 1478) return 2
-  if (windowWidth >= 1280 && windowWidth < 1784) return 3
-
-  return 4
+  return 6
 }
