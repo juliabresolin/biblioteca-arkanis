@@ -59,10 +59,10 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
       <defs>
         <filter
           id="filter0_d_2701_24"
-          x="-10"
-          y="35.4298"
-          width="621.23"
-          height="212.583"
+          x="-33.4"
+          y="12.0298"
+          width="668.03"
+          height="259.383"
           filterUnits="userSpaceOnUse"
           color-interpolation-filters="sRGB"
         >
@@ -74,7 +74,7 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
             result="hardAlpha"
           />
           <feOffset />
-          <feGaussianBlur stdDeviation="5" />
+          <feGaussianBlur stdDeviation="16.7" />
           <feComposite in2="hardAlpha" operator="out" />
           <feColorMatrix
             type="matrix"
@@ -94,10 +94,10 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
         </filter>
         <filter
           id="filter1_d_2701_24"
-          x="244.773"
-          y="3.20312"
-          width="267.656"
-          height="47.3828"
+          x="221.373"
+          y="-20.1969"
+          width="314.456"
+          height="94.1828"
           filterUnits="userSpaceOnUse"
           color-interpolation-filters="sRGB"
         >
@@ -109,7 +109,7 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
             result="hardAlpha"
           />
           <feOffset />
-          <feGaussianBlur stdDeviation="5" />
+          <feGaussianBlur stdDeviation="16.7" />
           <feComposite in2="hardAlpha" operator="out" />
           <feColorMatrix
             type="matrix"
