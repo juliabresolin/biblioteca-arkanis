@@ -34,7 +34,7 @@ export function Sidebar() {
   ]
 
   return (
-    <div className="w-full max-xs:max-w-full max-w-[30%] min-w-[300px] h-full flex flex-col pl-2 pr-2 pt-4 pb-4 gap-8 max-xs:my-20">
+    <div className="w-full max-xs:max-w-full max-w-[30%] min-w-[300px] h-full flex flex-col pl-2 pr-2 pt-4 pb-4 gap-8 max-xs:mt-20">
       {pathname !== '/' && (
         <Link
           href="/"
@@ -55,7 +55,7 @@ export function Sidebar() {
           className="w-52 4xl:w-70 cursor-pointer transition-all hover:scale-101"
         />
 
-        <p className="mt-8 text-center text-sm 4xl:text-base italic">
+        <p className="mt-8 text-center text-sm max-xs:text-base 4xl:text-base italic">
           Ela chama. Ela susurra. <br />
           Ela brilha como um espelho quebrado <br />
           tentando refletir o impossível.
@@ -65,11 +65,11 @@ export function Sidebar() {
           {links.map((link) => {
             return (
               <button
-                className="group text-xs 4xl:text-sm uppercase flex items-center cursor-pointer p-2 max-xs:p-0 gap-1 max-xs:gap-0"
+                className="group text-xs max-xs:text-sm 4xl:text-sm uppercase flex items-center cursor-pointer p-2 max-xs:p-0 gap-1 max-xs:gap-0"
                 onClick={() => push(link.path)}
                 key={link.id}
               >
-                <div className="w-2 max-xs:w-[1px] h-[1px] max-xs:h-6 max-xs:group-first-of-type:hidden max-xs:mx-3 group-hover:w-6 bg-zinc-200 transition-all"></div>
+                <div className="w-2 max-xs:w-[1px] h-[1px] max-xs:h-6 max-xs:group-first-of-type:hidden max-xs:mx-2 group-hover:w-6 bg-zinc-200 transition-all"></div>
                 {link.label}
               </button>
             )

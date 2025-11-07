@@ -13,7 +13,7 @@ interface IListBooksMobile {
 
 export const ListBooksMobile = ({ posts }: IListBooksMobile) => {
   return (
-    <div className="h-fit flex gap-4 pl-4 pr-4 md:pr-8 md:pl-8">
+    <div className="h-fit flex gap-4 pl-4 pr-4 md:pr-8 md:pl-8 max-xs:mt-8">
       {posts.map((post) => {
         const {
           title,
