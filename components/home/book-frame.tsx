@@ -1,6 +1,6 @@
 import { useTheme } from 'next-themes'
 
-export function BookBackground() {
+export function BookFrame() {
   const { theme, systemTheme } = useTheme()
   const currentTheme = theme === 'system' ? systemTheme : theme
   const bookPathClass =

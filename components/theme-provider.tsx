@@ -18,7 +18,7 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return (
     <NextThemesProvider
       defaultTheme="dark"
-      storageKey="@acervoarkanis-theme"
+      storageKey="@acervoarkanis-theme-v2"
       {...props}
     >
       {children}

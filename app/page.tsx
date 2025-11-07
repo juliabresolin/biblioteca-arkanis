@@ -1,26 +1,14 @@
 'use client'
 
 import { allPosts, Post } from '@/.contentlayer/generated'
-import { useWidth } from './hooks/use-width'
 import { generateFakeBook } from './utils/generate-fake-book'
-import { getGridSize } from './utils/get-grid-size'
+import { useCallback } from 'react'
 import { ListBooksDesktop } from '@/components/home/list-books-desktop'
 import { ListBooksMobile } from '@/components/home/list-books-mobile'
-import { useCallback } from 'react'
+import { useGrid } from './hooks/use-grid'
 
 export default function Home() {
-  const windowWidth = useWidth()
-  const isDesktop = windowWidth >= 1280
-  const gridSize = getGridSize(windowWidth)
-
-  const oddGridDisplacedIndexes = Array.from(
-    { length: allPosts.length },
-    (_, index) => {
-      const gridSizeIsOdd = windowWidth >= 1478 && windowWidth < 1784
-      const multiple = gridSizeIsOdd ? 3 : 2
-      return 1 + index * multiple
-    },
-  )
+  const { gridSize, isDesktop } = useGrid()
 
   const processingFakeBooks = useCallback(
     (posts: Post[]) => {
@@ -48,12 +36,7 @@ export default function Home() {
   )
 
   if (isDesktop) {
-    return (
-      <ListBooksDesktop
-        posts={posts}
-        oddGridDisplacedIndexes={oddGridDisplacedIndexes}
-      />
-    )
+    return <ListBooksDesktop posts={posts} gridSize={gridSize} />
   }
 
   return <ListBooksMobile posts={posts} />

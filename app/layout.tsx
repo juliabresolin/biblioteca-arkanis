@@ -1,31 +1,24 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import './globals.css'
-import {
-  Pacifico,
-  Roboto_Slab as RobotoSlab,
-  Roboto_Mono as RobotoMono,
-} from 'next/font/google'
+import { Rubik, Berkshire_Swash as Berkshire, Nunito_Sans as DefaultFont } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@/components/analytics'
 import { Background } from '@/components/background'
 import { Sidebar } from '@/components/sidebar'
-import { Footer } from '@/components/footer'
+import { Footer } from '@/components/sidebar/footer'
 
-const roboto = RobotoSlab({ subsets: ['latin'] })
-const robotoMono = RobotoMono({
-  subsets: ['latin'],
-  variable: '--font-roboto-mono',
-})
-const pacifico = Pacifico({
+const font = DefaultFont({ subsets: ['latin'] })
+
+const berkshire = Berkshire({
   subsets: ['latin'],
   weight: '400',
-  variable: '--font-pacifico-sans',
+  variable: '--font-berkshire-variable',
 })
 
 export const metadata = {
   title: 'Biblioteca Arkanis',
   description:
-    'A Biblioteca Arkanis nasceu da admiração e do carinho por Arkanis e toda sua lore. Um presente de fã para fã!',
+    'Um santuário de conhecimento onde cada livro guarda sergedos, mitos esquecidos e a história viva do mundo de Arkanis.',
 }
 
 interface RootLayoutProps {
@@ -36,20 +29,20 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`relative scroll-smooth flex flex-col antialiased leading-relaxed h-screen bg-neutral-100 dark:bg-neutral-950 text-slate-900 dark:text-slate-50 ${roboto.className} ${pacifico.variable} ${robotoMono.variable}`}
+        className={`${font.className} ${berkshire.variable} bg-neutral-950 antialiased scroll-smooth`}
       >
         <ThemeProvider attribute="class" defaultTheme="system">
           <Background />
 
-          <div className="xl:overflow-hidden xl:max-h-screen max-xl:min-h-fit relative xl:absolute inset-0 z-10 flex flex-1 flex-col xl:flex-row justify-between align-middle">
+          <div className="w-full h-screen max-xs:h-fit flex max-xs:flex-col items-center text-zinc-300 underline-offset-2 max-xs:overflow-y-hidden">
             <Sidebar />
 
-            <div className="flex flex-1 h-full xl:z-10 xl:max-w-[1210px] mr-auto ml-auto overflow-x-scroll max-xl:max-w-screen max-xl:items-center max-xl:min-h-[400px]">
+            <div className="flex-1 flex h-screen overflow-y-scroll w-full">
               {children}
             </div>
-          </div>
 
-          <Footer />
+            <Footer className="hidden max-xs:flex my-8" />
+          </div>
 
           <Analytics />
         </ThemeProvider>

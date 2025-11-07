@@ -3,6 +3,7 @@ import { Metadata } from 'next'
 import { allPages } from 'contentlayer/generated'
 
 import { Mdx } from '@/components/mdx-components'
+import { Changelog } from '@/components/changelog'
 
 interface PageProps {
   params: {
@@ -62,11 +63,17 @@ export default async function PagePage({ params }: PageProps) {
     notFound()
   }
 
+  if (page.slugAsParams === 'changelog') {
+    return (
+      <Changelog page={page} />
+    )
+  }
+
   return (
-    <article className="w-full max-xl:p-8 flex justify-center h-fit m-auto">
+    <article className="w-full h-fit max-xl:p-8 flex justify-center m-auto">
       <div className="w-[600px] h-auto text-center p-8 xl:p-16 z-10 relative flex flex-col gap-12">
         <Corners />
-        <h2 className="text-3xl text-neutral-700 dark:text-neutral-50 font-bold underline underline-offset-4">
+        <h2 className="text-3xl text-neutral-700 dark:text-neutral-50 font-bold underline underline-offset-4 font-berkshire">
           {page.title}
         </h2>
         <Mdx code={page.body.code} />

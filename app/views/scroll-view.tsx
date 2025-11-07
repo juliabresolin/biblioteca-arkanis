@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import { Mousewheel } from 'swiper/modules'
 import { useState } from 'react'
 import { LogoArkanis } from '@/components/home/logo-arkanis'
-import { BookBackground } from '@/components/home/background'
+import { BookBackground } from '@/components/home/book-frame'
 import { RiArrowLeftLine, RiArrowRightLine } from 'react-icons/ri'
 
 import { allPosts } from '@/.contentlayer/generated'

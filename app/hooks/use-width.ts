@@ -10,7 +10,7 @@ export const useWidth = () => {
     useEffect(() => {
       window.addEventListener('resize', handleResize)
       return () => window.removeEventListener('resize', handleResize)
-    }, [width])
+    }, [width, handleResize])
     return width
   }
 

@@ -1,10 +1,11 @@
 'use client'
 
-import { Post } from '@/.contentlayer/generated'
 import React from 'react'
-import { BookBackground } from './background'
 import Link from 'next/link'
-import { LogoArkanis } from './logo-arkanis'
+import Image from 'next/image'
+import { Post } from '@/.contentlayer/generated'
+import { BookFrame } from './book-frame'
+import logoArkanis from '../../public/logo-arkanis.svg'
 
 interface IListBooksMobile {
   posts: Post[]
@@ -27,9 +28,9 @@ export const ListBooksMobile = ({ posts }: IListBooksMobile) => {
         return (
           <div
             key={_id}
-            className={`relative flex! w-[290px] h-[400px] p-10 transition-all hover:bg-current/5 text-neutral-600 dark:text-neutral-200 ${!availableFromNavigation ? 'opacity-20' : 'opacity-100'}`}
+            className="relative flex! w-[290px] h-[400px] p-10 transition-all hover:bg-current/5"
           >
-            <BookBackground />
+            <BookFrame />
 
             <Link
               onClick={(e) => {
@@ -38,18 +39,18 @@ export const ListBooksMobile = ({ posts }: IListBooksMobile) => {
               href={slug}
               className="flex flex-col items-center justify-center flex-1"
             >
-              <LogoArkanis />
+              <Image src={logoArkanis} alt="Logo Arkanis" width={48} />
 
               <div className="flex-1 flex items-center justify-center flex-col gap-8 p-1">
-                <strong className="font-pacifico text-2xl text-center font-medium">
+                <strong className="font-berkshire text-2xl text-center font-medium">
                   {title}
                 </strong>
-                <span className="font-pacifico text-lg text-center">
+                <span className="font-berkshire text-lg text-center">
                   {description}
                 </span>
               </div>
 
-              <small className="font-pacifico text-base text-center">
+              <small className="font-berkshire text-base text-center">
                 {author && authorLabel}
               </small>
             </Link>
