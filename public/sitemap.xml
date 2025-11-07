@@ -1,29 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://bibliotecaarkanis.com.br/changelog</loc>
+    <lastmod>2025-11-07T02:17:27.416Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
     <loc>https://bibliotecaarkanis.com.br/contribuir</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/reportar</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/sobre</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/a-falacia-do-fluxo</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -32,56 +39,70 @@
     <loc
       >https://bibliotecaarkanis.com.br/a-menina-que-conheceu-sua-fraqueza</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/a-prefeitura</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/adeus</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/arkerum</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/as-respostas-de-quel</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/aviso-para-seu-bira</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/calculo-rn</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/camalhacos-de-arkanya-vol-666</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/carta-a-prefeitura</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/carta-de-despedida-davi</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -90,77 +111,91 @@
     <loc
       >https://bibliotecaarkanis.com.br/carta-oficial-sindicato-mineradores</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/carta-oficial</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/carta-para-a-prefeitura</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/carta-para-marcos</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/carta-para-raul</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/carta-sobre-valigma</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/circe</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/comunicado-a-imprensa</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/comunicado-oficial</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/contos-de-malena-vol-1</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/convite</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/d-19-decifer</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/d19</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -169,189 +204,252 @@
     <loc
       >https://bibliotecaarkanis.com.br/desgraca-primavera-eu-venci-verao-bom</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
-    <loc>https://bibliotecaarkanis.com.br/despedida</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <loc>https://bibliotecaarkanis.com.br/despedida-leonardo</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/despedida-tayrk</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/dezembro-doismilevinte</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/diario-de-fusrobya</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/diario-de-pesquisa-ruinas</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/diario-de-um-radialista</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/diario-oficial-prefeitura</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/diario-roubado-jota</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/documento-confidencial</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/dois-mil-e-cinco</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/e-agora</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/ela</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/ele-se-foi-em-dois-mil-e-oito</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/elevacoes-dos-obstinados</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/ensaio-de-alerta</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/ensaio-sobre-os-especialistas</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/ensaio</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/era-uma-vez-clara-santos</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/estudos-preliminares</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/eu-vi-um-cachorro</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/eu-vi-uma-gata</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/folheto-antigo</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/hino-valigma</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/historias-do-fluxo-rasgwa</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/hoje-vi-um-jovem</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/jota-txt</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/la-poema</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/laudo-medico-abismo</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/laudo-medico-araldo</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/lohikaarme-e-feyhara</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/mae-jota</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/mae</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/marilia</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/meus-passos</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/o-fim</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -360,168 +458,224 @@
     <loc
       >https://bibliotecaarkanis.com.br/o-legado-fragmentado-de-clara-santos</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/o-milagre-inesperado</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/o-perigo-de-decodificar</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/o-perigo-do-lobisomem</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/o-que-seria</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/o-que-vemos</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/oi-filho</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/oi-mae</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/ordo-inanis-est</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/os-lohikaarme</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/palavras-chave-especialistas</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/para-bia</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/para-malena</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/para-pac</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/plano-de-desenvolvimento</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/propaganda-oficial-da-fabrica</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/registro-014</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/registro-022</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/registros-de-ruinas</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/relato-arthur</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/relatorio-de-limitacao</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/relatorio-policial</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/reticencias-desconhecido</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/reticencias</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/solicitacao-ao-sindicato</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/trabalho-de-redacao</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/tratado-sobre-o-silencio</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/trato-feito</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/triste</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/um-convite</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/valigma-primavera-valigma-outono</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/valigma-soberba</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -530,7 +684,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/a-dupla-atomica</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -539,7 +693,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-1</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -548,7 +702,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-101</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -557,7 +711,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-2</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -566,7 +720,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-59</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -575,7 +729,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-66</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -584,7 +738,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-altair</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -593,7 +747,7 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-desconhecido</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -602,135 +756,56 @@
     <loc
       >https://bibliotecaarkanis.com.br/contos-de-arkanya/contos-de-arkanya-vol-x</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/entidades/bala-likah</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/entidades/gafas</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/entidades/markos</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/entidades/monah</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/entidades/o-medo</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/entidades/o-rato</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/entidades/samir</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/moah/diario-do-moah-dia-56</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/moah/diario-do-moah-dia-84</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/moah/diario-do-moah-dia-x</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-carolina</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc
-      >https://bibliotecaarkanis.com.br/farol/o-meu-farol-de-agora-gabepeixe</loc
-    >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-malena</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-nogal</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-pac</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-quel</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/farol/o-seu-farol-amora</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1</priority>
-  </url>
-
-  <url>
-    <loc>https://bibliotecaarkanis.com.br/farol/o-seu-farol-ljoga</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -739,35 +814,35 @@
     <loc
       >https://bibliotecaarkanis.com.br/fantasmas/carta-de-alexandre-barbosa</loc
     >
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/carta-de-chieko-tanaka</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/carta-de-elise-laurent</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/carta-de-laudemio</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/carta-de-malcom-carter</loc>
-    <lastmod>2025-11-04T12:43:13.612Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -776,28 +851,28 @@
     <loc
       >https://bibliotecaarkanis.com.br/fantasmas/carta-de-nadezhda-ivanova</loc
     >
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/o-chamado-elise</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/o-chamado-malcom</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/obituario-de-davinor</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -806,28 +881,135 @@
     <loc
       >https://bibliotecaarkanis.com.br/fantasmas/reflexao-dos-codificadores</loc
     >
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/relatos-guardioes</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/fantasmas/reticencias-alexandre</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/moah/carta-de-despedida</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/moah/carta-para-mainha</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/moah/diario-do-moah-dia-56</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/moah/diario-do-moah-dia-84</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/moah/diario-do-moah-dia-x</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/moah/diario-nunca-aberto</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/moah/os-perigos-de-valigma</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-carolina</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc
+      >https://bibliotecaarkanis.com.br/farol/o-meu-farol-de-agora-gabepeixe</loc
+    >
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-malena</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-nogal</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-pac</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/farol/o-meu-farol-quel</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/farol/o-seu-farol-amora</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://bibliotecaarkanis.com.br/farol/o-seu-farol-ljoga</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/algo-desconhecido</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
@@ -836,140 +1018,140 @@
     <loc
       >https://bibliotecaarkanis.com.br/preludio/as-que-foram-as-que-ficaram</loc
     >
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/flor-sem-raizes</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/livro-remendado</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/marco-2024</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-beamom</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-guaxinim</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-guhzera</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-himaru</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-jvnq</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-ljoga</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-malena</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-meiaum</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-mireis</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-nicklink</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-nofaxu</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-nogal</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-pac</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-quel</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
     <loc>https://bibliotecaarkanis.com.br/preludio/para-serra</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
 
   <url>
-    <loc>https://bibliotecaarkanis.com.br/spinoffs/333/resume</loc>
-    <lastmod>2025-11-04T12:43:13.613Z</lastmod>
+    <loc>https://bibliotecaarkanis.com.br/spinoffs/333/contos-de-rubranya</loc>
+    <lastmod>2025-11-07T02:17:27.417Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
