@@ -1,14 +1,13 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import logo from '../../public/logo-rubranya.svg'
-import Image from 'next/image'
 import { Timer } from './timer'
 import { Qrcode } from './qrcode'
 import { Footer } from './footer'
 import { useGrid } from '@/app/hooks/use-grid'
 import { RiArrowLeftSLine } from 'react-icons/ri'
 import Link from 'next/link'
+import { Logo } from './logo'
 
 export function Sidebar() {
   const { push } = useRouter()
@@ -48,11 +47,9 @@ export function Sidebar() {
       <Timer />
 
       <div className="flex-1 flex flex-col justify-center items-center">
-        <Image
-          src={logo}
-          alt="Biblioteca Arkanis"
+        <Logo
+          className="w-52 4xl:w-70 h-fit cursor-pointer transition-all hover:scale-101"
           onClick={() => push('/')}
-          className="w-52 4xl:w-70 cursor-pointer transition-all hover:scale-101"
         />
 
         <p className="mt-8 text-center text-sm max-xs:text-base 4xl:text-base italic">
