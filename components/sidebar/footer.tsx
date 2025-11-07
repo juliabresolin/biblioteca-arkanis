@@ -25,6 +25,10 @@ export const Footer = ({ className = '' }: IFooter) => {
         >
           arkanis.com.br
         </Link>
+        <hr className="w-[1px] h-[12px] bg-zinc-200" />
+        <Link href="/changelog" className="hover:opacity-80">
+          changelog
+        </Link>
       </div>
       <div className="inline">
         2025 | Criado, desenhado e construído com muito amor por
