@@ -1,6 +1,9 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import './globals.css'
-import { Rubik, Berkshire_Swash as Berkshire, Nunito_Sans as DefaultFont } from 'next/font/google'
+import {
+  Berkshire_Swash as Berkshire,
+  Nunito_Sans as DefaultFont,
+} from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@/components/analytics'
 import { Background } from '@/components/background'

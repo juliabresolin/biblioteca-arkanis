@@ -15,7 +15,6 @@ export function Sidebar() {
   const { isDesktop } = useGrid()
   const pathname = usePathname()
 
-
   const links = [
     {
       id: 'info',
@@ -37,11 +36,14 @@ export function Sidebar() {
   return (
     <div className="w-full max-xs:max-w-full max-w-[30%] min-w-[300px] h-full flex flex-col pl-2 pr-2 pt-4 pb-4 gap-8 max-xs:my-20">
       {pathname !== '/' && (
-        <Link href="/" className='flex flex-row absolute top-4 left-4 text-xs uppercase items-center hover:underline'>
-          <RiArrowLeftSLine size={24}/>
+        <Link
+          href="/"
+          className="flex flex-row absolute top-4 left-4 text-xs uppercase items-center hover:underline"
+        >
+          <RiArrowLeftSLine size={24} />
           Início
         </Link>
-      )} 
+      )}
 
       <Timer />
 

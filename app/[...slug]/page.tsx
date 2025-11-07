@@ -64,9 +64,7 @@ export default async function PagePage({ params }: PageProps) {
   }
 
   if (page.slugAsParams === 'changelog') {
-    return (
-      <Changelog page={page} />
-    )
+    return <Changelog page={page} />
   }
 
   return (
