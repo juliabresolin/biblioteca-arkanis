@@ -36,8 +36,8 @@ export default function Home() {
   )
 
   console.log(
-    'unavailable:',
-    allPosts.filter((post) => !post.available),
+    '%c 01001110 01001111 01010011 00100000 01010110 01000101 01001101 01001111 01010011 00100000 01001110 01001111 00100000 01010000 01001111 01001110 01010100 01001111',
+    'background: #19d60f; color: #181818',
   )
 
   if (isDesktop) {

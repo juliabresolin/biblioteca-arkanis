@@ -14,7 +14,7 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
       className={className}
       onClick={onClick}
     >
-      <g clip-path="url(#clip0_2701_24)">
+      <g clipPath="url(#clip0_2701_24)">
         <g filter="url(#filter0_d_2701_24)">
           <path
             d="M289.769 148.397L275.459 185.808L229.155 144.447L227.674 179.902C226.451 181.166 217.944 174.253 216.384 172.989C212.536 169.868 203.989 162.856 203.93 157.78C203.772 143.321 206.891 125.268 207.956 110.473C209.101 94.7902 209.003 78.9491 211.055 63.3449L240.484 53.8639L233.596 95.2248L259.906 68.7372L262.156 69.0928L278.914 82.9192L244.57 123.529L245.873 126.808L266.637 145.435L299.579 64.3918L326.245 55.8194L329.166 130.976C329.363 131.628 331.396 132.635 331.672 132.635H346.456C347.857 131.766 347.818 130.68 347.976 129.238C350.009 111.975 346.377 90.7608 347.897 73.0629L337.081 57.7749L370.635 73.0037L398.188 130.66V64.6683C406.873 66.4855 416.031 71.4235 423.808 75.9863V221.756C423.808 221.934 422.229 223.514 421.854 223.238L373.556 133.603V196.158L371.543 197.205L347.917 180.396V148.378H330.172L334.1 238.012L308.244 230.131C307.573 229.835 306.507 228.117 306.507 227.682V148.397H289.75H289.769ZM306.527 131.154V106.029L296.717 131.075C297.289 133.425 305.836 133.327 306.527 131.154Z"
@@ -64,9 +64,9 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
           width="668.03"
           height="259.383"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
@@ -99,9 +99,9 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
           width="314.456"
           height="94.1828"
           filterUnits="userSpaceOnUse"
-          color-interpolation-filters="sRGB"
+          colorInterpolationFilters="sRGB"
         >
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feColorMatrix
             in="SourceAlpha"
             type="matrix"
