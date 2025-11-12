@@ -13,6 +13,7 @@
 @theme inline {
   --animate-bounce: bounce 1s ease-in-out infinite;
   --font-berkshire: var(--font-berkshire-variable);
+  --font-quote: var(--font-quote-variable);
   --color-regal-blue: linear-gradient(180deg,rgba(255, 0, 195, 1) 0%, rgba(0, 229, 255, 1) 100%);
   --animate-scroll: scroll-text 5s linear infinite;
 

@@ -7,8 +7,8 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
   return (
     <svg
       width="602"
-      height="239"
-      viewBox="0 0 602 239"
+      height="259"
+      viewBox="0 0 602 259"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
@@ -128,7 +128,7 @@ export const Logo = ({ className = '', onClick }: ILogo) => {
           />
         </filter>
         <clipPath id="clip0_2701_24">
-          <rect width="602" height="239" fill="white" />
+          <rect width="602" height="259" fill="white" />
         </clipPath>
       </defs>
     </svg>

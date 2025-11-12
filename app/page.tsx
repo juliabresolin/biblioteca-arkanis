@@ -35,6 +35,11 @@ export default function Home() {
       .filter((post) => post.available),
   )
 
+  console.log(
+    'unavailable:',
+    allPosts.filter((post) => !post.available),
+  )
+
   if (isDesktop) {
     return <ListBooksDesktop posts={posts} gridSize={gridSize} />
   }

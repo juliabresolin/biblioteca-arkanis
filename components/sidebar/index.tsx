@@ -52,7 +52,7 @@ export function Sidebar() {
           onClick={() => push('/')}
         />
 
-        <p className="mt-8 text-center text-sm max-xs:text-base 4xl:text-base italic">
+        <p className="mt-2 text-center text-sm max-xs:text-base 4xl:text-base italic">
           Ela chama. Ela susurra. <br />
           Ela brilha como um espelho quebrado <br />
           tentando refletir o impossível.

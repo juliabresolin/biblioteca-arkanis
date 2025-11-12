@@ -76,7 +76,7 @@ export default async function PostPage({ params }: PostProps) {
         )}
       </ul>
 
-      <div className="text-base lg:text-lg leading-relaxed ident-4 space-y-4 [&_h2]:font-berkshire [&_h3]:font-berkshire [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:ml-6 [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-left md:[&_blockquote]:text-center [&_blockquote]:text-sm [&_blockquote]:p-4 md:[&_blockquote]:p-8 [&_blockquote]:mb-16 [&_code]:font-bold [&_code]:text-sm">
+      <div className="text-base lg:text-lg leading-relaxed ident-4 space-y-4 [&_h2]:font-berkshire [&_h3]:font-berkshire [&_h2]:text-2xl [&_h3]:text-xl [&_h2]:mt-10 [&_h2]:mb-10 [&_ol]:list-decimal [&_ol]:inline-flex [&_ol]:flex-col [&_ol]:items-center [&_ol]:ml-6 [&_ol]:text-left [&_ol]:leading-loose [&_blockquote]:border [&_blockquote]:text-left md:[&_blockquote]:text-center [&_blockquote]:text-sm [&_blockquote]:p-4 md:[&_blockquote]:p-8 [&_blockquote]:mb-16 [&_.quote]:max-w-2xl [&_.quote]:mx-auto [&_.quote>blockquote]:font-quote [&_.quote>blockquote]:mb-0 [&_.quote>blockquote]:italic [&_.quote>blockquote]:text-xl [&_.quote>blockquote]:border-0 [&_code]:font-bold [&_code]:text-sm [&_small]:text-xs [&_small]:opacity-70 [&_hr]:my-12 [&_hr]:opacity-20">
         <Mdx code={code} />
       </div>
 

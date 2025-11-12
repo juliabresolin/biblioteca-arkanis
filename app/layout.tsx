@@ -2,7 +2,8 @@
 import './globals.css'
 import {
   Berkshire_Swash as Berkshire,
-  Nunito_Sans as DefaultFont,
+  Lato as DefaultFont,
+  Playfair_Display as QuoteFont,
 } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@/components/analytics'
@@ -10,12 +11,18 @@ import { Background } from '@/components/background'
 import { Sidebar } from '@/components/sidebar'
 import { Footer } from '@/components/sidebar/footer'
 
-const font = DefaultFont({ subsets: ['latin'] })
+const font = DefaultFont({ subsets: ['latin'], weight: '400' })
 
 const berkshire = Berkshire({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-berkshire-variable',
+})
+
+const quote = QuoteFont({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-quote-variable',
 })
 
 export const metadata = {
@@ -32,7 +39,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${font.className} ${berkshire.variable} bg-neutral-950 antialiased scroll-smooth`}
+        className={`${font.className} ${quote.variable} ${berkshire.variable} bg-neutral-950 antialiased scroll-smooth`}
       >
         <ThemeProvider attribute="class" defaultTheme="system">
           <Background />
