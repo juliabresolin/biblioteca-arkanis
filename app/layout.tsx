@@ -11,7 +11,7 @@ import { Sidebar } from '@/components/sidebar'
 import { Footer } from '@/components/sidebar/footer'
 
 import './globals.css'
-import 'react-cmdk/dist/cmdk.css'
+// import 'react-cmdk/dist/cmdk.css'
 
 const font = DefaultFont({ subsets: ['latin'], weight: '400' })
 

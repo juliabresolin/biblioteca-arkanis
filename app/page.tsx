@@ -7,7 +7,7 @@ import { ListBooksDesktop } from '@/components/home/list-books-desktop'
 import { ListBooksMobile } from '@/components/home/list-books-mobile'
 import { useGrid } from './hooks/use-grid'
 import { printLog } from './utils/print-log'
-import { Search } from '@/components/search'
+// import { Search } from '@/components/search'
 
 export default function Home() {
   const { gridSize, isDesktop } = useGrid()
