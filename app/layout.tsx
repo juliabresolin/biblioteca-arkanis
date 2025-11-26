@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-page-custom-font */
-import './globals.css'
 import {
   Berkshire_Swash as Berkshire,
   Lato as DefaultFont,
@@ -10,6 +9,9 @@ import { Analytics } from '@/components/analytics'
 import { Background } from '@/components/background'
 import { Sidebar } from '@/components/sidebar'
 import { Footer } from '@/components/sidebar/footer'
+
+import './globals.css'
+import 'react-cmdk/dist/cmdk.css'
 
 const font = DefaultFont({ subsets: ['latin'], weight: '400' })
 
@@ -47,7 +49,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <div className="w-full h-screen max-xs:h-fit flex max-xs:flex-col items-center text-zinc-300 underline-offset-2 max-xs:overflow-y-hidden">
             <Sidebar />
 
-            <div className="flex-1 flex h-screen overflow-y-scroll w-full">
+            <div className="flex-1 flex h-full overflow-y-scroll w-full">
               {children}
             </div>
 

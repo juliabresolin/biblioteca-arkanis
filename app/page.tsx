@@ -2,10 +2,12 @@
 
 import { allPosts, Post } from '@/.contentlayer/generated'
 import { generateFakeBook } from './utils/generate-fake-book'
-import { useCallback } from 'react'
+import { useCallback, useEffect } from 'react'
 import { ListBooksDesktop } from '@/components/home/list-books-desktop'
 import { ListBooksMobile } from '@/components/home/list-books-mobile'
 import { useGrid } from './hooks/use-grid'
+import { printLog } from './utils/print-log'
+import { Search } from '@/components/search'
 
 export default function Home() {
   const { gridSize, isDesktop } = useGrid()
@@ -35,13 +37,17 @@ export default function Home() {
       .filter((post) => post.available),
   )
 
-  console.log(
-    '%c 01001110 01001111 01010011 00100000 01010110 01000101 01001101 01001111 01010011 00100000 01001110 01001111 00100000 01010000 01001111 01001110 01010100 01001111',
-    'background: #19d60f; color: #181818',
-  )
+  useEffect(() => {
+    printLog()
+  }, [])
 
   if (isDesktop) {
-    return <ListBooksDesktop posts={posts} gridSize={gridSize} />
+    return (
+      <div className="relative h-full flex flex-col">
+        {/* <Search posts={posts} /> */}
+        <ListBooksDesktop posts={posts} gridSize={gridSize} />
+      </div>
+    )
   }
 
   return <ListBooksMobile posts={posts} />

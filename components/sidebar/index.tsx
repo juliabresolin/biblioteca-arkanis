@@ -1,7 +1,6 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { Timer } from './timer'
 import { Qrcode } from './qrcode'
 import { Footer } from './footer'
 import { useGrid } from '@/app/hooks/use-grid'
@@ -43,8 +42,6 @@ export function Sidebar() {
           Início
         </Link>
       )}
-
-      <Timer />
 
       <div className="flex-1 flex flex-col justify-center items-center">
         <Logo
