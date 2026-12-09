@@ -26,6 +26,8 @@ npm run preview      # serve the build locally
 npm run check        # type-check .astro and .ts files
 npm run format       # format with Prettier
 npm run format:check # check formatting
+npx tsc -p functions/tsconfig.json   # type-check the Pages Functions (functions/, server/)
+npx wrangler pages dev dist          # run the built site with the form API (see docs/forms-setup.md)
 ```
 
 Before you finish a task, run `npm run build` and `npm run format:check`. Both must pass.

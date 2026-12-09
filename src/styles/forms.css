@@ -516,6 +516,11 @@ fieldset.field > .field-head {
 }
 
 /* Submit */
+/* Turnstile shows only when it needs the reader (interaction-only). */
+.turnstile:empty {
+  display: none;
+}
+
 .submit-row {
   display: flex;
   flex-wrap: wrap;

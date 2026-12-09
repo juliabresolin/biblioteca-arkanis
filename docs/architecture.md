@@ -45,15 +45,15 @@ Wrap every read/write in `try/catch`: storage can be unavailable.
 
 ## Forms
 
-`/contribuir` and `/reportar` post `multipart/form-data` to `/api/contribuir` and `/api/reportar` (Cloudflare Pages Functions in `functions/api/…`, still to build). Field names: `titulo`, `autor`, `colecao`, `onde`, `texto`, `prints` (files), `nome`, `contato`; and `tipo`, `livro`, `livro_slug`, `descricao`, `prints`, `contato`. The UI (`src/scripts/forms.ts`) validates first and shows the failure alert for any non-2xx answer. The functions will use:
+`/contribuir` and `/reportar` post `multipart/form-data` to `/api/contribuir` and `/api/reportar`: Cloudflare Pages Functions in `functions/api/`, with the shared handling in `server/forms.ts`. Field names: `titulo`, `autor`, `colecao`, `onde`, `texto`, `prints` (files), `nome`, `contato`; and `tipo`, `livro`, `livro_slug`, `descricao`, `prints`, `contato`.
 
-- **Turnstile** (invisible/managed) against spam, verified server-side;
-- **D1** table for submissions with a status: `new`, `reviewing`, `accepted`, `published`, `rejected`;
-- **R2** for uploaded screenshots (PNG/JPG, up to 5 × 10 MB);
-- a **Discord webhook** to a private channel to notify new submissions (no personal profiles exposed);
+- **Turnstile** (managed, shown only when needed) against spam: the widget is in `FormArea.astro`, the token is verified server-side.
+- **D1** (`DB`): tables `submissions` and `reports` (`migrations/0001_forms.sql`) with a status: `new`, `reviewing`, `accepted`, `published`, `rejected`.
+- **R2** (`PRINTS`, private): screenshots (PNG/JPG checked by their first bytes, up to 5 × 10 MB).
+- a **Discord webhook** to a private channel for new items (never with the contact).
 - later, an admin page protected by **Cloudflare Access** to review submissions.
 
-Contact details are optional, used only to reply, never shown, and deleted when the submission is closed. Secrets go in Cloudflare environment variables (`.dev.vars` locally, never committed).
+The UI (`src/scripts/forms.ts`) validates first; it shows the success panel for a 201, a Turnstile message for a 403 and the generic failure otherwise. Contact details are optional, used only to reply, never shown, and deleted when the item is closed. Secrets go in Cloudflare environment variables (`.dev.vars` locally, never committed). **Setup and local testing: [forms-setup.md](forms-setup.md).**
 
 ## Fonts and assets
 

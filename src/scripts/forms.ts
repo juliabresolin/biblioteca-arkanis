@@ -7,6 +7,13 @@
   The form posts multipart data to its action (Cloudflare Pages Functions).
 */
 
+declare global {
+  interface Window {
+    /** Cloudflare Turnstile, loaded by FormArea.astro. */
+    turnstile?: { reset: (widget?: string) => void };
+  }
+}
+
 const MAX_FILES = 5;
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const FILE_TYPES = ['image/png', 'image/jpeg'];
@@ -261,18 +268,25 @@ function setupForm(form: HTMLFormElement) {
     setSending(true);
     const started = Date.now();
     let ok = false;
+    let reason = 'network';
     try {
       const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
       ok = response.ok;
+      if (response.status === 403) reason = 'turnstile';
     } catch {
       ok = false;
     }
+    // A Turnstile token is good for one request only: get a fresh one.
+    window.turnstile?.reset();
     const wait = MIN_SENDING_MS - (Date.now() - started);
     if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
     setSending(false);
 
     if (ok) showSuccess();
     else {
+      for (const text of failure.querySelectorAll<HTMLElement>('[data-failure-text]')) {
+        text.hidden = text.dataset.failureText !== reason;
+      }
       failure.hidden = false;
       failure.scrollIntoView({ block: 'nearest' });
     }
@@ -296,3 +310,5 @@ function setupForm(form: HTMLFormElement) {
 }
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-form]')) setupForm(form);
+
+export {};

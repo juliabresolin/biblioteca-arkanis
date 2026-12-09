@@ -15,7 +15,7 @@
 4. [x] Reader: paper, pagination, progress, sidebar, reading settings (desktop, tablet panel, mobile sheet)
 5. [x] Search in the shelf (title, author and text, with excerpts)
 6. [x] Inner pages: Sobre, Changelog, 404
-7. [ ] Forms: ~~`/contribuir`, `/reportar` UI~~ (done; they post to `/api/contribuir` and `/api/reportar`), then Pages Functions + D1 + Turnstile + R2 + Discord webhook
+7. [x] Forms: `/contribuir`, `/reportar` UI and backend (Pages Functions + D1 + R2 + Turnstile + Discord webhook); setup in `forms-setup.md`
 8. [ ] Share image per book (1200×630) generated at build time
 9. [ ] Cloudflare Pages project, preview deploys, Web Analytics
 10. [ ] Launch: move the domain, make `v2` the default branch, pause Vercel

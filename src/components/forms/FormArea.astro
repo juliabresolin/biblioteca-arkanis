@@ -15,6 +15,12 @@ interface Props {
 }
 
 const { id, action, label, submitLabel, successTitle, anotherLabel } = Astro.props;
+
+// Turnstile (spam protection). In `npm run dev` without a key, Cloudflare's test key
+// (always passes) is used; in production the key must be set (docs/forms-setup.md).
+const TURNSTILE_TEST_KEY = '1x00000000000000000000AA';
+const turnstileKey =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TURNSTILE_TEST_KEY : '');
 ---
 
 <div class="form-area" data-form-area>
@@ -62,12 +68,27 @@ const { id, action, label, submitLabel, successTitle, anotherLabel } = Astro.pro
       </svg>
       <div class="alert-body">
         <strong class="alert-title">Não foi possível enviar agora</strong>
-        <span class="alert-text">
+        <span class="alert-text" data-failure-text="network">
           A conexão falhou no caminho. Nada do que você escreveu se perdeu: é só tentar de novo
           daqui a pouco.
         </span>
+        <span class="alert-text" hidden data-failure-text="turnstile">
+          Não conseguimos confirmar que é uma pessoa enviando. Nada do que você escreveu se perdeu:
+          espere a verificação acima terminar e tente de novo.
+        </span>
       </div>
     </div>
+
+    {turnstileKey && (
+      <div
+        class="cf-turnstile turnstile"
+        data-sitekey={turnstileKey}
+        data-theme="dark"
+        data-language="pt-br"
+        data-appearance="interaction-only"
+        data-size="flexible"
+      />
+    )}
 
     <div class="submit-row">
       <button type="submit" class="button-primary" aria-busy="false" data-submit>
@@ -130,3 +151,5 @@ const { id, action, label, submitLabel, successTitle, anotherLabel } = Astro.pro
     </div>
   </div>
 </div>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
