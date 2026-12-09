@@ -28,14 +28,14 @@ src/
   layouts/           Page layouts (BaseLayout sets fonts, meta tags and favicons)
   pages/             Routes
   styles/
-    tokens.css       Design tokens from the design system
+    tokens.css       Design tokens (English names)
     global.css       Base styles, focus ring and reduced motion
 ```
 
 ## Design
 
 - Fonts are self-hosted with Fontsource: **Pixelify Sans** (interface), **Crimson Pro** (reading) and **Atkinson Hyperlegible** (the "Legível" reading option).
-- Token names follow the design system (`--fundo-pagina`, `--relevo-box`, `--foco`, …).
+- Design tokens live in `src/styles/tokens.css` with English names (`--color-bg-page`, `--shadow-bevel-box`, `--color-focus`, …). Each one maps to a token in the design system.
 - No rounded corners, no emoji, no justified text. Keyboard focus is a yellow 3px pixel ring.
 
 ## Conventions

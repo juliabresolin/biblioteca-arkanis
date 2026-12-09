@@ -17,19 +17,19 @@ import Brand from '@/components/Brand.astro';
 
 <style>
   .site-header {
-    padding: 14px var(--espaco-5);
-    background: var(--fundo-cabecalho);
-    border-bottom: var(--borda-pixel) solid var(--tinta-borda);
+    padding: 14px var(--space-5);
+    background: var(--color-bg-header);
+    border-bottom: var(--border-pixel) solid var(--color-border);
     box-shadow: 0 3px 0 #2a2236;
   }
 
   .placeholder {
-    max-width: var(--largura-conteudo);
+    max-width: var(--width-content);
     margin: 0 auto;
-    padding: var(--espaco-8) var(--espaco-5);
+    padding: var(--space-8) var(--space-5);
     display: flex;
     flex-direction: column;
-    gap: var(--espaco-4);
+    gap: var(--space-4);
   }
 
   h1 {
@@ -37,18 +37,18 @@ import Brand from '@/components/Brand.astro';
     font-size: clamp(30px, 5vw, 52px);
     font-weight: 700;
     line-height: 1.05;
-    text-shadow: 4px 4px 0 var(--arkanis-vermelho-sombra);
+    text-shadow: 4px 4px 0 var(--color-arkanis-red-shadow);
   }
 
   p {
     font-size: 1.375rem;
-    color: var(--texto-secundario);
+    color: var(--color-text-secondary);
   }
 
   .note {
-    font-family: var(--fonte-pixel);
+    font-family: var(--font-pixel);
     font-size: 1rem;
     letter-spacing: 1px;
-    color: var(--texto-apagado);
+    color: var(--color-text-muted);
   }
 </style>

@@ -1,100 +1,101 @@
 /*
-  Design tokens da Biblioteca Arkanis.
-  Gerado a partir do sistema de design (tokens.json). Os nomes seguem os tokens do sistema.
+  Biblioteca Arkanis design tokens.
+  Generated from the design system (tokens.json), with token names translated to English.
+  Breakpoints are listed for reference only: CSS custom properties do not work inside media queries.
 */
 
 :root {
   color-scheme: dark;
 
-  /* Cores */
-  --fundo-pagina: #0e0b14;
-  --fundo-cabecalho: #15111d;
-  --fundo-rodape: #0a0810;
-  --superficie-box: #1c1726;
-  --relevo-claro: #3b3150;
-  --relevo-escuro: #0a0710;
-  --tinta-borda: #000000;
-  --texto-forte: #ffffff;
-  --texto-principal: #e9e4f2;
-  --texto-secundario: #cfc7dd;
-  --texto-apagado: #a79fb8;
-  --arkanya-magenta: #c13bd9;
-  --arkanya-magenta-ativo: #b232cb;
-  --arkanya-lilas: #e07bff;
-  --arkanya-lavanda: #c9a6ff;
-  --arkanis-vermelho: #e8263c;
-  --arkanis-vermelho-texto: #f03c50;
-  --arkanis-vermelho-botao: #b81e32;
-  --arkanis-vermelho-sombra: #6e0f1c;
-  --link-amarelo: #f2d04b;
-  --foco: #f2d04b;
-  --xp-verde: #7ee34b;
-  --xp-verde-sombra: #4e9a2a;
-  --botao-mc: #6b6b6b;
-  --botao-mc-luz: #aaaaaa;
-  --botao-mc-sombra: #3a3a3a;
-  --campo-borda: #a0a0a0;
-  --colecao-cartas: #e8263c;
-  --colecao-diarios: #d9a441;
-  --colecao-contos: #b04be0;
-  --colecao-farol: #f2d04b;
-  --colecao-documentos: #4fa3e0;
-  --colecao-poemas: #3fd6a8;
-  --colecao-ensaios: #b7bcc8;
-  --colecao-registros: #e37a3b;
-  --fantasma-denix: #4cc96a;
-  --fantasma-gris: #f28c38;
-  --fantasma-amora: #b04be0;
-  --fantasma-milo: #7ec8f2;
-  --fantasma-tucupi: #f2d04b;
-  --fantasma-trevor: #9a9aa6;
-  --fantasma-gg: #f4f1fa;
-  --fantasma-zephiro: #e8263c;
-  --fantasma-olho: #1a1424;
-  --papel-pergaminho: #f3e6c4;
-  --papel-pergaminho-tinta: #2b2118;
-  --papel-pergaminho-apoio: #6e5a3e;
-  --papel-claro: #fbfaf7;
-  --papel-claro-tinta: #1a1a1a;
-  --papel-contraste: #000000;
-  --papel-contraste-tinta: #ffffff;
-  --papel-contraste-destaque: #ffe27a;
+  /* Colors */
+  --color-bg-page: #0e0b14;
+  --color-bg-header: #15111d;
+  --color-bg-footer: #0a0810;
+  --color-surface: #1c1726;
+  --color-bevel-light: #3b3150;
+  --color-bevel-dark: #0a0710;
+  --color-border: #000000;
+  --color-text-strong: #ffffff;
+  --color-text: #e9e4f2;
+  --color-text-secondary: #cfc7dd;
+  --color-text-muted: #a79fb8;
+  --color-arkanya-magenta: #c13bd9;
+  --color-arkanya-magenta-active: #b232cb;
+  --color-arkanya-lilac: #e07bff;
+  --color-arkanya-lavender: #c9a6ff;
+  --color-arkanis-red: #e8263c;
+  --color-arkanis-red-text: #f03c50;
+  --color-arkanis-red-button: #b81e32;
+  --color-arkanis-red-shadow: #6e0f1c;
+  --color-link: #f2d04b;
+  --color-focus: #f2d04b;
+  --color-xp: #7ee34b;
+  --color-xp-shadow: #4e9a2a;
+  --color-button: #6b6b6b;
+  --color-button-light: #aaaaaa;
+  --color-button-dark: #3a3a3a;
+  --color-field-border: #a0a0a0;
+  --color-collection-letters: #e8263c;
+  --color-collection-diaries: #d9a441;
+  --color-collection-tales: #b04be0;
+  --color-collection-lighthouse: #f2d04b;
+  --color-collection-documents: #4fa3e0;
+  --color-collection-poems: #3fd6a8;
+  --color-collection-essays: #b7bcc8;
+  --color-collection-records: #e37a3b;
+  --color-ghost-denix: #4cc96a;
+  --color-ghost-gris: #f28c38;
+  --color-ghost-amora: #b04be0;
+  --color-ghost-milo: #7ec8f2;
+  --color-ghost-tucupi: #f2d04b;
+  --color-ghost-trevor: #9a9aa6;
+  --color-ghost-gg: #f4f1fa;
+  --color-ghost-zephiro: #e8263c;
+  --color-ghost-eye: #1a1424;
+  --color-paper-parchment: #f3e6c4;
+  --color-paper-parchment-ink: #2b2118;
+  --color-paper-parchment-muted: #6e5a3e;
+  --color-paper-light: #fbfaf7;
+  --color-paper-light-ink: #1a1a1a;
+  --color-paper-contrast: #000000;
+  --color-paper-contrast-ink: #ffffff;
+  --color-paper-contrast-accent: #ffe27a;
 
-  /* Fontes */
-  --fonte-pixel: 'Pixelify Sans', monospace;
-  --fonte-serif: 'Crimson Pro', Georgia, serif;
-  --fonte-legivel: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  /* Fonts */
+  --font-pixel: 'Pixelify Sans', monospace;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-readable: 'Atkinson Hyperlegible', system-ui, sans-serif;
 
-  /* Espaço */
-  --espaco-1: 4px;
-  --espaco-2: 8px;
-  --espaco-3: 12px;
-  --espaco-4: 16px;
-  --espaco-5: 24px;
-  --espaco-6: 32px;
-  --espaco-7: 48px;
-  --espaco-8: 72px;
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
 
-  /* Cantos */
-  --canto-pixel: 0px;
+  /* Corners */
+  --radius-pixel: 0px;
 
-  /* Relevo e sombras */
-  --relevo-box: inset 3px 3px 0 #3b3150, inset -3px -3px 0 #0a0710;
-  --relevo-botao: inset 3px 3px 0 #aaaaaa, inset -3px -3px 0 #3a3a3a;
-  --relevo-botao-vermelho: inset 3px 3px 0 #f0596b, inset -3px -3px 0 #6e0f1c;
-  --relevo-pergaminho: inset 4px 4px 0 #fff6dc, inset -4px -4px 0 #c9b07a, 0 0 0 4px #6b4f2e;
-  --sombra-pixel: 3px 3px 0 #000000;
-  --brilho-arkanya: 0 24px 60px rgba(193, 59, 217, 0.25);
+  /* Bevels and shadows */
+  --shadow-bevel-box: inset 3px 3px 0 #3b3150, inset -3px -3px 0 #0a0710;
+  --shadow-bevel-button: inset 3px 3px 0 #aaaaaa, inset -3px -3px 0 #3a3a3a;
+  --shadow-bevel-button-red: inset 3px 3px 0 #f0596b, inset -3px -3px 0 #6e0f1c;
+  --shadow-bevel-parchment: inset 4px 4px 0 #fff6dc, inset -4px -4px 0 #c9b07a, 0 0 0 4px #6b4f2e;
+  --shadow-pixel: 3px 3px 0 #000000;
+  --shadow-glow-arkanya: 0 24px 60px rgba(193, 59, 217, 0.25);
 
-  /* Bordas e foco */
-  --borda-pixel: 3px;
-  --borda-chip: 2px;
-  --borda-foco: 3px;
-  --afastamento-foco: 3px;
+  /* Borders and focus */
+  --border-pixel: 3px;
+  --border-chip: 2px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
 
-  /* Larguras */
-  --largura-conteudo: 1240px;
-  --largura-leitura: 760px;
-  --quebra-celular: 600px;
-  --quebra-tablet: 1024px;
+  /* Widths */
+  --width-content: 1240px;
+  --width-reading: 760px;
+  --breakpoint-mobile: 600px;
+  --breakpoint-tablet: 1024px;
 }
