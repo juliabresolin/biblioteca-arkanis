@@ -754,15 +754,19 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       padding-top: 14px;
     }
 
+    /*
+      Reach the box edges but stop at its 3px inner bevel (16px padding - 3px),
+      so the rows and their fades never paint over the bevel.
+    */
     .scroller {
-      margin: -6px -22px -4px;
+      margin: -6px -13px -4px;
     }
 
     .chips,
     .letters {
       flex-wrap: nowrap;
       overflow-x: auto;
-      padding: 6px 22px 8px;
+      padding: 6px 13px 8px;
       scrollbar-width: none;
     }
 
