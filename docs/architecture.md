@@ -39,6 +39,8 @@ Stored in `localStorage` (no accounts):
 - `ba:reader` → `{ size, paper, font, leading }`
 - `ba:progress` → per book `{ page, total, updatedAt }`; the most recent one feeds "Continuar lendo" on the home page.
 
+An inline script right after the paper (`src/pages/livros/[slug].astro`) applies both before the first paint, so the paper and page never jump; `src/scripts/reader.ts` handles changes.
+
 Wrap every read/write in `try/catch`: storage can be unavailable.
 
 ## Forms

@@ -1,8 +1,189 @@
 /*
-  Colored words inside book text (migrated from v1, where they used Tailwind classes).
-  Each paper can override the --ink-* values to keep at least 4.5:1 contrast.
-  Defaults are tuned for the parchment paper.
+  The reader paper and the book text inside it (rendered Markdown, so these rules are
+  global). Imported by the reader page.
+  Papers set the colors through custom properties; reading settings set
+  data-paper, data-font, data-leading and --reader-size on .paper.
 */
+
+.paper {
+  /* Pergaminho (default) */
+  --paper-bg: var(--color-paper-parchment);
+  --paper-ink: var(--color-paper-parchment-ink);
+  --paper-muted: var(--color-paper-parchment-muted);
+  --paper-rule: #c9b07a;
+  --paper-arrow: var(--color-paper-parchment-muted);
+  --paper-track: #000;
+  --paper-bevel: var(--shadow-bevel-parchment), 0 30px 80px rgba(0, 0, 0, 0.5);
+  --reader-font: var(--font-serif);
+  --reader-leading: 1.75;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-7) 64px 40px;
+  border: 4px solid #000;
+  background: var(--paper-bg);
+  box-shadow: var(--paper-bevel);
+  color: var(--paper-ink);
+  /* Focus ring in the paper ink (yellow would vanish on light paper). */
+  --color-focus: var(--paper-ink);
+}
+
+.paper[data-paper='claro'] {
+  --paper-bg: var(--color-paper-light);
+  --paper-ink: var(--color-paper-light-ink);
+  --paper-muted: #55524c;
+  --paper-rule: #d6d3cc;
+  --paper-arrow: #55524c;
+  --paper-bevel:
+    inset 4px 4px 0 #fff, inset -4px -4px 0 #dad6ce, 0 0 0 4px #8a8780,
+    0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.paper[data-paper='noite'] {
+  --paper-bg: var(--color-surface);
+  --paper-ink: #ece6f5;
+  --paper-muted: var(--color-text-muted);
+  --paper-rule: var(--color-bevel-light);
+  --paper-arrow: var(--color-text);
+  --paper-bevel: var(--shadow-bevel-box), 0 0 0 4px #2a2236;
+  --ink-pink: #ff7ac8;
+  --ink-red: #ff6b75;
+  --ink-purple: #c9a6ff;
+  --ink-green: #6ee7a0;
+  --ink-yellow: #f2d04b;
+  --ink-amber: #f5b04a;
+  --ink-blue: #7ec8f2;
+}
+
+.paper[data-paper='contraste'] {
+  --paper-bg: var(--color-paper-contrast);
+  --paper-ink: var(--color-paper-contrast-ink);
+  --paper-muted: var(--color-paper-contrast-accent);
+  --paper-rule: #fff;
+  --paper-arrow: #fff;
+  --paper-track: #fff;
+  --paper-bevel: 0 0 0 4px #fff;
+  --ink-pink: #ff8fd6;
+  --ink-red: #ff7a80;
+  --ink-purple: #d7b8ff;
+  --ink-green: #7dffa8;
+  --ink-yellow: #ffe27a;
+  --ink-amber: #ffc266;
+  --ink-blue: #8fd3ff;
+}
+
+.paper[data-font='legivel'] {
+  --reader-font: var(--font-readable);
+}
+
+.paper[data-leading='compacto'] {
+  --reader-leading: 1.5;
+}
+
+.paper[data-leading='amplo'] {
+  --reader-leading: 2.05;
+}
+
+@media (max-width: 599px) {
+  .paper {
+    gap: 18px;
+    padding: 28px 20px var(--space-5);
+  }
+}
+
+/* Book text */
+.book-page {
+  font-family: var(--reader-font);
+  font-size: var(--reader-size, 21px);
+  line-height: var(--reader-leading);
+  text-align: left;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.book-page[hidden] {
+  display: none;
+}
+
+.book-page:focus {
+  outline: none;
+}
+
+/* Reset first, so the spacing rule below wins (same specificity, later in the file). */
+.book-page :where(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+.book-page > * + *,
+.book-page blockquote > * + *,
+.book-page .quote > * + * {
+  margin-top: 1em;
+}
+
+.book-page h1,
+.book-page h2,
+.book-page h3,
+.book-page h4,
+.book-page h5,
+.book-page h6 {
+  color: inherit;
+  font-family: inherit;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.book-page h1,
+.book-page h2 {
+  font-size: 1.25em;
+}
+
+.book-page * + h1,
+.book-page * + h2,
+.book-page * + h3 {
+  margin-top: 1.4em;
+}
+
+.book-page ul,
+.book-page ol {
+  padding-left: 1.4em;
+}
+
+.book-page blockquote,
+.book-page .quote {
+  padding-left: 1em;
+  border-left: 3px solid var(--paper-rule);
+  color: var(--paper-ink);
+  font-style: italic;
+}
+
+.book-page hr {
+  height: 0;
+  margin-block: 1.5em;
+  border: 0;
+  border-top: 3px dashed var(--paper-rule);
+}
+
+.book-page code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.book-page small {
+  font-size: 0.85em;
+}
+
+.book-page ins {
+  text-decoration-thickness: 1px;
+}
+
+.book-page a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+/* Colored words (migrated from v1). Each paper can override the --ink-* values. */
 .ink-pink {
   color: var(--ink-pink, #a3136e);
 }
@@ -23,4 +204,10 @@
 }
 .ink-blue {
   color: var(--ink-blue, #1e40af);
+}
+
+/* v1 wrapped some quotes in <div class="quote"><blockquote>: one rule is enough. */
+.book-page .quote > blockquote {
+  padding-left: 0;
+  border-left: 0;
 }

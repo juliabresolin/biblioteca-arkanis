@@ -40,7 +40,7 @@ available: true # false hides the book without deleting it
 legacyPath: 'moah/diario-do-moah-dia-56' # v1 path, only for migrated books
 ---
 
-Book text in Markdown.
+Book text in Markdown. The reader splits it into pages automatically (about 1800 characters each, between paragraphs).
 ```
 
 Reading time is computed from the text.

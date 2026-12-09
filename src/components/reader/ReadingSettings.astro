@@ -1,0 +1,306 @@
+---
+/*
+  "Ajustes de leitura": text size, paper, font and line spacing.
+  Rendered twice on the reader page: in the sidebar (desktop) and as a panel
+  opened from a button (above the book on tablet, a bottom sheet on phones).
+  src/scripts/reader.ts keeps every copy in sync and saves the choice.
+*/
+import { LEADINGS, PAPERS, READING_FONTS } from '@/lib/reading-settings';
+
+interface Props {
+  variant: 'sidebar' | 'panel';
+}
+
+const { variant } = Astro.props;
+const isPanel = variant === 'panel';
+const headingId = `ajustes-titulo-${variant}`;
+---
+
+<section
+  class:list={['settings', variant]}
+  id={isPanel ? 'ajustes' : undefined}
+  aria-labelledby={headingId}
+  hidden={isPanel}
+  data-settings
+  data-settings-panel={isPanel ? '' : undefined}
+>
+  <div class="settings-head">
+    <h2 id={headingId}>Ajustes de leitura</h2>
+    {isPanel && (
+      <button type="button" class="icon-button" aria-label="Fechar ajustes" data-settings-close>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 7 7"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+    )}
+  </div>
+
+  <div class="row size">
+    <span class="label">Tamanho do texto</span>
+    <div class="size-controls">
+      <button type="button" class="icon-button" aria-label="Diminuir texto" data-size-step="-2">
+        A−
+      </button>
+      <span class="size-value" aria-live="polite" data-size-value>
+        21px
+      </span>
+      <button
+        type="button"
+        class="icon-button bigger"
+        aria-label="Aumentar texto"
+        data-size-step="2"
+      >
+        A+
+      </button>
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="label" id={`papel-${variant}`}>
+      Papel
+    </span>
+    <div class="papers" role="group" aria-labelledby={`papel-${variant}`}>
+      {PAPERS.map((paper) => (
+        <button
+          type="button"
+          class="option paper-option"
+          aria-pressed="false"
+          data-set="paper"
+          data-value={paper.key}
+        >
+          <span
+            class="swatch"
+            style={`--swatch: ${paper.swatch}; --swatch-border: ${paper.swatchBorder}`}
+          />
+          {paper.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="label" id={`fonte-${variant}`}>
+      Fonte
+    </span>
+    <div class="options" role="group" aria-labelledby={`fonte-${variant}`}>
+      {READING_FONTS.map((font) => (
+        <button
+          type="button"
+          class="option"
+          aria-pressed="false"
+          data-set="font"
+          data-value={font.key}
+        >
+          {font.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="group">
+    <span class="label" id={`linhas-${variant}`}>
+      Espaço entre linhas
+    </span>
+    <div class="options" role="group" aria-labelledby={`linhas-${variant}`}>
+      {LEADINGS.map((leading) => (
+        <button
+          type="button"
+          class="option"
+          aria-pressed="false"
+          data-set="leading"
+          data-value={leading.key}
+        >
+          {leading.label}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .settings {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+  }
+
+  .settings[hidden] {
+    display: none;
+  }
+
+  .settings-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .label {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .size-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .size-value {
+    min-width: 40px;
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-button);
+    box-shadow: var(--shadow-bevel-button);
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+    text-shadow: 2px 2px 0 #333;
+    cursor: pointer;
+  }
+
+  .icon-button.bigger {
+    font-size: 19px;
+  }
+
+  .icon-button:hover:not([aria-disabled='true']) {
+    filter: brightness(1.15);
+  }
+
+  .icon-button[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: 14px;
+    border-top: 2px dashed var(--color-bevel-light);
+  }
+
+  .papers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .option {
+    flex: 1 1 auto;
+    height: 40px;
+    padding: 0 var(--space-3);
+    border: var(--border-chip) solid var(--color-bevel-light);
+    background: #000;
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .paper-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: auto;
+    min-height: 44px;
+    padding: 4px 10px;
+    line-height: 1.15;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .option:hover {
+    border-color: var(--color-arkanya-lilac);
+  }
+
+  .option[aria-pressed='true'] {
+    border-color: var(--color-arkanya-lilac);
+    background: var(--color-arkanya-magenta-active);
+  }
+
+  .swatch {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--swatch-border);
+    background: var(--swatch);
+  }
+
+  /* The sidebar copy is only for desktop; the panel copy only below it. */
+  @media (max-width: 1023px) {
+    .sidebar {
+      display: none;
+    }
+
+    .panel {
+      padding: 20px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .panel {
+      display: none !important;
+    }
+  }
+
+  /* Phones: the panel is a sheet fixed to the bottom of the screen. */
+  @media (max-width: 599px) {
+    .panel {
+      position: fixed;
+      z-index: 20;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      max-height: min(560px, calc(100dvh - 24px));
+      overflow-y: auto;
+      box-shadow:
+        var(--shadow-bevel-box),
+        0 -12px 40px rgba(0, 0, 0, 0.6);
+    }
+  }
+</style>

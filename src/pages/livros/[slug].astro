@@ -1,0 +1,879 @@
+---
+/*
+  Reader: one page per available book (/livros/<slug>).
+  The book is split into pages at build time (src/lib/reader.ts); every page is in the
+  HTML, and src/scripts/reader.ts shows one at a time. Without JavaScript the whole
+  book shows as one long page.
+*/
+import PageLayout from '@/layouts/PageLayout.astro';
+import BookIcon from '@/components/icons/BookIcon.astro';
+import ReadingSettings from '@/components/reader/ReadingSettings.astro';
+import { bookUrl, getAvailableBooks, type Book } from '@/lib/books';
+import { collectionByKey } from '@/data/collections';
+import { collectionNeighbours, paginate, readingMinutes } from '@/lib/reader';
+import { markdownToPlainText } from '@/lib/search';
+import { PROGRESS_KEY, STORAGE_KEY } from '@/lib/reading-settings';
+import '@/styles/book.css';
+
+export async function getStaticPaths() {
+  const books = await getAvailableBooks();
+  return books.map((book) => ({ params: { slug: book.id }, props: { book, books } }));
+}
+
+interface Props {
+  book: Book;
+  books: Book[];
+}
+
+const { book, books } = Astro.props;
+const { title, subtitle, author, collection, date, contributor, mentions } = book.data;
+const info = collectionByKey[collection];
+
+const html = book.rendered?.html ?? '';
+const pages = paginate(html);
+const plainText = markdownToPlainText(book.body ?? '');
+const minutes = readingMinutes(plainText);
+const { previous, next, more } = collectionNeighbours(book, books);
+
+const description =
+  plainText.length > 155 ? `${plainText.slice(0, plainText.lastIndexOf(' ', 152))}…` : plainText;
+const byline = author ? `Por: ${author}` : 'Por: autor desconhecido';
+const collectionUrl = `/?colecao=${collection}#estante`;
+
+// Colors for the "Mencionados no texto" tags, in turn.
+const TAG_COLORS = ['#C9A6FF', '#3FD6A8', '#F2D04B', '#4FA3E0', '#E8263C', '#F28C38'];
+---
+
+<PageLayout title={subtitle ? `${title}: ${subtitle}` : title} description={description}>
+  <div class="reader" data-reader data-slug={book.id}>
+    <div class="book-column">
+      <nav class="crumbs" aria-label="Caminho">
+        <a class="back" href="/#estante" aria-label="Voltar para a estante">
+          <svg
+            width="6"
+            height="10"
+            viewBox="0 0 3 5"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM1 3h1v1H1zM2 4h1v1H2z"
+              fill="currentColor"
+            ></path>
+          </svg>
+          Voltar
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <ol class="trail">
+          <li class="trail-home">
+            <a href="/">Biblioteca</a>
+          </li>
+          <li>
+            <svg
+              class="chevron"
+              width="6"
+              height="10"
+              viewBox="0 0 3 5"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z"
+                fill="currentColor"
+              ></path>
+            </svg>
+            <a href={collectionUrl}>{info.label}</a>
+          </li>
+          <li class="trail-current">
+            <svg
+              class="chevron"
+              width="6"
+              height="10"
+              viewBox="0 0 3 5"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z"
+                fill="currentColor"
+              ></path>
+            </svg>
+            <span aria-current="page">{title}</span>
+          </li>
+        </ol>
+        <button
+          type="button"
+          class="settings-toggle js-only"
+          aria-expanded="false"
+          aria-controls="ajustes"
+          data-settings-toggle
+        >
+          <svg
+            width="24"
+            height="16"
+            viewBox="0 0 12 8"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 7h1v1H0zM1 4h1v3H1zM2 2h1v2H2zM3 1h2v1H3zM5 2h1v2H5zM6 4h1v3H6zM7 7h1v1H7zM2 5h4v1H2zM8 3h3v1H8zM11 4h1v4h-1zM8 5h3v1H8zM8 6h1v1H8zM9 7h2v1H9z"
+              fill="currentColor"
+            ></path>
+          </svg>
+          Ajustes
+        </button>
+      </nav>
+
+      <ReadingSettings variant="panel" />
+
+      <article id="papel" class="paper" aria-labelledby="titulo-livro" data-paper="pergaminho">
+        <div class="paper-top">
+          <span class="paper-collection">{info.label}</span>
+          <span class="js-only" aria-live="polite" data-page-label>
+            Página 1 de {pages.length}
+          </span>
+        </div>
+
+        <header class="paper-head">
+          <h1 id="titulo-livro">{title}</h1>
+          {subtitle && <p class="subtitle">{subtitle}</p>}
+          <p class="byline">{byline}</p>
+        </header>
+
+        <div class="pages">
+          {pages.map((page, i) => (
+            <section
+              class="book-page"
+              aria-label={`Página ${i + 1} de ${pages.length}`}
+              data-page={i + 1}
+              set:html={page}
+            />
+          ))}
+        </div>
+
+        <div class="page-nav js-only">
+          <button type="button" class="page-arrow" aria-label="Página anterior" data-page-prev>
+            <svg
+              width="44"
+              height="28"
+              viewBox="0 0 22 14"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path d="M0 6h2v2H0zM2 4h2v6H2zM4 2h2v10H4zM6 5h16v4H6z" fill="currentColor"></path>
+            </svg>
+          </button>
+          <div
+            class="xp"
+            role="progressbar"
+            aria-label="Progresso de leitura"
+            aria-valuemin="1"
+            aria-valuemax={pages.length}
+            aria-valuenow="1"
+            data-progressbar
+          >
+            <div class="xp-fill" style={`width: ${100 / pages.length}%`} data-progress-fill></div>
+          </div>
+          <button type="button" class="page-arrow" aria-label="Próxima página" data-page-next>
+            <svg
+              width="44"
+              height="28"
+              viewBox="0 0 22 14"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 6h2v2h-2zM18 4h2v6h-2zM16 2h2v10h-2zM0 5h16v4H0z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <script
+        is:inline
+        define:vars={{ storageKey: STORAGE_KEY, progressKey: PROGRESS_KEY, slug: book.id }}
+      >
+        // Applies saved reading settings and opens the right page before the first paint
+        // (src/scripts/reader.ts takes over after). Keep in sync with src/lib/reading-settings.ts.
+        (function () {
+          var paper = document.getElementById('papel');
+          var pages = paper.querySelectorAll('[data-page]');
+          var page = 1;
+          try {
+            var s = JSON.parse(localStorage.getItem(storageKey) || '{}');
+            if (s.paper) paper.dataset.paper = s.paper;
+            if (s.font) paper.dataset.font = s.font;
+            if (s.leading) paper.dataset.leading = s.leading;
+            if (typeof s.size === 'number') paper.style.setProperty('--reader-size', s.size + 'px');
+            var saved = JSON.parse(localStorage.getItem(progressKey) || '{}')[slug];
+            // Resume where the reader stopped, unless they finished the book.
+            if (saved && saved.page < pages.length) page = saved.page;
+          } catch (e) {}
+          var fromHash = location.hash.match(/^#pagina-(\d+)$/);
+          if (fromHash) page = Number(fromHash[1]);
+          page = Math.min(Math.max(1, page), pages.length);
+          for (var i = 0; i < pages.length; i++) pages[i].hidden = i !== page - 1;
+          paper.dataset.currentPage = String(page);
+        })();
+      </script>
+
+      <p class="report">
+        <svg
+          width="16"
+          height="18"
+          viewBox="0 0 8 9"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect x="0" y="0" width="1" height="9" fill="var(--color-text-muted)"></rect>
+          <path d="M1 0h6v1H1zM1 1h7v3H1zM1 4h5v1H1z" fill="var(--color-arkanis-red)"></path>
+        </svg>
+        <span>Encontrou um erro neste livro?</span>
+        <a href={`/reportar?livro=${book.id}`}>
+          Avisar a biblioteca
+          <svg
+            width="6"
+            height="10"
+            viewBox="0 0 3 5"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </a>
+      </p>
+
+      {(previous || next) && (
+        <nav class="book-nav" aria-label={`Outros livros em ${info.label}`}>
+          {previous && (
+            <a class="book-link" href={bookUrl(previous)} rel="prev">
+              <span class="book-link-label">← Livro anterior</span>
+              <span class="book-link-title">{previous.data.title}</span>
+            </a>
+          )}
+          {next && (
+            <a class="book-link book-link-next" href={bookUrl(next)} rel="next">
+              <span class="book-link-label">Próximo livro →</span>
+              <span class="book-link-title">{next.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+
+    <aside class="sidebar" aria-label="Sobre o livro e ajustes">
+      <section
+        class:list={['box', 'about', { wide: mentions.length === 0 }]}
+        aria-labelledby="sobre-livro"
+      >
+        <h2 id="sobre-livro">Sobre este livro</h2>
+        <dl>
+          <dt>Coleção</dt>
+          <dd>
+            <a class="collection-link" href={collectionUrl} style={`color: ${info.color}`}>
+              {info.label}
+            </a>
+          </dd>
+          <dt>Autor</dt>
+          <dd>{author ?? 'Desconhecido'}</dd>
+          {date && (
+            <>
+              <dt>Data</dt>
+              <dd>{date}</dd>
+            </>
+          )}
+          <dt>Leitura</dt>
+          <dd>{minutes} min</dd>
+          {contributor && (
+            <>
+              <dt>Enviado por</dt>
+              <dd>{contributor}</dd>
+            </>
+          )}
+        </dl>
+      </section>
+
+      {mentions.length > 0 && (
+        <section class="box mentions" aria-labelledby="mencionados">
+          <h2 id="mencionados">Mencionados no texto</h2>
+          <ul class="tags" role="list">
+            {mentions.map((mention, i) => (
+              <li>
+                <a
+                  class="tag"
+                  href={`/?q=${encodeURIComponent(mention)}#estante`}
+                  style={`--tag-color: ${TAG_COLORS[i % TAG_COLORS.length]}`}
+                >
+                  {mention}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="hint">Toque numa tag para ver todos os livros que falam dela.</p>
+        </section>
+      )}
+
+      {more.length > 0 && (
+        <section class="box more" aria-labelledby="mais-colecao">
+          <h2 id="mais-colecao">Mais nesta coleção</h2>
+          <ul role="list">
+            {more.map((other) => (
+              <li>
+                <a href={bookUrl(other)}>
+                  <BookIcon color={info.color} />
+                  <span>
+                    {other.data.title}
+                    {other.data.subtitle && (
+                      <span class="more-subtitle"> · {other.data.subtitle}</span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <ReadingSettings variant="sidebar" />
+    </aside>
+
+    <button
+      type="button"
+      class="settings-fab js-only"
+      aria-label="Ajustes de leitura"
+      aria-expanded="false"
+      aria-controls="ajustes"
+      data-settings-toggle
+    >
+      <svg
+        width="24"
+        height="16"
+        viewBox="0 0 12 8"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 7h1v1H0zM1 4h1v3H1zM2 2h1v2H2zM3 1h2v1H3zM5 2h1v2H5zM6 4h1v3H6zM7 7h1v1H7zM2 5h4v1H2zM8 3h3v1H8zM11 4h1v4h-1zM8 5h3v1H8zM8 6h1v1H8zM9 7h2v1H9z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </button>
+  </div>
+</PageLayout>
+
+<script>
+  import '@/scripts/reader';
+</script>
+
+<style>
+  .reader {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+    align-items: start;
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: var(--space-7) var(--space-5) var(--space-8);
+  }
+
+  .book-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .book-column > * {
+    width: 100%;
+    max-width: var(--width-reading);
+    margin-inline: auto;
+  }
+
+  /* Breadcrumb */
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+  }
+
+  .back,
+  .settings-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 36px;
+    padding: 0 var(--space-3);
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-button);
+    box-shadow: var(--shadow-bevel-button);
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #333;
+    cursor: pointer;
+  }
+
+  .back:hover,
+  .settings-toggle:hover {
+    color: var(--color-text-strong);
+    filter: brightness(1.15);
+  }
+
+  .divider {
+    width: 2px;
+    height: 20px;
+    margin: 0 var(--space-1);
+    background: var(--color-bevel-light);
+  }
+
+  .trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trail li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chevron {
+    flex: none;
+  }
+
+  .trail a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .trail a:hover {
+    color: var(--color-text-strong);
+  }
+
+  .trail-current span {
+    color: var(--color-text-strong);
+  }
+
+  .settings-toggle {
+    display: none;
+    height: 44px;
+    margin-left: auto;
+    gap: 10px;
+  }
+
+  /* Paper */
+  .paper-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--paper-muted);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+  }
+
+  .paper-collection {
+    text-transform: uppercase;
+  }
+
+  .paper-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-bottom: 18px;
+    border-bottom: 3px dashed var(--paper-rule);
+    text-align: center;
+  }
+
+  .paper-head h1 {
+    color: inherit;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    color: var(--paper-muted);
+    font-family: var(--font-pixel);
+    font-size: 18px;
+  }
+
+  .byline {
+    color: var(--paper-muted);
+    font-size: 19px;
+    font-style: italic;
+  }
+
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  .page-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--paper-arrow);
+    cursor: pointer;
+  }
+
+  .page-arrow:hover:not([aria-disabled='true']) {
+    filter: brightness(1.25);
+  }
+
+  .page-arrow[aria-disabled='true'] {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* Minecraft XP bar */
+  .xp {
+    position: relative;
+    flex: 1;
+    max-width: 260px;
+    height: 10px;
+    border: 2px solid var(--paper-track);
+    background: #1a1a1a;
+  }
+
+  .xp-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--color-xp);
+    box-shadow: inset 0 -3px 0 var(--color-xp-shadow);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .xp-fill {
+      transition: width 200ms steps(4);
+    }
+  }
+
+  /* Under the paper */
+  .report {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 2px dashed var(--color-bevel-light);
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 16px;
+  }
+
+  .report svg {
+    flex: none;
+  }
+
+  .report a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+  }
+
+  .report a:hover {
+    text-decoration: underline;
+  }
+
+  .book-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .book-link {
+    display: flex;
+    flex: 1 1 240px;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4) 18px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+    text-decoration: none;
+  }
+
+  .book-link:hover {
+    box-shadow:
+      inset 3px 3px 0 #4a3f60,
+      inset -3px -3px 0 var(--color-bevel-dark),
+      0 0 0 3px var(--color-arkanya-magenta);
+  }
+
+  .book-link-next {
+    text-align: right;
+  }
+
+  /* Keep "Próximo" on the right when it is alone. */
+  .book-link-next:only-child {
+    flex-grow: 0;
+    margin-left: auto;
+  }
+
+  .book-link-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .book-link-title {
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 18px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+  }
+
+  .box h2 {
+    font-size: 20px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    font-size: 17px;
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  dd {
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .collection-link {
+    text-decoration: none;
+  }
+
+  .collection-link:hover {
+    text-decoration: underline;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    border: 2px solid var(--tag-color);
+    background: #000;
+    color: var(--tag-color);
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .tag:hover {
+    color: var(--tag-color);
+    filter: brightness(1.2);
+  }
+
+  .hint {
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .more ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .more a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    color: var(--color-text);
+    font-size: 17px;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .more a :global(svg) {
+    flex: none;
+  }
+
+  .more a:hover {
+    color: var(--color-text-strong);
+    text-decoration: underline;
+  }
+
+  .more-subtitle {
+    color: var(--color-text-muted);
+  }
+
+  .settings-fab {
+    display: none;
+  }
+
+  /* Tablet: sidebar below the book, settings open from the breadcrumb. */
+  @media (max-width: 1023px) {
+    .reader {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: var(--space-6) var(--space-6) 56px;
+    }
+
+    .trail .trail-current {
+      display: none;
+    }
+
+    .settings-toggle {
+      display: flex;
+    }
+
+    .sidebar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .about.wide,
+    .more {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Phone: one column, settings from the floating Aa button. */
+  @media (max-width: 599px) {
+    .reader {
+      padding: 20px 12px var(--space-7);
+    }
+
+    .book-column {
+      gap: var(--space-4);
+    }
+
+    .back {
+      height: 44px;
+      padding: 0 14px;
+    }
+
+    .trail .trail-home {
+      display: none;
+    }
+
+    /* The collection is now the first crumb: no chevron before it. */
+    .trail .trail-home + li .chevron {
+      display: none;
+    }
+
+    .settings-toggle {
+      display: none;
+    }
+
+    .paper-top {
+      font-size: 13px;
+    }
+
+    .paper-head h1 {
+      font-size: 30px;
+    }
+
+    .byline {
+      font-size: 17px;
+    }
+
+    .book-link {
+      flex-basis: 100%;
+    }
+
+    .sidebar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .box {
+      padding: 18px;
+    }
+
+    .settings-fab {
+      position: fixed;
+      z-index: 15;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: var(--border-pixel) solid var(--color-border);
+      background: var(--color-button);
+      box-shadow:
+        var(--shadow-bevel-button),
+        0 6px 20px rgba(0, 0, 0, 0.6);
+      color: var(--color-text-strong);
+      cursor: pointer;
+    }
+
+    .reader.settings-open .settings-fab {
+      display: none;
+    }
+  }
+
+  /* No-JS fallback: the buttons that need the script are hidden by .js-only. */
+</style>
