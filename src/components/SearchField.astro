@@ -1,0 +1,160 @@
+---
+/*
+  Search field: a black Minecraft-style text box with the search button inside the
+  same 3px frame, so both always share the same height.
+  It is a plain GET form (`?q=`), so it works before any script loads.
+  Below 600px the button shows a pixel magnifier instead of the word.
+*/
+interface Props {
+  id?: string;
+  action?: string;
+  value?: string;
+}
+
+const { id = 'busca', action = '/#estante', value = '' } = Astro.props;
+---
+
+<form class="search" role="search" action={action} method="get">
+  <label for={id}>Buscar por título, autor ou personagem</label>
+  <div class="frame">
+    <input
+      id={id}
+      name="q"
+      type="search"
+      value={value}
+      placeholder="Ex.: Moah, Valigma, Éssys…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button type="submit">
+      <span class="label">Buscar</span>
+      <svg
+        class="icon"
+        width="20"
+        height="20"
+        viewBox="0 0 10 10"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <path
+          d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2zM7 7h1v1H7zM8 8h1v1H8zM9 9h1v1H9z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </button>
+  </div>
+</form>
+
+<style>
+  .search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 560px;
+  }
+
+  label {
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+
+  .frame {
+    display: flex;
+    align-items: stretch;
+    height: 56px;
+    background: #000;
+    border: var(--border-pixel) solid var(--color-field-border);
+  }
+
+  .frame:focus-within {
+    border-color: var(--color-arkanya-lilac);
+  }
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0 16px;
+    background: transparent;
+    border: 0;
+    color: #fff;
+    font-family: var(--font-pixel);
+    font-size: 18px;
+  }
+
+  input::placeholder {
+    color: #7d7590;
+    opacity: 1;
+  }
+
+  /* The frame shows focus with the lilac border; keep the ring inside the box. */
+  input:focus-visible {
+    outline-offset: -6px;
+  }
+
+  input::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(1.6);
+  }
+
+  button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 22px;
+    background: var(--color-button);
+    border: 0;
+    border-left: var(--border-pixel) solid var(--color-border);
+    box-shadow: var(--shadow-bevel-button);
+    color: #fff;
+    font-family: var(--font-pixel);
+    font-size: 17px;
+    line-height: 1;
+    text-shadow: 2px 2px 0 #333;
+    cursor: pointer;
+  }
+
+  button:hover {
+    filter: brightness(1.15);
+  }
+
+  button:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .icon {
+    display: none;
+  }
+
+  @media (max-width: 599px) {
+    .frame {
+      height: 52px;
+    }
+
+    input {
+      padding: 0 14px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 56px;
+      padding: 0;
+    }
+
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .icon {
+      display: block;
+      filter: drop-shadow(2px 2px 0 #333);
+    }
+  }
+</style>

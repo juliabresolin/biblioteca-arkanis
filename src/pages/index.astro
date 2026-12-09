@@ -1,42 +1,8 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
+import Hero from '@/components/home/Hero.astro';
 ---
 
 <PageLayout>
-  <div class="placeholder">
-    <h1>Há histórias que não nascem de mãos humanas…</h1>
-    <p>E há segredos que nem Arkanya quer revelar.</p>
-    <p class="note">A nova biblioteca está sendo construída.</p>
-  </div>
+  <Hero />
 </PageLayout>
-
-<style>
-  .placeholder {
-    max-width: var(--width-content);
-    margin: 0 auto;
-    padding: var(--space-8) var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  h1 {
-    max-width: 18ch;
-    font-size: clamp(30px, 5vw, 52px);
-    font-weight: 700;
-    line-height: 1.05;
-    text-shadow: 4px 4px 0 var(--color-arkanis-red-shadow);
-  }
-
-  p {
-    font-size: 1.375rem;
-    color: var(--color-text-secondary);
-  }
-
-  .note {
-    font-family: var(--font-pixel);
-    font-size: 1rem;
-    letter-spacing: 1px;
-    color: var(--color-text-muted);
-  }
-</style>
