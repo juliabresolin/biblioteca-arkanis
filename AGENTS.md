@@ -38,6 +38,7 @@ src/
   assets/          logo and images processed by Astro
   components/      reusable .astro components
   layouts/         BaseLayout.astro (fonts, global CSS, <head>, skip link)
+                   PageLayout.astro (header + main + footer; use it for every page)
   pages/           routes
   styles/
     tokens.css     design tokens (generated from the design system)
