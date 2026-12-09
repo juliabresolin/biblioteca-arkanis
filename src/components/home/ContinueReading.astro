@@ -1,0 +1,208 @@
+---
+/*
+  "Continuar lendo": the last book the reader left unfinished, from the progress the
+  reader page saves in localStorage (ba:progress). Hidden when there is none.
+  Titles come from the shelf cards already on the home page.
+*/
+---
+
+<section class="continue" aria-label="Continuar lendo" hidden data-continue data-reveal>
+  <a class="card" href="/" data-continue-link>
+    <span class="label">Continuar lendo</span>
+    <span class="title" data-continue-title></span>
+    <span class="progress">
+      <span class="xp" aria-hidden="true">
+        <span class="xp-fill" data-continue-fill></span>
+      </span>
+      <span class="page" data-continue-page></span>
+    </span>
+    <span class="resume">
+      Retomar
+      <svg width="10" height="16" viewBox="0 0 5 8" shape-rendering="crispEdges" aria-hidden="true">
+        <path
+          d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v2H3zM2 5h1v1H2zM1 6h1v1H1zM0 7h1v1H0z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </span>
+  </a>
+</section>
+
+<script>
+  import { PROGRESS_KEY } from '@/lib/reading-settings';
+
+  interface Progress {
+    page: number;
+    total: number;
+    updatedAt: number;
+  }
+
+  const section = document.querySelector<HTMLElement>('[data-continue]');
+
+  function latestUnfinished(): [string, Progress] | null {
+    try {
+      const all = JSON.parse(localStorage.getItem(PROGRESS_KEY) ?? '{}') as Record<
+        string,
+        Progress
+      >;
+      const open = Object.entries(all)
+        .filter(([, p]) => p && p.page < p.total)
+        .sort(([, a], [, b]) => b.updatedAt - a.updatedAt);
+      return open[0] ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  const latest = latestUnfinished();
+  // The shelf has every available book: take its title from there.
+  const card =
+    latest && document.querySelector(`[data-list] > li[data-id="${CSS.escape(latest[0])}"]`);
+
+  if (section && latest && card) {
+    const [slug, { page, total }] = latest;
+    const title = card.querySelector('[data-title-text]')?.textContent?.trim() ?? '';
+    const subtitle = card.querySelector('.subtitle')?.textContent?.trim();
+    const fullTitle = subtitle ? `${title}: ${subtitle}` : title;
+    const pageText = `Página ${page} de ${total}`;
+
+    const link = section.querySelector<HTMLAnchorElement>('[data-continue-link]')!;
+    // Without #pagina-N the reader resumes at the saved position in the text.
+    link.href = `/livros/${slug}`;
+    link.setAttribute('aria-label', `Continuar lendo ${fullTitle}, ${pageText.toLowerCase()}`);
+    section.querySelector('[data-continue-title]')!.textContent = fullTitle;
+    section.querySelector('[data-continue-page]')!.textContent = pageText;
+    section.querySelector<HTMLElement>('[data-continue-fill]')!.style.width =
+      `${(page / total) * 100}%`;
+    section.hidden = false;
+  }
+</script>
+
+<style>
+  .continue {
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 0 var(--space-5) 56px;
+  }
+
+  .continue[hidden] {
+    display: none;
+  }
+
+  .card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 22px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 120ms;
+  }
+
+  .card:hover {
+    color: inherit;
+    box-shadow:
+      inset 3px 3px 0 #4a3f60,
+      inset -3px -3px 0 var(--color-bevel-dark),
+      0 0 0 3px var(--color-arkanya-magenta);
+  }
+
+  .label {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .title {
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 20px;
+  }
+
+  .progress {
+    display: flex;
+    flex: 1 1 240px;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .xp {
+    position: relative;
+    height: 12px;
+    border: 2px solid #000;
+    background: #1a1a1a;
+  }
+
+  .xp-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--color-xp);
+    box-shadow: inset 0 -3px 0 var(--color-xp-shadow);
+  }
+
+  /* Pixelify digits are hard to read at this size. */
+  .page {
+    color: var(--color-xp);
+    font-family: var(--font-readable);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .resume {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-link);
+    font-family: var(--font-pixel);
+    font-size: 16px;
+  }
+
+  /* Tablet and phone: a stacked card with "Retomar" on the first line. */
+  @media (max-width: 1023px) {
+    .continue {
+      padding: 0 var(--space-6) var(--space-6);
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: var(--space-4);
+    }
+
+    .label {
+      font-size: 12px;
+    }
+
+    .resume {
+      grid-column: 2;
+      grid-row: 1;
+      font-size: 15px;
+    }
+
+    .title,
+    .progress {
+      grid-column: 1 / -1;
+    }
+
+    .title {
+      font-size: 19px;
+    }
+
+    .xp {
+      height: 10px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .continue {
+      padding: 0 var(--space-4) var(--space-6);
+    }
+  }
+</style>

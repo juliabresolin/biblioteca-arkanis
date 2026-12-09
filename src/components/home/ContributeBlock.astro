@@ -1,0 +1,206 @@
+---
+/* "Ainda há espaços vazios na estante": invitation to send a book, next to a half-empty shelf. */
+import BookIcon from '@/components/icons/BookIcon.astro';
+
+// A 6×2 shelf: a few books in collection colors, the rest empty slots with "?".
+const SLOTS: (string | null)[] = [
+  'var(--color-collection-letters)',
+  null,
+  null,
+  'var(--color-collection-tales)',
+  null,
+  null,
+  null,
+  'var(--color-collection-poems)',
+  null,
+  null,
+  'var(--color-collection-documents)',
+  null,
+];
+---
+
+<section class="contribute" aria-labelledby="contribuir-titulo" data-reveal>
+  <div class="box">
+    <div class="text">
+      <span class="tag">Contribua</span>
+      <h2 id="contribuir-titulo">Ainda há espaços vazios na estante</h2>
+      <p>
+        Viu um livro em alguma live que não está aqui? Mande o print ou o trecho e ajude a completar
+        o acervo.
+      </p>
+      <a class="button" href="/contribuir">
+        Enviar um livro
+        <svg
+          width="6"
+          height="10"
+          viewBox="0 0 3 5"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="shelf" role="img" aria-label="Prateleira com alguns livros e vários espaços vazios">
+      {SLOTS.map((color) => (
+        <span class="slot" aria-hidden="true">
+          {color ? <BookIcon class="slot-book" color={color} size={16} card /> : '?'}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contribute {
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 0 var(--space-5) var(--space-8);
+  }
+
+  .box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7);
+    padding: 36px 40px;
+    border: var(--border-pixel) solid var(--color-border);
+    background:
+      radial-gradient(circle at 85% 50%, rgba(193, 59, 217, 0.16), transparent 50%),
+      var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+  }
+
+  .text {
+    display: flex;
+    flex: 1 1 360px;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tag {
+    align-self: flex-start;
+    padding: var(--space-1) 10px;
+    background: var(--color-arkanya-magenta-active);
+    box-shadow: var(--shadow-pixel);
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 0 #4a0f57;
+    text-transform: uppercase;
+    rotate: -3deg;
+  }
+
+  h2 {
+    font-size: 32px;
+    font-weight: 700;
+    text-shadow: 3px 3px 0 var(--color-arkanis-red-shadow);
+  }
+
+  p {
+    max-width: 520px;
+    color: var(--color-text-secondary);
+    font-size: 20px;
+    line-height: 1.55;
+  }
+
+  .button {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    margin-top: var(--space-1);
+    padding: 0 22px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-button);
+    box-shadow: var(--shadow-bevel-button);
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 17px;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #333;
+  }
+
+  .button:hover {
+    color: var(--color-text-strong);
+    filter: brightness(1.15);
+  }
+
+  .shelf {
+    display: grid;
+    flex: 1 1 380px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-2);
+    padding: 10px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-bg-header);
+    box-shadow: var(--shadow-bevel-box);
+  }
+
+  .slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    background: var(--color-bg-page);
+    box-shadow:
+      inset 3px 3px 0 #07050b,
+      inset -3px -3px 0 #2e2540;
+    color: #6e6680;
+    font-family: var(--font-pixel);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .slot :global(.slot-book) {
+    width: 62%;
+    height: 62%;
+  }
+
+  @media (max-width: 1023px) {
+    .contribute {
+      padding: 0 var(--space-6) 56px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .contribute {
+      padding: 0 var(--space-4) var(--space-7);
+    }
+
+    .box {
+      gap: 28px;
+      padding: var(--space-5) 20px;
+    }
+
+    .text,
+    .shelf {
+      flex-basis: 100%;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    p {
+      font-size: 19px;
+    }
+
+    .button {
+      align-self: stretch;
+      justify-content: center;
+    }
+
+    .shelf {
+      gap: 5px;
+      padding: var(--space-2);
+    }
+  }
+</style>
