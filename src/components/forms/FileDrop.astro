@@ -34,7 +34,9 @@ const { id, label, hint } = Astro.props;
     <span class="drop-title">
       Arraste as imagens para cá ou <span class="drop-link">escolha no aparelho</span>
     </span>
-    <span class="drop-note">PNG ou JPG · até 5 imagens de 10 MB</span>
+    <span class="drop-note">
+      PNG ou JPG · até <span class="num">5</span> imagens de <span class="num">10</span> MB
+    </span>
     <input
       id={id}
       name={id}

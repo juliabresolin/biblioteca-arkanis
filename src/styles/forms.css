@@ -327,6 +327,13 @@ fieldset.field > .field-head {
   font-size: 14px;
 }
 
+/* Pixelify digits (5, S; 1, l) are hard to tell apart at small sizes. */
+.num,
+.file-size {
+  font-family: var(--font-readable);
+  font-weight: 700;
+}
+
 .drop-input {
   position: absolute;
   width: 1px;
