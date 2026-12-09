@@ -1,0 +1,26 @@
+/*
+  Colored words inside book text (migrated from v1, where they used Tailwind classes).
+  Each paper can override the --ink-* values to keep at least 4.5:1 contrast.
+  Defaults are tuned for the parchment paper.
+*/
+.ink-pink {
+  color: var(--ink-pink, #a3136e);
+}
+.ink-red {
+  color: var(--ink-red, #a3121f);
+}
+.ink-purple {
+  color: var(--ink-purple, #6b21a8);
+}
+.ink-green {
+  color: var(--ink-green, #166534);
+}
+.ink-yellow {
+  color: var(--ink-yellow, #7a5a00);
+}
+.ink-amber {
+  color: var(--ink-amber, #8a4b00);
+}
+.ink-blue {
+  color: var(--ink-blue, #1e40af);
+}

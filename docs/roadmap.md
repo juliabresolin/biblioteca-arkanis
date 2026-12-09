@@ -10,7 +10,7 @@
 ## Next
 
 1. [ ] Shared layout: header (with mobile drawer), breadcrumb, footer
-2. [ ] Content collection + Zod schema; migration script from `v1`
+2. [x] Content collection + Zod schema; migration script from `v1`
 3. [ ] Home: hero (image asset to add), "Continuar lendo", shelf with filters, A–Z, "Carregar mais", contribute block
 4. [ ] Reader: paper, pagination, progress, sidebar, reading settings (desktop, tablet sheet, mobile sheet)
 5. [ ] Search with Pagefind and excerpts

@@ -78,7 +78,7 @@ The full design system is in [`docs/design-system.md`](docs/design-system.md). T
 
 ## Content
 
-Books are Markdown files with frontmatter (planned Astro content collection). Collections, the schema and how to add a book are in [`docs/content.md`](docs/content.md). Book text is transcribed exactly as it appears in the series: don't "fix" in-world spelling or style.
+Books are Markdown files with frontmatter in the `books` content collection (`src/content/books/`). Collections, the schema and how to add a book are in [`docs/content.md`](docs/content.md). Book text is transcribed exactly as it appears in the series: don't "fix" in-world spelling or style.
 
 ## Don'ts
 

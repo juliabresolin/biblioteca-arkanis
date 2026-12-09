@@ -2,7 +2,7 @@
 
 ## Books
 
-The library has about 190 books today (the v1 site keeps them as `.mdx` files in `content/books/`, some marked unavailable). Each book becomes one page at `/livros/<slug>`, rendered as HTML text. Never publish books as PDFs or images: text must be resizable, searchable, readable by screen readers and indexable.
+The library has 196 books (190 available), migrated from the v1 site. Each book becomes one page at `/livros/<slug>`, rendered as HTML text. Never publish books as PDFs or images: text must be resizable, searchable, readable by screen readers and indexable.
 
 Transcribe the text exactly as it appears in the series, including in-world spelling and style. Don't "correct" the author's voice; only fix transcription mistakes.
 
@@ -21,34 +21,51 @@ Transcribe the text exactly as it appears in the series, including in-world spel
 
 Collection keys are content (pt-BR) and appear in URLs and data; the token names are English.
 
-## Planned schema
+## Schema
 
-Books will live in an Astro content collection (`src/content/books/*.md`), validated with Zod in `src/content.config.ts`:
+Books live in an Astro content collection: one file per book in `src/content/books/<slug>.md`, validated with Zod in `src/content.config.ts`. The collection list (key, label, color) is in `src/data/collections.ts`.
 
 ```md
 ---
-title: 'Diário de Moah — Dia 56'
-author: 'Moah' # omit when unknown; shows "Autor desconhecido"
-collection: 'diarios'
-source: 'Live do Pac, 12/11/2025, 1:24:30' # where it appears in the series
-mentions: ['Moah', 'Valigma'] # "Mencionados no texto"
+title: 'Diário de Moah'
+subtitle: 'Dia 56' # optional, shown under the title
+author: 'Moah' # omit when unknown; in-world values like "Desconhecido" are kept
+collection: diarios
+date: '21/11/1957' # optional, in-world date as written
+source: 'Live do Pac, 12/11/2025, 1:24:30' # optional, where it appears in the series
+mentions: ['Moah', 'Valigma'] # optional, "Mencionados no texto"
 contributor: 'Lua' # optional, "Enviado por"
-added: 2026-12-09
+added: 2026-12-09 # optional
 available: true # false hides the book without deleting it
+legacyPath: 'moah/diario-do-moah-dia-56' # v1 path, only for migrated books
 ---
 
-Book text. Separate pages with a line containing only `---page---` (final marker to be defined with the reader).
+Book text in Markdown.
 ```
 
-Reading time is computed from the text. The `description` field from v1 is mostly empty and can go.
+Reading time is computed from the text.
+
+### Colored words
+
+Some books color a word (e.g. **Arkanya** in pink). Use a span with an ink class, never an inline color:
+
+```md
+<span class="ink-pink">**Arkanya**</span>
+```
+
+Classes: `ink-pink`, `ink-red`, `ink-purple`, `ink-green`, `ink-yellow`, `ink-amber`, `ink-blue` (`src/styles/book.css`). Each reader paper sets its own `--ink-*` values so the text keeps at least 4.5:1 contrast.
 
 ## Migration from v1
 
-1. Read `content/books/*.mdx` from the `v1` branch (`git show v1:content/books/<file>`), never by checking out `v1` in the working tree.
-2. Map the v1 frontmatter (`title`, `description`, `author`, `available`) to the schema above; fill `collection` and `source` where they are known, leave a list of books that need a manual check.
-3. Keep the text untouched apart from Markdown clean-up.
+`node scripts/migrate-v1.mjs` (add `--dry-run` to only print the counts) rebuilds `src/content/books/` from the `v1` branch:
 
-While v1 is still in production, new books are added to `v1` first and synced to `v2` with the migration script.
+1. Reads `content/books/**/*.mdx` with `git show v1:...`, never by checking out `v1`.
+2. Flattens the v1 folders (series) into one folder. The type of book comes from `scripts/v1-collections.json` (v1 path → collection key); the script stops if a book is missing from it. Two books that share a file name with another get a `-preludio` suffix.
+3. Maps the frontmatter: v1 `description` (mostly empty, sometimes "Volume 1" or "Dia 56") becomes `subtitle`; empty `author` is dropped; `available: false` is kept.
+4. Converts MDX to Markdown + HTML: `className` → `class`, Tailwind text colors → `ink-*` classes, blank lines inside HTML blocks so Markdown still works there. The text is otherwise untouched.
+5. Writes `public/_redirects` (Cloudflare Pages) so the old `/books/<v1 path>` URLs go to `/livros/<slug>`.
+
+While v1 is still in production, new books are added to `v1` first, mapped in `scripts/v1-collections.json` and synced by running the script again. The script overwrites `src/content/books/`, so after launch, edit the `.md` files directly and stop using it.
 
 ## Adding a book (after launch)
 

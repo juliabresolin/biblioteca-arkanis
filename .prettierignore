@@ -3,3 +3,6 @@ dist/
 node_modules/
 package-lock.json
 public/
+
+# Book text is transcribed as written; never reformat it
+src/content/books/
