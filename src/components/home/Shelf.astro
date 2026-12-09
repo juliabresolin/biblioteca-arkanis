@@ -42,12 +42,12 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       </span>
       <div class="scroller" data-scroller>
         <div class="chips" role="group" aria-labelledby="filtro-colecoes">
-          <button type="button" class="chip" data-collection="todos" aria-pressed="true">
+          <button type="button" class="chip" data-filter-collection="todos" aria-pressed="true">
             <BookIcon color="var(--color-text)" />
             Todos
           </button>
           {COLLECTIONS.map((c) => (
-            <button type="button" class="chip" data-collection={c.key} aria-pressed="false">
+            <button type="button" class="chip" data-filter-collection={c.key} aria-pressed="false">
               <BookIcon color={c.color} />
               {c.label}
             </button>
@@ -62,14 +62,14 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       </span>
       <div class="scroller scroller-letters" data-scroller>
         <div class="letters" role="group" aria-labelledby="filtro-letra">
-          <button type="button" class="letter" data-letter="" aria-pressed="true">
+          <button type="button" class="letter" data-filter-letter="" aria-pressed="true">
             Todos
           </button>
           {LETTERS.map((letter) => (
             <button
               type="button"
               class="letter"
-              data-letter={letter}
+              data-filter-letter={letter}
               aria-pressed="false"
               disabled={!lettersInUse.has(letter)}
             >
@@ -183,15 +183,15 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
         : 12;
     const list = shelf.querySelector<HTMLUListElement>('[data-list]')!;
     const items = Array.from(list.children) as HTMLLIElement[];
-    const chips = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-collection]'));
-    const letters = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-letter]'));
+    const chips = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-filter-collection]'));
+    const letters = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-filter-letter]'));
     const sortSelect = shelf.querySelector<HTMLSelectElement>('[data-sort]')!;
     const empty = shelf.querySelector<HTMLElement>('[data-empty]')!;
     const moreArea = shelf.querySelector<HTMLElement>('[data-more-area]')!;
     const showing = shelf.querySelector<HTMLElement>('[data-showing]')!;
     const moreButton = shelf.querySelector<HTMLButtonElement>('[data-more]')!;
 
-    const collections = new Set(chips.map((c) => c.dataset.collection));
+    const collections = new Set(chips.map((c) => c.dataset.filterCollection));
     const params = new URLSearchParams(location.search);
     const fromUrl = {
       collection: params.get('colecao') ?? '',
@@ -247,11 +247,14 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       for (const item of items) item.hidden = !visible.has(item);
 
       for (const chip of chips) {
-        chip.setAttribute('aria-pressed', String(chip.dataset.collection === state.collection));
+        chip.setAttribute(
+          'aria-pressed',
+          String(chip.dataset.filterCollection === state.collection),
+        );
       }
       const lettersInCollection = new Set(inCollection.map((item) => item.dataset.letter));
       for (const button of letters) {
-        const letter = button.dataset.letter ?? '';
+        const letter = button.dataset.filterLetter ?? '';
         const pressed = letter === state.letter;
         button.setAttribute('aria-pressed', String(pressed));
         button.disabled = !pressed && letter !== '' && !lettersInCollection.has(letter);
@@ -274,7 +277,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
 
     for (const chip of chips) {
       chip.addEventListener('click', () => {
-        const collection = chip.dataset.collection ?? 'todos';
+        const collection = chip.dataset.filterCollection ?? 'todos';
         // Keep the letter only if the new collection has books with it.
         const keepLetter = items.some(
           (item) =>
@@ -285,7 +288,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       });
     }
     for (const button of letters) {
-      button.addEventListener('click', () => update({ letter: button.dataset.letter ?? '' }));
+      button.addEventListener('click', () => update({ letter: button.dataset.filterLetter ?? '' }));
     }
     sortSelect.addEventListener('change', () => update({ sort: sortSelect.value as Sort }));
     shelf.querySelector('[data-clear]')!.addEventListener('click', () => {
