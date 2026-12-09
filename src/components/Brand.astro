@@ -76,17 +76,20 @@ const wordWidth = cursor - LETTER_GAP;
   }
 
   /*
-    Hover: the logo grows slightly. Uses the individual `scale` property so it
+    Hover: the logo and the wordmark grow slightly. Uses the individual `scale` property so it
     doesn't fight the intro animation, which animates `transform`.
   */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .logo {
+    .logo,
+    .word {
       transform-origin: center;
       transition: scale 160ms ease-out;
     }
 
     .brand:hover .logo,
-    .brand:focus-visible .logo {
+    .brand:hover .word,
+    .brand:focus-visible .logo,
+    .brand:focus-visible .word {
       scale: 1.06;
     }
   }
