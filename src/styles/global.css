@@ -1,0 +1,128 @@
+/*
+  Base styles for the whole site.
+  Visual rules live in the design system: no rounded corners, 3px black borders,
+  pixel relief, Pixelify Sans for the interface and Crimson Pro for reading.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--fundo-pagina);
+  color: var(--texto-principal);
+  font-family: var(--fonte-serif);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--texto-forte);
+  font-family: var(--fonte-pixel);
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link-amarelo);
+}
+
+a:hover {
+  color: #ffe680;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--canto-pixel);
+}
+
+/* Pixel art is always scaled without smoothing. */
+.pixel {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* Keyboard focus: yellow pixel ring (see the "Foco" component in the design system). */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--borda-foco) solid var(--foco-cor, var(--foco));
+  outline-offset: var(--afastamento-foco);
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Visually hidden, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--espaco-2);
+  left: var(--espaco-2);
+  z-index: 100;
+  padding: var(--espaco-2) var(--espaco-4);
+  background: var(--fundo-cabecalho);
+  border: var(--borda-pixel) solid var(--tinta-borda);
+  font-family: var(--fonte-pixel);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,51 @@
+---
+/*
+  Site signature: the official Arkanis logo + "BIBLIOTECA".
+  Always on a dark background, linking to the home page.
+*/
+import ArkanisLogo from '@/assets/logo-arkanis.svg';
+
+interface Props {
+  size?: 'default' | 'compact';
+}
+
+const { size = 'default' } = Astro.props;
+const logoHeight = size === 'compact' ? 30 : 44;
+---
+
+<a href="/" class:list={['brand', size]} aria-label="Biblioteca Arkanis, página inicial">
+  <ArkanisLogo
+    height={logoHeight}
+    width={Math.round((logoHeight * 304.61) / 97.51)}
+    aria-hidden="true"
+  />
+  <span class="word" aria-hidden="true">
+    BIBLIOTECA
+  </span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .word {
+    font-family: var(--fonte-pixel);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--arkanis-vermelho-texto);
+  }
+
+  .compact {
+    gap: 10px;
+  }
+
+  .compact .word {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+</style>

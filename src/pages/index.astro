@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Brand from '@/components/Brand.astro';
+---
+
+<BaseLayout>
+  <header class="site-header">
+    <Brand />
+  </header>
+
+  <main id="conteudo" class="placeholder">
+    <h1>Há histórias que não nascem de mãos humanas…</h1>
+    <p>E há segredos que nem Arkanya quer revelar.</p>
+    <p class="note">A nova biblioteca está sendo construída.</p>
+  </main>
+</BaseLayout>
+
+<style>
+  .site-header {
+    padding: 14px var(--espaco-5);
+    background: var(--fundo-cabecalho);
+    border-bottom: var(--borda-pixel) solid var(--tinta-borda);
+    box-shadow: 0 3px 0 #2a2236;
+  }
+
+  .placeholder {
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+    padding: var(--espaco-8) var(--espaco-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+  }
+
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(30px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.05;
+    text-shadow: 4px 4px 0 var(--arkanis-vermelho-sombra);
+  }
+
+  p {
+    font-size: 1.375rem;
+    color: var(--texto-secundario);
+  }
+
+  .note {
+    font-family: var(--fonte-pixel);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    color: var(--texto-apagado);
+  }
+</style>

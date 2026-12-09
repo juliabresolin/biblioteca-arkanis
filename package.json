@@ -1,0 +1,31 @@
+{
+  "name": "biblioteca-arkanis",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fan-made archive of the lore books from the Minecraft roleplay series Arkanis.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/crimson-pro": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  }
+}
