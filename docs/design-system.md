@@ -148,7 +148,7 @@ Use the `heading-*`, `ui` and `label` styles with `--font-pixel`; `reading`, `bo
 
 ### Brand (`src/components/Brand.astro`)
 
-The site signature: official Arkanis logo + **BIBLIOTECA**. Left side of the header, one link to the home page, accessible name "Biblioteca Arkanis, página inicial". Logo 44px tall (30px on mobile) in `#E4E4E7`; BIBLIOTECA in Pixelify 700, uppercase, `--color-arkanis-red-text`, 15px with 3px letter spacing (12px and 2px on mobile); 14px gap (10px on mobile). Always on a dark background. Don't recolor, outline, bevel or distort the logo.
+The site signature: official Arkanis logo + the **BIBLIOTECA** pixel lettering. Left side of the header, one link to the home page, accessible name "Biblioteca Arkanis, página inicial". Logo 44px tall (30px below 600px) in `#E4E4E7`. BIBLIOTECA is not text in Pixelify (its uppercase B and C are hard to read at small sizes): it is an SVG drawn on a 5×7 pixel grid with a 1-pixel gap between letters, 2px per pixel (14px tall, 96px wide), in `--color-arkanis-red-text`. Gap between logo and lettering: 14px (10px below 600px). Always on a dark background. Don't recolor, outline, bevel or distort the logo or the lettering.
 
 ### Button
 
