@@ -88,13 +88,13 @@ const wordWidth = cursor - LETTER_GAP;
     height: 30px;
   }
 
-  /* Intro (first page of a visit): the logo rises in, then the lettering is "typed" pixel by pixel. */
+  /* Intro on page load: the logo rises in, then the lettering is "typed" pixel by pixel. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html:not(.intro-done)) .logo {
+    .logo {
       animation: brand-rise 300ms ease-out both;
     }
 
-    :global(html:not(.intro-done)) .letter {
+    .letter {
       animation: brand-letter 1ms steps(1) both;
       animation-delay: calc(150ms + var(--i) * 35ms);
     }

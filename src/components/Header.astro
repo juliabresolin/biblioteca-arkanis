@@ -303,21 +303,21 @@ const isCurrent = (match: string | null) => match !== null && path === match;
   }
 
   /*
-    Intro (first page of a visit only, see BaseLayout): the bar itself is static,
+    Intro on page load: the bar itself is static,
     its content fades in. Done in about 700ms, plus one pixel shine on the support button.
   */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html:not(.intro-done)) .nav li {
+    .nav li {
       animation: header-fade 240ms ease-out both;
       animation-delay: calc(300ms + var(--i) * 60ms);
     }
 
-    :global(html:not(.intro-done)) .bar .support,
-    :global(html:not(.intro-done)) .menu-button {
+    .bar .support,
+    .menu-button {
       animation: header-fade 250ms ease-out 420ms both;
     }
 
-    :global(html:not(.intro-done)) .bar .support::after {
+    .bar .support::after {
       content: '';
       position: absolute;
       top: 0;
