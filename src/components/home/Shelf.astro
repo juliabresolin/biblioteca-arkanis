@@ -40,17 +40,19 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       <span class="filter-label" id="filtro-colecoes">
         Coleções
       </span>
-      <div class="chips" role="group" aria-labelledby="filtro-colecoes">
-        <button type="button" class="chip" data-collection="todos" aria-pressed="true">
-          <BookIcon color="var(--color-text)" />
-          Todos
-        </button>
-        {COLLECTIONS.map((c) => (
-          <button type="button" class="chip" data-collection={c.key} aria-pressed="false">
-            <BookIcon color={c.color} />
-            {c.label}
+      <div class="scroller" data-scroller>
+        <div class="chips" role="group" aria-labelledby="filtro-colecoes">
+          <button type="button" class="chip" data-collection="todos" aria-pressed="true">
+            <BookIcon color="var(--color-text)" />
+            Todos
           </button>
-        ))}
+          {COLLECTIONS.map((c) => (
+            <button type="button" class="chip" data-collection={c.key} aria-pressed="false">
+              <BookIcon color={c.color} />
+              {c.label}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
 
@@ -58,21 +60,23 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       <span class="filter-label" id="filtro-letra">
         Letra inicial
       </span>
-      <div class="letters" role="group" aria-labelledby="filtro-letra">
-        <button type="button" class="letter" data-letter="" aria-pressed="true">
-          Todos
-        </button>
-        {LETTERS.map((letter) => (
-          <button
-            type="button"
-            class="letter"
-            data-letter={letter}
-            aria-pressed="false"
-            disabled={!lettersInUse.has(letter)}
-          >
-            {letter}
+      <div class="scroller scroller-letters" data-scroller>
+        <div class="letters" role="group" aria-labelledby="filtro-letra">
+          <button type="button" class="letter" data-letter="" aria-pressed="true">
+            Todos
           </button>
-        ))}
+          {LETTERS.map((letter) => (
+            <button
+              type="button"
+              class="letter"
+              data-letter={letter}
+              aria-pressed="false"
+              disabled={!lettersInUse.has(letter)}
+            >
+              {letter}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -284,6 +288,18 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       matched[firstNew]?.querySelector('a')?.focus();
     });
 
+    // Fades on rows that scroll sideways: show the side that still has buttons.
+    for (const scroller of shelf.querySelectorAll<HTMLElement>('[data-scroller]')) {
+      const track = scroller.firstElementChild as HTMLElement;
+      const updateFades = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        scroller.toggleAttribute('data-scroll-start', track.scrollLeft > 1);
+        scroller.toggleAttribute('data-scroll-end', track.scrollLeft < max - 1);
+      };
+      track.addEventListener('scroll', updateFades, { passive: true });
+      new ResizeObserver(updateFades).observe(track);
+    }
+
     render();
     shelf.classList.add('is-ready');
   }
@@ -340,9 +356,13 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
 
   .sort select {
     height: 44px;
-    padding: 0 12px;
+    padding: 0 44px 0 12px;
     border: var(--border-pixel) solid var(--color-field-border);
-    background: #000;
+    /* Pixel chevron with room from the border (the native arrow sits against it). */
+    background: #000
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h2v1H3zM5 2h1v1H5zM6 1h1v1H6zM7 0h1v1H7z'/%3E%3C/svg%3E")
+      no-repeat right 14px center / 16px 10px;
+    appearance: none;
     color: var(--color-text-strong);
     font-family: var(--font-pixel);
     font-size: 15px;
@@ -391,8 +411,51 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
     overflow-x: auto;
     /* Room for the focus ring inside the scroll area. */
     padding: 6px 6px 8px;
-    margin: -6px -6px -4px;
     scrollbar-width: thin;
+  }
+
+  /*
+    Rows that scroll sideways get a fade on the side that has more to show,
+    so it is clear the row continues (toggled by the script).
+  */
+  .scroller {
+    position: relative;
+  }
+
+  .scroller-letters {
+    margin: -6px -6px -4px;
+  }
+
+  .scroller > * {
+    scroll-padding-inline: 48px;
+  }
+
+  .scroller::before,
+  .scroller::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+
+  .scroller::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-surface), transparent);
+  }
+
+  .scroller::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-surface), transparent);
+  }
+
+  .scroller[data-scroll-start]::before,
+  .scroller[data-scroll-end]::after {
+    opacity: 1;
   }
 
   .chip,
@@ -678,7 +741,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
     .sort select {
       flex: 1;
       min-width: 0;
-      padding: 0 10px;
+      padding: 0 40px 0 10px;
     }
 
     .filters {
@@ -691,11 +754,14 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       padding-top: 14px;
     }
 
+    .scroller {
+      margin: -6px -22px -4px;
+    }
+
     .chips,
     .letters {
       flex-wrap: nowrap;
       overflow-x: auto;
-      margin: -6px -22px -4px;
       padding: 6px 22px 8px;
       scrollbar-width: none;
     }
