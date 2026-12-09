@@ -8,7 +8,7 @@ What each page does, in the order people meet them. The design prototype has des
 
 - Left: the [Brand](design-system.md#brand-srccomponentsbrandastro) signature, linking to `/`.
 - Nav: **Estante** (`/#estante`), **Sobre o projeto** (`/sobre`), **Como contribuir** (`/contribuir`). The current page gets `aria-current="page"` and a 3px `--color-arkanya-magenta` underline.
-- Right: **Apoie Arkanis!** brand button linking to `https://orelo.cc/arkanis`.
+- Right: **Apoie Arkanis!** brand button linking to `https://apoie.arkanis.com.br/`.
 - Below 600px: a square menu button (pixel hamburger / close icon, `aria-expanded`) opens a drawer under the header with the same links and a full-width "Apoie Arkanis!". On tablet the "Apoie Arkanis!" button stays visible next to the menu button.
 
 ### Breadcrumb (inner pages and reader)
