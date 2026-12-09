@@ -48,7 +48,7 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
   - **Ajustes de leitura:** A−/A+, the four paper swatches, Serifada/Legível, Compacto/Normal/Amplo.
 - Mobile: a sticky square **Aa** button at the bottom right opens the reading settings as a bottom sheet. Tablet: an "Ajustes" button in the breadcrumb row opens the settings panel above the book.
 - Reading settings and progress are saved in `localStorage` (see [architecture.md](architecture.md)). Opening a book without `#pagina-N` resumes the saved page unless the book was finished.
-- Pages are made at build time: about 1800 characters each, never splitting a paragraph (`src/lib/reader.ts`). The current page is in the URL (`#pagina-3`); ← and → also turn pages. Without JavaScript the whole book shows on one page.
+- Pages hold **at most 12 lines**, laid out in the browser for the current width, font, size and line spacing (`src/scripts/paginate.ts`), and again when any of those change, keeping the reader on the same text. Long paragraphs continue on the next page; a heading never ends a page. Every page keeps the 12-line height so the arrows stay put. The current page is in the URL (`#pagina-3`); ← and → also turn pages. Without JavaScript the whole book shows on one page.
 - "Sobre este livro" also shows **Data** when the book has an in-world `date`.
 
 ## Como contribuir (`/contribuir`)

@@ -37,9 +37,9 @@ Pagefind was the first plan, but it indexes built pages (the reader doesn't exis
 Stored in `localStorage` (no accounts):
 
 - `ba:reader` → `{ size, paper, font, leading }`
-- `ba:progress` → per book `{ page, total, updatedAt }`; the most recent one feeds "Continuar lendo" on the home page.
+- `ba:progress` → per book `{ page, total, position, updatedAt }` (`position` is the share of the text already read, so it survives a different page count); the most recent one feeds "Continuar lendo" on the home page.
 
-An inline script right after the paper (`src/pages/livros/[slug].astro`) applies both before the first paint, so the paper and page never jump; `src/scripts/reader.ts` handles changes.
+An inline script right after the paper (`src/pages/livros/[slug].astro`) applies the settings before the first paint, so the paper never flashes in the default look; `src/scripts/reader.ts` lays out the pages once the fonts load and handles changes.
 
 Wrap every read/write in `try/catch`: storage can be unavailable.
 
