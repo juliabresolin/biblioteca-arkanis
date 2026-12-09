@@ -29,14 +29,16 @@ const WORD = 'BIBLIOTECA';
 const LETTER_GAP = 1;
 
 let cursor = 0;
-let path = '';
+const letters: string[] = [];
 for (const letter of WORD) {
   const rows = GLYPHS[letter];
+  let path = '';
   rows.forEach((row, y) => {
     [...row].forEach((cell, x) => {
       if (cell === '1') path += `M${cursor + x} ${y}h1v1h-1z`;
     });
   });
+  letters.push(path);
   cursor += rows[0].length + LETTER_GAP;
 }
 const wordWidth = cursor - LETTER_GAP;
@@ -52,7 +54,9 @@ const wordWidth = cursor - LETTER_GAP;
     shape-rendering="crispEdges"
     aria-hidden="true"
   >
-    <path d={path} fill="currentColor"></path>
+    {letters.map((d, i) => (
+      <path class="letter" d={d} fill="currentColor" style={`--i: ${i}`} />
+    ))}
   </svg>
 </a>
 
@@ -82,6 +86,31 @@ const wordWidth = cursor - LETTER_GAP;
 
   .compact .logo {
     height: 30px;
+  }
+
+  /* Intro (first page of a visit): the logo rises in, then the lettering is "typed" pixel by pixel. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.intro-done)) .logo {
+      animation: brand-rise 300ms ease-out both;
+    }
+
+    :global(html:not(.intro-done)) .letter {
+      animation: brand-letter 1ms steps(1) both;
+      animation-delay: calc(150ms + var(--i) * 35ms);
+    }
+  }
+
+  @keyframes brand-rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes brand-letter {
+    from {
+      opacity: 0;
+    }
   }
 
   @media (max-width: 599px) {

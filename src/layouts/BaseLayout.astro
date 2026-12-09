@@ -31,6 +31,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Play the header intro only on the first page of a visit.
+      try {
+        if (sessionStorage.getItem('ba:intro'))
+          document.documentElement.classList.add('intro-done');
+        else sessionStorage.setItem('ba:intro', '1');
+      } catch (e) {
+        document.documentElement.classList.add('intro-done');
+      }
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
