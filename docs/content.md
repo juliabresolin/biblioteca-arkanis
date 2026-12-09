@@ -33,7 +33,6 @@ author: 'Moah' # omit when unknown; in-world values like "Desconhecido" are kept
 collection: diarios
 date: '21/11/1957' # optional, in-world date as written
 source: 'Live do Pac, 12/11/2025, 1:24:30' # optional, where it appears in the series
-mentions: ['Moah', 'Valigma'] # optional, "Mencionados no texto"
 contributor: 'Lua' # optional, "Enviado por"
 added: 2026-12-09 # optional
 available: true # false hides the book without deleting it

@@ -20,8 +20,6 @@ const books = defineCollection({
     date: z.string().optional(),
     /** Where the book appears in the series (episode, live, post, timestamp). */
     source: z.string().optional(),
-    /** Characters and places for "Mencionados no texto". */
-    mentions: z.array(z.string()).default([]),
     /** Name for "Enviado por". */
     contributor: z.string().optional(),
     /** When the book was added to the library. */

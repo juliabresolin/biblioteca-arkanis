@@ -26,7 +26,7 @@ interface Props {
 }
 
 const { book, books } = Astro.props;
-const { title, subtitle, author, collection, date, contributor, mentions } = book.data;
+const { title, subtitle, author, collection, date, contributor } = book.data;
 const info = collectionByKey[collection];
 
 const html = book.rendered?.html ?? '';
@@ -39,9 +39,6 @@ const description =
   plainText.length > 155 ? `${plainText.slice(0, plainText.lastIndexOf(' ', 152))}…` : plainText;
 const byline = author ? `Por: ${author}` : 'Por: autor desconhecido';
 const collectionUrl = `/?colecao=${collection}#estante`;
-
-// Colors for the "Mencionados no texto" tags, in turn.
-const TAG_COLORS = ['#C9A6FF', '#3FD6A8', '#F2D04B', '#4FA3E0', '#E8263C', '#F28C38'];
 ---
 
 <PageLayout title={subtitle ? `${title}: ${subtitle}` : title} description={description}>
@@ -267,10 +264,7 @@ const TAG_COLORS = ['#C9A6FF', '#3FD6A8', '#F2D04B', '#4FA3E0', '#E8263C', '#F28
     </div>
 
     <aside class="sidebar" aria-label="Sobre o livro e ajustes">
-      <section
-        class:list={['box', 'about', { wide: mentions.length === 0 }]}
-        aria-labelledby="sobre-livro"
-      >
+      <section class="box about" aria-labelledby="sobre-livro">
         <h2 id="sobre-livro">Sobre este livro</h2>
         <dl>
           <dt>Coleção</dt>
@@ -297,26 +291,6 @@ const TAG_COLORS = ['#C9A6FF', '#3FD6A8', '#F2D04B', '#4FA3E0', '#E8263C', '#F28
           )}
         </dl>
       </section>
-
-      {mentions.length > 0 && (
-        <section class="box mentions" aria-labelledby="mencionados">
-          <h2 id="mencionados">Mencionados no texto</h2>
-          <ul class="tags" role="list">
-            {mentions.map((mention, i) => (
-              <li>
-                <a
-                  class="tag"
-                  href={`/?q=${encodeURIComponent(mention)}#estante`}
-                  style={`--tag-color: ${TAG_COLORS[i % TAG_COLORS.length]}`}
-                >
-                  {mention}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p class="hint">Toque numa tag para ver todos os livros que falam dela.</p>
-        </section>
-      )}
 
       {more.length > 0 && (
         <section class="box more" aria-labelledby="mais-colecao">
@@ -702,37 +676,6 @@ const TAG_COLORS = ['#C9A6FF', '#3FD6A8', '#F2D04B', '#4FA3E0', '#E8263C', '#F28
     text-decoration: underline;
   }
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tag {
-    display: block;
-    padding: var(--space-2) var(--space-3);
-    border: 2px solid var(--tag-color);
-    background: #000;
-    color: var(--tag-color);
-    font-family: var(--font-pixel);
-    font-size: 14px;
-    text-decoration: none;
-  }
-
-  .tag:hover {
-    color: var(--tag-color);
-    filter: brightness(1.2);
-  }
-
-  .hint {
-    color: var(--color-text-muted);
-    font-size: 16px;
-    line-height: 1.5;
-  }
-
   .more ul {
     display: flex;
     flex-direction: column;
@@ -790,11 +733,6 @@ const TAG_COLORS = ['#C9A6FF', '#3FD6A8', '#F2D04B', '#4FA3E0', '#E8263C', '#F28
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-4);
       align-items: start;
-    }
-
-    .about.wide,
-    .more {
-      grid-column: 1 / -1;
     }
   }
 

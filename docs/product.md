@@ -44,13 +44,12 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
 - Under the paper: a dashed row "Encontrou um erro neste livro? Avisar a biblioteca ›" linking to `/reportar?livro=<slug>`; then two boxes "← LIVRO ANTERIOR" / "PRÓXIMO LIVRO →".
 - **Sidebar** (below the book under 1024px, as a grid on tablet):
   - **Sobre este livro:** Coleção, Autor, Leitura (minutes), Enviado por (the contributor name; "Enviado pela comunidade" when the book came from a submission without a name; hide the row otherwise).
-  - **Mencionados no texto:** tags with characters and places, each in its own color.
   - **Mais nesta coleção:** up to four links.
   - **Ajustes de leitura:** A−/A+, the four paper swatches, Serifada/Legível, Compacto/Normal/Amplo.
 - Mobile: a sticky square **Aa** button at the bottom right opens the reading settings as a bottom sheet. Tablet: an "Ajustes" button in the breadcrumb row opens the settings panel above the book.
 - Reading settings and progress are saved in `localStorage` (see [architecture.md](architecture.md)). Opening a book without `#pagina-N` resumes the saved page unless the book was finished.
 - Pages are made at build time: about 1800 characters each, never splitting a paragraph (`src/lib/reader.ts`). The current page is in the URL (`#pagina-3`); ← and → also turn pages. Without JavaScript the whole book shows on one page.
-- "Sobre este livro" also shows **Data** when the book has an in-world `date`. "Mencionados no texto" only shows when the book has `mentions` (none of the migrated books have them yet); each tag links to a search for it.
+- "Sobre este livro" also shows **Data** when the book has an in-world `date`.
 
 ## Como contribuir (`/contribuir`)
 
