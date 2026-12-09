@@ -43,7 +43,7 @@ const collectionUrl = `/?colecao=${collection}#estante`;
 <PageLayout title={subtitle ? `${title}: ${subtitle}` : title} description={description}>
   <div class="reader" data-reader data-slug={book.id}>
     <div class="book-column">
-      <nav class="crumbs" aria-label="Caminho">
+      <nav class="crumbs" aria-label="Caminho" data-reveal>
         <a class="back" href="/#estante" aria-label="Voltar para a estante">
           <svg
             width="6"
@@ -122,7 +122,14 @@ const collectionUrl = `/?colecao=${collection}#estante`;
 
       <ReadingSettings variant="panel" />
 
-      <article id="papel" class="paper" aria-labelledby="titulo-livro" data-paper="pergaminho">
+      <article
+        id="papel"
+        class="paper"
+        aria-labelledby="titulo-livro"
+        data-paper="pergaminho"
+        data-reveal
+        style="--reveal-delay: 100ms"
+      >
         <div class="paper-top">
           <span class="paper-collection">{info.label}</span>
           <span class="js-only" aria-live="polite" data-page-label>
@@ -195,7 +202,7 @@ const collectionUrl = `/?colecao=${collection}#estante`;
         })();
       </script>
 
-      <p class="report">
+      <p class="report" data-reveal style="--reveal-delay: 200ms">
         <svg
           width="16"
           height="18"
@@ -225,7 +232,12 @@ const collectionUrl = `/?colecao=${collection}#estante`;
       </p>
 
       {(previous || next) && (
-        <nav class="book-nav" aria-label={`Outros livros em ${info.label}`}>
+        <nav
+          class="book-nav"
+          aria-label={`Outros livros em ${info.label}`}
+          data-reveal
+          style="--reveal-delay: 250ms"
+        >
           {previous && (
             <a class="book-link" href={bookUrl(previous)} rel="prev">
               <span class="book-link-label">← Livro anterior</span>
@@ -243,7 +255,12 @@ const collectionUrl = `/?colecao=${collection}#estante`;
     </div>
 
     <aside class="sidebar" aria-label="Sobre o livro e ajustes">
-      <section class="box about" aria-labelledby="sobre-livro">
+      <section
+        class="box about"
+        aria-labelledby="sobre-livro"
+        data-reveal
+        style="--reveal-delay: 150ms"
+      >
         <h2 id="sobre-livro">Sobre este livro</h2>
         <dl>
           <dt>Coleção</dt>
@@ -272,7 +289,12 @@ const collectionUrl = `/?colecao=${collection}#estante`;
       </section>
 
       {more.length > 0 && (
-        <section class="box more" aria-labelledby="mais-colecao">
+        <section
+          class="box more"
+          aria-labelledby="mais-colecao"
+          data-reveal
+          style="--reveal-delay: 250ms"
+        >
           <h2 id="mais-colecao">Mais nesta coleção</h2>
           <ul role="list">
             {more.map((other) => (

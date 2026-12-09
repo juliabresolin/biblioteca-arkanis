@@ -22,6 +22,8 @@ const headingId = `ajustes-titulo-${variant}`;
   aria-labelledby={headingId}
   hidden={isPanel}
   data-settings
+  data-reveal={isPanel ? undefined : ''}
+  style={isPanel ? undefined : '--reveal-delay: 350ms'}
   data-settings-panel={isPanel ? '' : undefined}
 >
   <div class="settings-head">
