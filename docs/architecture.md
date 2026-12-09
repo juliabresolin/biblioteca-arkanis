@@ -24,7 +24,13 @@ URLs have no trailing slash and pages are emitted as files (`build.format: 'file
 
 ## Search
 
-[Pagefind](https://pagefind.app) indexes the built site after `astro build` and runs fully in the browser, including the book text. Results feed the book cards with an excerpt (see the book card in [design-system.md](design-system.md)). Accent- and case-insensitive.
+Search runs fully in the browser over a small index built with the site:
+
+- `src/pages/search-index.json.ts` writes `/search-index.json`: the plain text of every available book (about 330 KB, 125 KB gzipped). It is fetched only when someone focuses the search field or opens a link with `?q=`.
+- `src/scripts/shelf.ts` matches substrings in the title, the author and the text, ignoring case and accents (`src/lib/search.ts`), so "essys" finds "Éssys" and partial words work. Results respect the shelf filters and sorting.
+- Each result shows the title and author with the match highlighted and an excerpt around the first match in the text (or the beginning of the book when the match is only in the title or author).
+
+Pagefind was the first plan, but it indexes built pages (the reader doesn't exist yet), matches whole words only and adds a second build step; with ~190 books a plain index is simpler and matches the prototype's behaviour. Revisit if the library grows past a few MB of text.
 
 ## Reader settings and progress
 

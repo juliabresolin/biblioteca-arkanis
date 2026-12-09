@@ -1,6 +1,7 @@
 ---
 /*
-  "A estante": every available book, with filters by collection and initial letter,
+  "A estante": every available book, with the hero search, filters by collection and
+  initial letter,
   sorting and "Carregar mais livros" (24 books at a time on desktop, 16 on tablet,
   12 on phones).
   All books are rendered as plain links, so the list works without JavaScript; the
@@ -93,6 +94,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       const info = collectionByKey[collection];
       return (
         <li
+          data-id={book.id}
           data-collection={collection}
           data-letter={initialLetter(title)}
           data-title={fullTitleKey(book)}
@@ -104,13 +106,22 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
             <BookIcon class="cover" color={info.color} size={52} card />
             <span class="text">
               <span class="title">
-                {title}
+                <span data-title-text>{title}</span>
                 {subtitle && <span class="subtitle">{subtitle}</span>}
               </span>
-              <span class="author">{author ? `Por: ${author}` : 'Autor desconhecido'}</span>
+              <span class="author">
+                {author ? (
+                  <>
+                    Por: <span data-author-name>{author}</span>
+                  </>
+                ) : (
+                  'Autor desconhecido'
+                )}
+              </span>
               <span class="tag" style={`color: ${info.color}`}>
                 {info.label}
               </span>
+              <span class="excerpt" hidden data-excerpt></span>
             </span>
           </a>
         </li>
@@ -139,7 +150,9 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       <rect x="4" y="3" width="1" height="2" fill="var(--color-ghost-eye)" />
     </svg>
     <h3>Nenhum livro nesta prateleira</h3>
-    <p>Nenhum resultado encontrado nesta realidade. Tente outra coleção ou outra letra.</p>
+    <p data-empty-message>
+      Nenhum resultado encontrado nesta realidade. Tente outra coleção ou outra letra.
+    </p>
     <button type="button" class="button" data-clear>
       Limpar filtros
     </button>
@@ -181,179 +194,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
 </section>
 
 <script>
-  import { compareKeys } from '@/lib/sort';
-
-  type Sort = 'titulo' | 'recentes' | 'autor';
-  const SORTS: Sort[] = ['titulo', 'recentes', 'autor'];
-
-  const shelf = document.querySelector<HTMLElement>('[data-shelf]');
-
-  if (shelf) {
-    // Books per page: four rows of the grid on each layout (keep in sync with the CSS below).
-    const pageSize = matchMedia('(min-width: 1024px)').matches
-      ? 24
-      : matchMedia('(min-width: 600px)').matches
-        ? 16
-        : 12;
-    const list = shelf.querySelector<HTMLUListElement>('[data-list]')!;
-    const items = Array.from(list.children) as HTMLLIElement[];
-    const chips = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-filter-collection]'));
-    const letters = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-filter-letter]'));
-    const sortSelect = shelf.querySelector<HTMLSelectElement>('[data-sort]')!;
-    const empty = shelf.querySelector<HTMLElement>('[data-empty]')!;
-    const moreArea = shelf.querySelector<HTMLElement>('[data-more-area]')!;
-    const showing = shelf.querySelector<HTMLElement>('[data-showing]')!;
-    const moreButton = shelf.querySelector<HTMLButtonElement>('[data-more]')!;
-
-    const collections = new Set(chips.map((c) => c.dataset.filterCollection));
-    const params = new URLSearchParams(location.search);
-    const fromUrl = {
-      collection: params.get('colecao') ?? '',
-      letter: (params.get('letra') ?? '').toUpperCase(),
-      sort: params.get('ordem') as Sort,
-    };
-
-    const state = {
-      collection: collections.has(fromUrl.collection) ? fromUrl.collection : 'todos',
-      letter: /^[A-Z]$/.test(fromUrl.letter) ? fromUrl.letter : '',
-      sort: SORTS.includes(fromUrl.sort) ? fromUrl.sort : ('titulo' as Sort),
-      limit: pageSize,
-    };
-
-    const byTitle = (a: HTMLElement, b: HTMLElement) =>
-      compareKeys(a.dataset.title ?? '', b.dataset.title ?? '');
-
-    const comparators: Record<Sort, (a: HTMLElement, b: HTMLElement) => number> = {
-      titulo: byTitle,
-      recentes: (a, b) =>
-        (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') || byTitle(a, b),
-      autor: (a, b) => compareKeys(a.dataset.author ?? '', b.dataset.author ?? '') || byTitle(a, b),
-    };
-
-    let sortedBy: Sort = 'titulo';
-    function sortItems() {
-      if (sortedBy === state.sort) return;
-      items.sort(comparators[state.sort]);
-      list.append(...items);
-      sortedBy = state.sort;
-    }
-
-    function writeUrl() {
-      const url = new URL(location.href);
-      const set = (key: string, value: string, fallback: string) =>
-        value === fallback ? url.searchParams.delete(key) : url.searchParams.set(key, value);
-      set('colecao', state.collection, 'todos');
-      set('letra', state.letter.toLowerCase(), '');
-      set('ordem', state.sort, 'titulo');
-      history.replaceState(history.state, '', url);
-    }
-
-    function render() {
-      sortItems();
-
-      const inCollection = items.filter(
-        (item) => state.collection === 'todos' || item.dataset.collection === state.collection,
-      );
-      const matched = inCollection.filter(
-        (item) => !state.letter || item.dataset.letter === state.letter,
-      );
-      const visible = new Set(matched.slice(0, state.limit));
-      for (const item of items) item.hidden = !visible.has(item);
-
-      for (const chip of chips) {
-        chip.setAttribute(
-          'aria-pressed',
-          String(chip.dataset.filterCollection === state.collection),
-        );
-      }
-      const lettersInCollection = new Set(inCollection.map((item) => item.dataset.letter));
-      for (const button of letters) {
-        const letter = button.dataset.filterLetter ?? '';
-        const pressed = letter === state.letter;
-        button.setAttribute('aria-pressed', String(pressed));
-        button.disabled = !pressed && letter !== '' && !lettersInCollection.has(letter);
-      }
-      sortSelect.value = state.sort;
-
-      empty.hidden = matched.length > 0;
-      moreArea.hidden = matched.length === 0;
-      moreButton.hidden = matched.length <= state.limit;
-      showing.textContent = `Mostrando ${visible.size} de ${matched.length} ${matched.length === 1 ? 'livro' : 'livros'}`;
-      return matched;
-    }
-
-    function update(change: Partial<typeof state>) {
-      cancelLoading();
-      Object.assign(state, { limit: pageSize }, change);
-      render();
-      writeUrl();
-    }
-
-    for (const chip of chips) {
-      chip.addEventListener('click', () => {
-        const collection = chip.dataset.filterCollection ?? 'todos';
-        // Keep the letter only if the new collection has books with it.
-        const keepLetter = items.some(
-          (item) =>
-            item.dataset.letter === state.letter &&
-            (collection === 'todos' || item.dataset.collection === collection),
-        );
-        update({ collection, letter: keepLetter ? state.letter : '' });
-      });
-    }
-    for (const button of letters) {
-      button.addEventListener('click', () => update({ letter: button.dataset.filterLetter ?? '' }));
-    }
-    sortSelect.addEventListener('change', () => update({ sort: sortSelect.value as Sort }));
-    shelf.querySelector('[data-clear]')!.addEventListener('click', () => {
-      update({ collection: 'todos', letter: '' });
-      chips[0].focus();
-    });
-
-    // The books are already in the page; a short pause shows the "Carregando" state
-    // so the new books don't just pop in.
-    const LOADING_MS = 600;
-    let loadingTimer: number | undefined;
-
-    function setLoading(loading: boolean) {
-      moreButton.setAttribute('aria-busy', String(loading));
-    }
-
-    function cancelLoading() {
-      clearTimeout(loadingTimer);
-      loadingTimer = undefined;
-      setLoading(false);
-    }
-
-    moreButton.addEventListener('click', () => {
-      if (loadingTimer !== undefined) return;
-      setLoading(true);
-      loadingTimer = window.setTimeout(() => {
-        loadingTimer = undefined;
-        setLoading(false);
-        const firstNew = state.limit;
-        state.limit += pageSize;
-        const matched = render();
-        // Move focus to the first book that just appeared, so keyboard users continue from there.
-        matched[firstNew]?.querySelector('a')?.focus();
-      }, LOADING_MS);
-    });
-
-    // Fades on rows that scroll sideways: show the side that still has buttons.
-    for (const scroller of shelf.querySelectorAll<HTMLElement>('[data-scroller]')) {
-      const track = scroller.firstElementChild as HTMLElement;
-      const updateFades = () => {
-        const max = track.scrollWidth - track.clientWidth;
-        scroller.toggleAttribute('data-scroll-start', track.scrollLeft > 1);
-        scroller.toggleAttribute('data-scroll-end', track.scrollLeft < max - 1);
-      };
-      track.addEventListener('scroll', updateFades, { passive: true });
-      new ResizeObserver(updateFades).observe(track);
-    }
-
-    render();
-    shelf.classList.add('is-ready');
-  }
+  import '@/scripts/shelf';
 </script>
 
 <style>
@@ -658,6 +499,40 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
     letter-spacing: 1px;
     line-height: 1.3;
     text-transform: uppercase;
+  }
+
+  /* Search results: a piece of the book around the match (or its beginning). */
+  .excerpt {
+    display: block;
+    margin-top: 6px;
+    padding: var(--space-2) 10px;
+    background: #120e1a;
+    box-shadow: inset 3px 0 0 var(--color-arkanya-magenta-active);
+    color: var(--color-text-secondary);
+    font-size: 16px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .excerpt[hidden] {
+    display: none;
+  }
+
+  .book :global(mark) {
+    padding: 0 2px;
+    background: var(--color-focus);
+    color: var(--color-bg-page);
+  }
+
+  .shelf.is-searching .book {
+    align-items: flex-start;
+  }
+
+  /* While searching, two wider columns on desktop so the excerpts are readable. */
+  @media (min-width: 1024px) {
+    .shelf.is-searching .books {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   /* Empty state */

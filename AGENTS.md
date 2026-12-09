@@ -14,7 +14,7 @@ This is the `v2` branch: a rebuild from scratch with Astro. The `v1` branch is t
 - Plain CSS with design tokens as custom properties (`src/styles/tokens.css`). No Tailwind, no CSS-in-JS.
 - Self-hosted fonts with Fontsource: Pixelify Sans, Crimson Pro, Atkinson Hyperlegible.
 - `@astrojs/sitemap` for the sitemap.
-- Hosting: Cloudflare Pages (production branch `v2`). Planned: Pagefind for search, Pages Functions + D1 + Turnstile + R2 for the forms. See [`docs/architecture.md`](docs/architecture.md).
+- Hosting: Cloudflare Pages (production branch `v2`). Search: a JSON index of the book text built with the site (`/search-index.json`), searched in the browser. Planned: Pages Functions + D1 + Turnstile + R2 for the forms. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Commands
 
