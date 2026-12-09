@@ -1,6 +1,6 @@
 ---
 /*
-  The Arkanis ghosts in their red hats, floating above the shelf title.
+  The Arkanis ghosts floating above the shelf title, in Santa hats during December.
   Each ghost is a 9×12 pixel sprite; Íris is striped in rainbow colors.
 */
 const GHOSTS = [
@@ -40,12 +40,14 @@ const label = `Os fantasmas de Arkanis: ${GHOSTS.slice(0, -1)
         {rainbow ? (
           RAINBOW.map((color, x) => (
             <>
+              {x > 0 && x < 6 && <rect x={x} y="0" width="1" height="1" fill={color} />}
               <rect x={x} y="1" width="1" height="5" fill={color} />
               {x % 2 === 0 && <rect x={x} y="6" width="1" height="1" fill={color} />}
             </>
           ))
         ) : (
           <g fill={ghost.color}>
+            <rect x="1" y="0" width="5" height="1" />
             <rect x="0" y="1" width="7" height="5" />
             <rect x="0" y="6" width="1" height="1" />
             <rect x="2" y="6" width="1" height="1" />
@@ -55,15 +57,17 @@ const label = `Os fantasmas de Arkanis: ${GHOSTS.slice(0, -1)
         )}
         <rect x="2" y="2" width="1" height="2" fill="var(--color-ghost-eye)" />
         <rect x="4" y="2" width="1" height="2" fill="var(--color-ghost-eye)" />
-        <g fill="#C8102E">
-          <rect x="1" y="-1" width="5" height="1" />
-          <rect x="2" y="-2" width="4" height="1" />
-          <rect x="3" y="-3" width="4" height="1" />
-          <rect x="5" y="-4" width="2" height="1" />
+        <g class="hat">
+          <g fill="#C8102E">
+            <rect x="1" y="-1" width="5" height="1" />
+            <rect x="2" y="-2" width="4" height="1" />
+            <rect x="3" y="-3" width="4" height="1" />
+            <rect x="5" y="-4" width="2" height="1" />
+          </g>
+          <rect x="5" y="-2" width="1" height="2" fill="#8A0A1F" />
+          <rect x="0" y="0" width="7" height="1" fill="#fff" />
+          <rect x="7" y="-5" width="2" height="2" fill="#fff" />
         </g>
-        <rect x="5" y="-2" width="1" height="2" fill="#8A0A1F" />
-        <rect x="0" y="0" width="7" height="1" fill="#fff" />
-        <rect x="7" y="-5" width="2" height="2" fill="#fff" />
       </svg>
     );
   })}
@@ -75,6 +79,15 @@ const label = `Os fantasmas de Arkanis: ${GHOSTS.slice(0, -1)
     align-items: flex-end;
     gap: 6px;
     margin-bottom: 6px;
+  }
+
+  /* Santa hats only in December: BaseLayout sets data-season on <html> from the visitor's date. */
+  .hat {
+    display: none;
+  }
+
+  :global(html[data-season='december']) .hat {
+    display: inline;
   }
 
   .ghost {

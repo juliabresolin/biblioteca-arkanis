@@ -212,7 +212,7 @@ Reading settings: size 17–29px (default 21px, steps of 2), font Serifada (Crim
 
 The nine Arkanis ghosts in pixel art: body in the ghost color (`--color-ghost-*`), two `--color-ghost-eye` eyes and a soft glow in the same color. Íris is iridescent (vertical red, yellow, green and blue stripes). Order: Denix, Gris, Amora, Milo, Tucupi, Trevor, Íris, GG, Zephiro.
 
-Use sparingly: the row above "A estante" is the main appearance; also the empty search state and the 404 page. Never in the header, footer or inside the book paper. The row is `role="img"` with the nine names; each ghost has a `<title>`. They float 3px (off with reduced motion). In December they wear Santa hats.
+Use sparingly: the row above "A estante" is the main appearance; also the empty search state and the 404 page. Never in the header, footer or inside the book paper. The row is `role="img"` with the nine names; each ghost has a `<title>`. They float 3px (off with reduced motion). In December they wear Santa hats: an inline script in `BaseLayout` sets `data-season="december"` on `<html>` from the visitor's date (no rebuild needed), and `.hat` only shows then. Without JavaScript there are no hats.
 
 ## Iconography
 

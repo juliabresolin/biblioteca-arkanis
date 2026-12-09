@@ -23,6 +23,6 @@
 ## Later
 
 - [ ] Admin page for submissions behind Cloudflare Access
-- [ ] Seasonal Santa hats on the ghosts switched on by date (December)
+- [x] Seasonal Santa hats on the ghosts switched on by date (December)
 - [ ] EPUB download generated from the same Markdown
 - [ ] A collections page (the "Coleções" menu link was removed for now)
