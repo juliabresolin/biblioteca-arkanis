@@ -199,6 +199,65 @@ const particles = [
     margin-top: var(--space-2);
   }
 
+  /*
+    Entrance on page load: the image fades in while the text rises in one line at a
+    time, right after the header intro. Everything is done in about 1s.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .art {
+      animation: hero-fade 900ms ease-out 100ms both;
+    }
+
+    .content > * {
+      animation: hero-rise-in 450ms ease-out both;
+    }
+
+    .content > .eyebrow {
+      animation-delay: 200ms;
+    }
+
+    .content > h1 {
+      animation-delay: 300ms;
+    }
+
+    .content > .lead {
+      animation-delay: 450ms;
+    }
+
+    /* The search form belongs to another component, so it needs the full rule. */
+    .content > :global(.search) {
+      animation: hero-rise-in 450ms ease-out 600ms both;
+    }
+
+    /* The sparkle next to the eyebrow twinkles now and then. */
+    .eyebrow svg {
+      animation: hero-twinkle 3s steps(2) 1.2s infinite;
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  @keyframes hero-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
   @keyframes hero-zoom {
     to {
       transform: scale(1.06);
