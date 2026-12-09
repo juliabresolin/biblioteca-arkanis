@@ -21,6 +21,7 @@ Fan-made archive of the lore books from **Arkanis**, the Minecraft roleplay seri
 ## Structure
 
 ```text
+docs/                Project documentation (product, design system, content, architecture, roadmap)
 public/              Favicons, web manifest and robots.txt
 src/
   assets/            Logo and images processed by Astro
@@ -37,6 +38,11 @@ src/
 - Fonts are self-hosted with Fontsource: **Pixelify Sans** (interface), **Crimson Pro** (reading) and **Atkinson Hyperlegible** (the "Legível" reading option).
 - Design tokens live in `src/styles/tokens.css` with English names (`--color-bg-page`, `--shadow-bevel-box`, `--color-focus`, …). Each one maps to a token in the design system.
 - No rounded corners, no emoji, no justified text. Keyboard focus is a yellow 3px pixel ring.
+
+## Documentation
+
+- [`AGENTS.md`](AGENTS.md): instructions for AI agents (`CLAUDE.md` points to it).
+- [`docs/`](docs/README.md): product, design system, content, architecture and roadmap.
 
 ## Conventions
 

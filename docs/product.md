@@ -1,0 +1,81 @@
+# Product: pages, behaviour and copy
+
+What each page does, in the order people meet them. The design prototype has desktop (1440px), tablet (768px) and mobile (390px) versions of every page. Copy below is the real site copy (pt-BR); keep it unless asked to change it.
+
+## Global
+
+### Header
+
+- Left: the [Brand](design-system.md#brand-srccomponentsbrandastro) signature, linking to `/`.
+- Nav: **Estante** (`/#estante`), **Sobre o projeto** (`/sobre`), **Como contribuir** (`/contribuir`). The current page gets `aria-current="page"` and a 3px `--color-arkanya-magenta` underline.
+- Right: **Apoie Arkanis!** brand button linking to `https://orelo.cc/arkanis`.
+- Below 600px: a square menu button (pixel hamburger / close icon, `aria-expanded`) opens a drawer under the header with the same links and a full-width "Apoie Arkanis!". On tablet the "Apoie Arkanis!" button stays visible next to the menu button.
+
+### Breadcrumb (inner pages and reader)
+
+A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Coleção> › <Título>`. Below 600px only "‹ Voltar | <Coleção>" (or the page name).
+
+### Footer
+
+- Links: multiarkanis.com, arkanis.com.br, changelog, reportar problema.
+- "Projeto fanmade · criado, desenhado e construído com muito amor por @omgitsxulia" (links to `https://bento.me/xulia`).
+- Under a dashed line: "A Biblioteca Arkanis é um projeto de fã, não oficial e sem vínculo com a produção da série. Arkanis, seus personagens, sua marca e suas histórias pertencem aos seus criadores."
+
+### Meta
+
+- Title pattern: `<Página> — Biblioteca Arkanis`; home: `Biblioteca Arkanis`.
+- Default description: "Cartas, diários, contos e registros de Arkanis, reunidos para que nenhuma história seja esquecida."
+
+## Home (`/`)
+
+1. **Hero.** Eyebrow "✦ ACERVO FANMADE DA SÉRIE" (use the pixel sparkle icon, not the character), title "Há histórias que não nascem de mãos humanas…" (with the ellipsis), description "E há segredos que nem Arkanya quer revelar.", then the search field. On the right, the official voxel masks image bleeding off the grid: grayscale + contrast, recolored with a magenta→violet→blue gradient (`mix-blend-mode: color`), a lilac screen glow, faint scanlines, masked fades on the left and bottom, slow zoom, rising particles. On mobile the image sits on top with a bottom fade; on tablet it becomes the hero background behind a dark gradient.
+2. **Continuar lendo.** Box with the last book read, its progress bar and a "Retomar ›" text action. Only shown when there is reading progress saved in the browser.
+3. **A estante.** A row of the nine ghosts above the heading, then "A estante" and the total count ("190 livros disponíveis").
+   - Filter panel (a Box): collection chips (Todos, Cartas, Diários, Contos, O meu farol, Documentos, Poemas, Ensaios, Registros) and an A–Z strip ("LETRA INICIAL"). Filters combine with the search.
+   - Grid of book cards, alphabetical (pt-BR collation). Desktop: columns of at least 280px; **two columns while a search is active**, with excerpts (see the book card in the design system). Tablet: two columns. Mobile: one column.
+   - "Carregar mais livros ⌄" button: 24 books per page on desktop, 16 on tablet, 12 on mobile. While loading it reads "Carregando" with three blinking pixel dots and `aria-busy="true"`. A line above it reads "Mostrando X de Y livros" (`aria-live="polite"`).
+   - Empty state: a tilted sad ghost, "Nenhum livro nesta prateleira", "Nem os fantasmas encontraram “<busca>” por aqui. Tente outra palavra, outra coleção ou outra letra." and a "Limpar busca e filtros" button.
+4. **Contribute block.** Box with a tilted magenta "CONTRIBUA" tag, "Ainda há espaços vazios na estante", "Viu um livro em alguma live que não está aqui? Mande o print ou o trecho e ajude a completar o acervo.", a grey "Enviar um livro ›" button to `/contribuir`, and a 6×2 sunken slot grid: four slots hold collection-colored books, the rest show "?".
+
+## Reader (`/livros/<slug>`)
+
+- Same header and footer as the home page. Breadcrumb above the book.
+- **Paper** (see Reader paper in the design system): top line with the collection label and "Página X de Y"; title; "Por: <autor>"; dashed rule; the page text; bottom row with the pixel page arrows and the XP progress bar between them. On the last page the bar is full and the next arrow is disabled (35% opacity). There is no separate "end of book" screen.
+- Under the paper: a dashed row "Encontrou um erro neste livro? Avisar a biblioteca ›" linking to `/reportar?livro=<slug>`; then two boxes "← LIVRO ANTERIOR" / "PRÓXIMO LIVRO →".
+- **Sidebar** (below the book under 1024px, as a grid on tablet):
+  - **Sobre este livro:** Coleção, Autor, Leitura (minutes), Enviado por (the contributor name; "Enviado pela comunidade" when the book came from a submission without a name; hide the row otherwise).
+  - **Mencionados no texto:** tags with characters and places, each in its own color.
+  - **Mais nesta coleção:** up to four links.
+  - **Ajustes de leitura:** A−/A+, the four paper swatches, Serifada/Legível, Compacto/Normal/Amplo.
+- Mobile: a sticky square **Aa** button at the bottom right opens the reading settings as a bottom sheet. Tablet: an "Ajustes" button in the breadcrumb row opens the settings panel above the book.
+- Reading settings and progress are saved in `localStorage` (see [architecture.md](architecture.md)).
+
+## Como contribuir (`/contribuir`)
+
+- Intro box: "Como contribuir", a short text, and three steps (1 Você envia, 2 Revisão, 3 Na estante).
+- Form "Enviar um livro":
+  - Título do livro (required), Autor (optional), Coleção (chips + "Não sei", optional), Onde ele aparece (required: episode, live or post, with timestamp), Texto do livro (textarea) and/or Prints das páginas (PNG/JPG, up to 5 files of 10 MB). Text **or** prints is required.
+  - "CRÉDITOS E CONTATO": Nome para os créditos (optional, shown as "Enviado por"), Contato (optional: Discord, e-mail or @).
+  - Privacy note: the contact is only used to reply about this submission, never shown and deleted when the submission is closed.
+  - Submit "Enviar livro" (primary button) with "Protegido contra spam pelo Cloudflare".
+- Sidebar: "Antes de enviar" tips with "Procurar na estante ›", and "Achou um erro em um livro?" with "Reportar um problema ›".
+- States: validation (error summary + inline errors), sending ("Enviando" dots), sent (happy ghost, "Envio recebido!", "Enviar outro livro", "Voltar para a estante"), failure ("Não foi possível enviar agora", keeps everything typed).
+
+## Reportar um problema (`/reportar`)
+
+- Intro: "Reportar um problema" and a short explanation.
+- Form: Tipo de problema (required chips: Erro de digitação, Texto errado ou incompleto, Livro repetido, Link quebrado, Problema no site, Outro), Em qual livro ou página? (required; prefilled from `?livro=` with a note "Você veio de <livro>"), O que está errado? (required), Print (optional), Contato (optional) + privacy note. Submit "Enviar relato".
+- Sidebar: "O que acontece depois" (with "Ver o changelog ›") and "Quer enviar um livro novo?" (link to `/contribuir`).
+- Same states as the contribute form; the success title is "Valeu por avisar!".
+
+## Sobre o projeto (`/sobre`)
+
+A single Box with "Sobre o projeto", the project text, the highlighted line "Um presente de fã para fã.", a link to the report page, the thanks to the Arkanis team ("Um agradecimento especial a toda a Equipe Arkanis…") and a signature: "Com carinho," / "@omgitsxulia" (links to `https://bento.me/xulia`) / "CRIADORA DA BIBLIOTECA ARKANIS".
+
+## Changelog (`/changelog`)
+
+"Changelog" + "Tudo o que mudou na biblioteca, do mais recente ao mais antigo." Then one Box per date (newest first, the first one tagged "MAIS RECENTE"), with grouped lists ("Melhorias", "Livros adicionados", …). Book lists use two columns on desktop and one on mobile.
+
+## 404
+
+A large floating ghost with question marks, "404", "Até os fantasmas se perdem em Arkanya", "A página que você procurou não está nesta estante. Talvez tenha sido diluída pelo fluxo.", a "Voltar para a estante" button and a "Reportar problema" link.

@@ -1,0 +1,61 @@
+# Architecture and decisions
+
+## Branches and deploy
+
+| Branch | What                                                    | Hosting                                  |
+| ------ | ------------------------------------------------------- | ---------------------------------------- |
+| `v1`   | Current site (Next.js 13 + Contentlayer), in production | Vercel                                   |
+| `v2`   | This rebuild (Astro)                                    | Cloudflare Pages, production branch `v2` |
+
+`main` was removed. When v2 is ready, the domain moves to Cloudflare Pages, `v2` becomes the default branch and the Vercel project is paused. Feature work happens on short branches (`feat/reader`, `feat/search`) with PRs into `v2`; each gets a Cloudflare preview.
+
+## Rendering
+
+Static output (`astro build` → `dist/`). Pages are HTML first; client JavaScript only where there is interaction:
+
+- shelf filters, search and "Carregar mais" (a small script over a JSON index of all books: title, author, collection, first letter, slug, color);
+- reading settings and progress;
+- mobile menu and reading-settings sheet;
+- forms.
+
+No UI framework for now. If an island grows complex, prefer a small framework-free script; add a framework only with a clear reason.
+
+URLs have no trailing slash and pages are emitted as files (`build.format: 'file'`).
+
+## Search
+
+[Pagefind](https://pagefind.app) indexes the built site after `astro build` and runs fully in the browser, including the book text. Results feed the book cards with an excerpt (see the book card in [design-system.md](design-system.md)). Accent- and case-insensitive.
+
+## Reader settings and progress
+
+Stored in `localStorage` (no accounts):
+
+- `ba:reader` → `{ size, paper, font, leading }`
+- `ba:progress` → per book `{ page, total, updatedAt }`; the most recent one feeds "Continuar lendo" on the home page.
+
+Wrap every read/write in `try/catch`: storage can be unavailable.
+
+## Forms
+
+`/contribuir` and `/reportar` post to Cloudflare Pages Functions (`functions/api/…`):
+
+- **Turnstile** (invisible/managed) against spam, verified server-side;
+- **D1** table for submissions with a status: `new`, `reviewing`, `accepted`, `published`, `rejected`;
+- **R2** for uploaded screenshots (PNG/JPG, up to 5 × 10 MB);
+- a **Discord webhook** to a private channel to notify new submissions (no personal profiles exposed);
+- later, an admin page protected by **Cloudflare Access** to review submissions.
+
+Contact details are optional, used only to reply, never shown, and deleted when the submission is closed. Secrets go in Cloudflare environment variables (`.dev.vars` locally, never committed).
+
+## Fonts and assets
+
+Fonts are self-hosted through Fontsource, imported in `BaseLayout.astro` (only the weights in use). Favicons and the web manifest live in `public/`. The Arkanis logo is `src/assets/logo-arkanis.svg`, used as an SVG component.
+
+## SEO and sharing
+
+- Canonical URL, Open Graph and Twitter tags in `BaseLayout.astro`; sitemap via `@astrojs/sitemap`; `robots.txt` points to it.
+- Planned: a share image per book (1200×630: title in pixel type, the book in the collection color, the Arkanis logo), generated at build time.
+
+## Analytics
+
+Planned: Cloudflare Web Analytics (cookie-free, no consent banner needed).
