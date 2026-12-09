@@ -19,7 +19,7 @@
       "binding": "DB",
       "database_name": "biblioteca-arkanis",
       // From the D1 dashboard (or `npx wrangler d1 list`).
-      "database_id": "COLE-AQUI-O-ID-DO-BANCO-D1",
+      "database_id": "e2c21bb3-d96c-4b59-a30f-195d3ef00cf1",
     },
   ],
   "r2_buckets": [
