@@ -75,6 +75,22 @@ const wordWidth = cursor - LETTER_GAP;
     height: 44px;
   }
 
+  /*
+    Hover: the logo grows slightly. Uses the individual `scale` property so it
+    doesn't fight the intro animation, which animates `transform`.
+  */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .logo {
+      transform-origin: center;
+      transition: scale 160ms ease-out;
+    }
+
+    .brand:hover .logo,
+    .brand:focus-visible .logo {
+      scale: 1.06;
+    }
+  }
+
   .word {
     flex: none;
     color: var(--color-arkanis-red-text);
