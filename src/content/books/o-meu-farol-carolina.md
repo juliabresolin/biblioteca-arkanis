@@ -2,6 +2,7 @@
 title: "O meu farol"
 author: "Carolina"
 collection: farol
+added: 2025-09-07
 available: true
 legacyPath: "farol/o-meu-farol-carolina"
 ---

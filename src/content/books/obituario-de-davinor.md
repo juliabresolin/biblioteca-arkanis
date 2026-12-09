@@ -2,6 +2,7 @@
 title: "Obituário de Davinor"
 author: "Matias"
 collection: documentos
+added: 2025-09-14
 available: true
 legacyPath: "fantasmas/obituario-de-davinor"
 ---

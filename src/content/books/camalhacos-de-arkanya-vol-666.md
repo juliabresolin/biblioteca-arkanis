@@ -2,6 +2,7 @@
 title: "Camalhaços de Arkanya"
 subtitle: "Volume 666"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "camalhacos-de-arkanya-vol-666"
 ---

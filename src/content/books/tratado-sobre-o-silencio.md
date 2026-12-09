@@ -2,6 +2,7 @@
 title: "Tratado sobre o silêncio"
 author: "Autor não revelado"
 collection: ensaios
+added: 2025-09-10
 available: true
 legacyPath: "tratado-sobre-o-silencio"
 ---

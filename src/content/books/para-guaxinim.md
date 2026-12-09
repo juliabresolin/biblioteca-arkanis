@@ -1,6 +1,7 @@
 ---
 title: "Para Guaxinim"
 collection: cartas
+added: 2025-09-14
 available: true
 legacyPath: "preludio/para-guaxinim"
 ---

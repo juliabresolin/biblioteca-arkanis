@@ -2,6 +2,7 @@
 title: "Comunicado a imprensa"
 author: "Delegacia De Valigma"
 collection: documentos
+added: 2025-09-15
 available: true
 legacyPath: "comunicado-a-imprensa"
 ---

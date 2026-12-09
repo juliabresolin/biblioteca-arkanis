@@ -1,6 +1,7 @@
 ---
 title: "Hino de Valigma"
 collection: poemas
+added: 2025-11-06
 available: true
 legacyPath: "hino-valigma"
 ---

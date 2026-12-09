@@ -2,6 +2,7 @@
 title: "Renascimento"
 author: "Desconhecido"
 collection: contos
+added: 2025-11-07
 available: true
 legacyPath: "renascimento"
 ---

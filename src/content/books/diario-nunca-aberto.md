@@ -1,6 +1,7 @@
 ---
 title: "Diário Nunca Aberto do Moah"
 collection: diarios
+added: 2025-11-06
 available: true
 legacyPath: "moah/diario-nunca-aberto"
 ---

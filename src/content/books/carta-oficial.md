@@ -2,6 +2,7 @@
 title: "Carta Oficial"
 author: "Secretaria de Cultura e Desenvolvimento de Valigma"
 collection: documentos
+added: 2025-09-15
 available: true
 legacyPath: "carta-oficial"
 ---

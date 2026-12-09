@@ -3,6 +3,7 @@ title: "Diário"
 author: "Jota"
 collection: diarios
 date: "Fevereiro, 2008"
+added: 2025-11-06
 available: true
 legacyPath: "diario-roubado-jota"
 ---

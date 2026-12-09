@@ -3,6 +3,7 @@ title: "Diário de Moah"
 subtitle: "Dia ??"
 collection: diarios
 date: "??/??/2021"
+added: 2025-10-18
 available: true
 legacyPath: "moah/diario-do-moah-dia-x"
 ---

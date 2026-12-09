@@ -2,6 +2,7 @@
 title: "Mãe"
 author: "Jota Macedo"
 collection: poemas
+added: 2025-09-14
 available: true
 legacyPath: "mae"
 ---

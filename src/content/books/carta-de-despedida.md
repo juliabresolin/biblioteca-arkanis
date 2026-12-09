@@ -2,6 +2,7 @@
 title: "Carta de Despedida"
 author: "Moah"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "moah/carta-de-despedida"
 ---

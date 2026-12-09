@@ -2,6 +2,7 @@
 title: "Algo escondido"
 author: "..."
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "preludio/algo-desconhecido"
 ---

@@ -1,6 +1,7 @@
 ---
 title: "Marília"
 collection: ensaios
+added: 2025-09-15
 available: true
 legacyPath: "marilia"
 ---

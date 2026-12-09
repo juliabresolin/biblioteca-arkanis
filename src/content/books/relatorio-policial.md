@@ -1,6 +1,7 @@
 ---
 title: "Relatório Policial"
 collection: documentos
+added: 2025-09-15
 available: true
 legacyPath: "relatorio-policial"
 ---

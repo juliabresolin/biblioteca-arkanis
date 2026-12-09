@@ -2,6 +2,7 @@
 title: "Contos de Rubranya"
 subtitle: "Valigma 333"
 collection: contos
+added: 2025-10-12
 available: true
 legacyPath: "spinoffs/333/contos-de-rubranya"
 ---

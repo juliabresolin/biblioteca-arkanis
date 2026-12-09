@@ -2,6 +2,7 @@
 title: "Contos de Arkanya"
 subtitle: "Volume 1"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "contos-de-arkanya/contos-de-arkanya-vol-1"
 ---

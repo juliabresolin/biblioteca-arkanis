@@ -1,6 +1,7 @@
 ---
 title: "Plano de Desenvolvimento"
 collection: documentos
+added: 2025-09-15
 available: true
 legacyPath: "plano-de-desenvolvimento"
 ---

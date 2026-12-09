@@ -1,6 +1,7 @@
 ---
 title: "Entrada do Contâiner 3"
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/entrada-do-container-3"
 ---

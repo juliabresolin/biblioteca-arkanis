@@ -2,6 +2,7 @@
 title: "Diário de Pesquisa"
 subtitle: "Ruínas de Deserto Negro"
 collection: diarios
+added: 2025-11-06
 available: true
 legacyPath: "diario-de-pesquisa-ruinas"
 ---

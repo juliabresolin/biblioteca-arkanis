@@ -1,6 +1,7 @@
 ---
 title: "A falácia do fluxo"
 collection: ensaios
+added: 2025-09-07
 available: true
 legacyPath: "a-falacia-do-fluxo"
 ---

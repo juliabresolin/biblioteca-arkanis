@@ -2,6 +2,7 @@
 title: "O que vemos?"
 author: "Ondô Sirè"
 collection: registros
+added: 2025-09-14
 available: true
 legacyPath: "o-que-vemos"
 ---

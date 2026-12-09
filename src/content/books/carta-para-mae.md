@@ -2,6 +2,7 @@
 title: "Carta para mãe"
 author: "Moah"
 collection: cartas
+added: 2025-11-07
 available: false
 legacyPath: "moah/carta-para-mae"
 ---

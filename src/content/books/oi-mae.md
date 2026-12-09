@@ -2,6 +2,7 @@
 title: "Oi mãe"
 author: "Jota Macedo"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "oi-mae"
 ---

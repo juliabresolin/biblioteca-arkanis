@@ -2,6 +2,7 @@
 title: "Para lembrar"
 author: "Bagi"
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "para-lembrar"
 ---

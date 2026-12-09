@@ -1,6 +1,7 @@
 ---
 title: "O Perigo de Decodificar"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "o-perigo-de-decodificar"
 ---

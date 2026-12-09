@@ -2,6 +2,7 @@
 title: "Folha do Medo"
 author: "Cida D."
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/folha-do-medo"
 ---

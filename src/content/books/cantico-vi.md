@@ -2,6 +2,7 @@
 title: "Cântico VI"
 author: "Cecília Meireles"
 collection: poemas
+added: 2025-11-25
 available: true
 legacyPath: "cantico-vi"
 ---

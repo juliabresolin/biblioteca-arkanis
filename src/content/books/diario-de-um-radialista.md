@@ -2,6 +2,7 @@
 title: "Diário de um radialista"
 author: "Tayrk"
 collection: diarios
+added: 2025-09-14
 available: true
 legacyPath: "diario-de-um-radialista"
 ---

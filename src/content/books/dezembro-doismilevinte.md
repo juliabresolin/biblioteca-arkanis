@@ -1,6 +1,7 @@
 ---
 title: "Dezembro Doismilevinte"
 collection: diarios
+added: 2025-09-15
 available: true
 legacyPath: "dezembro-doismilevinte"
 ---

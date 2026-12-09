@@ -2,6 +2,7 @@
 title: "Reflexão dos Codificadores"
 author: "Chieko Tanaka"
 collection: ensaios
+added: 2025-09-14
 available: true
 legacyPath: "fantasmas/reflexao-dos-codificadores"
 ---

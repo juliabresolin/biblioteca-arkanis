@@ -2,6 +2,7 @@
 title: "Março 2024"
 author: "Desconhecido"
 collection: cartas
+added: 2025-11-01
 available: true
 legacyPath: "preludio/marco-2024"
 ---

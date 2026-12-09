@@ -2,6 +2,7 @@
 title: "O Perigo do Lobisomem"
 author: "Bia Raux"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "o-perigo-do-lobisomem"
 ---

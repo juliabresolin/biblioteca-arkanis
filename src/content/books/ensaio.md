@@ -2,6 +2,7 @@
 title: "Ensaio"
 author: "Jota Macedo"
 collection: ensaios
+added: 2025-11-06
 available: true
 legacyPath: "ensaio"
 ---

@@ -1,6 +1,7 @@
 ---
 title: "Documento 11-R"
 collection: registros
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/documento-11r"
 ---

@@ -2,6 +2,7 @@
 title: "Para Ljoga"
 author: "..."
 collection: documentos
+added: 2025-09-14
 available: true
 legacyPath: "preludio/para-ljoga"
 ---

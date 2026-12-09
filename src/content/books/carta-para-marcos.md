@@ -2,6 +2,7 @@
 title: "Carta para Marcos"
 author: "Raul"
 collection: cartas
+added: 2025-09-15
 available: true
 legacyPath: "carta-para-marcos"
 ---

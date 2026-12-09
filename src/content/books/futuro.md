@@ -2,6 +2,7 @@
 title: "Futuro"
 author: "Matt"
 collection: cartas
+added: 2025-11-12
 available: true
 legacyPath: "futuro"
 ---

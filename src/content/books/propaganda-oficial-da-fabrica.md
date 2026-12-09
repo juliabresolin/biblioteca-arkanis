@@ -2,6 +2,7 @@
 title: "Propaganda oficial da Fábrica"
 author: "Araldo"
 collection: documentos
+added: 2025-09-15
 available: true
 legacyPath: "propaganda-oficial-da-fabrica"
 ---

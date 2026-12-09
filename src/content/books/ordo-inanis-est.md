@@ -2,6 +2,7 @@
 title: "Ordo Inanis Est"
 author: "Hugo"
 collection: ensaios
+added: 2025-09-14
 available: true
 legacyPath: "ordo-inanis-est"
 ---

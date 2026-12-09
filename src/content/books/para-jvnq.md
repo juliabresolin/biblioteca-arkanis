@@ -2,6 +2,7 @@
 title: "Para Jvnq"
 author: "Desconhecido"
 collection: cartas
+added: 2025-09-14
 available: true
 legacyPath: "preludio/para-jvnq"
 ---

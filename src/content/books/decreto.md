@@ -2,6 +2,7 @@
 title: "Decreto da Cidade de Valigma"
 author: "Prefeitura de Valigma"
 collection: documentos
+added: 2025-11-07
 available: true
 legacyPath: "decreto"
 ---

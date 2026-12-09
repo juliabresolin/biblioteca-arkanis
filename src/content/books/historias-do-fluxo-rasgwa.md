@@ -2,6 +2,7 @@
 title: "Histórias do Fluxo"
 subtitle: "Rasgwa"
 collection: contos
+added: 2025-09-07
 available: true
 legacyPath: "historias-do-fluxo-rasgwa"
 ---

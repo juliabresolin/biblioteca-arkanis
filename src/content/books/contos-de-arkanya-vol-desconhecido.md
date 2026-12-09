@@ -2,6 +2,7 @@
 title: "Contos de Arkanya"
 subtitle: "Volume desconhecido"
 collection: contos
+added: 2025-09-07
 available: true
 legacyPath: "contos-de-arkanya/contos-de-arkanya-vol-desconhecido"
 ---

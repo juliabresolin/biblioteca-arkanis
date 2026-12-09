@@ -2,6 +2,7 @@
 title: "Meus passos"
 author: "J"
 collection: poemas
+added: 2025-09-10
 available: true
 legacyPath: "meus-passos"
 ---

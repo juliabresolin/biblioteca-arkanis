@@ -2,6 +2,7 @@
 title: "Para Nicklink"
 author: "Marília"
 collection: cartas
+added: 2025-11-07
 available: true
 legacyPath: "para-nick"
 ---

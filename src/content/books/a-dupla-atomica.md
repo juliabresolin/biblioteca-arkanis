@@ -2,6 +2,7 @@
 title: "Contos de Arkanya"
 subtitle: "A dupla atômica"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "contos-de-arkanya/a-dupla-atomica"
 ---

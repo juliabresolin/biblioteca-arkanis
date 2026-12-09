@@ -3,6 +3,7 @@ title: "Carta a prefeitura"
 author: "Bia Raux"
 collection: cartas
 date: "21/11/1957"
+added: 2025-10-18
 available: true
 legacyPath: "carta-a-prefeitura"
 ---

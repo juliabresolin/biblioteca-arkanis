@@ -2,6 +2,7 @@
 title: "Os perigos de Valigma"
 author: "Moah"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "moah/os-perigos-de-valigma"
 ---

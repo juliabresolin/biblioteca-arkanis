@@ -2,6 +2,7 @@
 title: "Registro 014"
 author: "Gabriel Peixes"
 collection: registros
+added: 2025-09-14
 available: true
 legacyPath: "registro-014"
 ---

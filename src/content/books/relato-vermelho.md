@@ -1,6 +1,7 @@
 ---
 title: "Relato Vermelho"
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/relato-vermelho"
 ---

@@ -2,6 +2,7 @@
 title: "Um convite"
 author: "MM"
 collection: cartas
+added: 2025-11-05
 available: true
 legacyPath: "um-convite"
 ---

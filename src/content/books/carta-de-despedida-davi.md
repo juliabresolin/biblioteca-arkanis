@@ -2,6 +2,7 @@
 title: "Carta de Despedida"
 author: "Davi"
 collection: cartas
+added: 2025-09-15
 available: true
 legacyPath: "carta-de-despedida-davi"
 ---

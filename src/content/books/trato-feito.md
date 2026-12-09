@@ -2,6 +2,7 @@
 title: "Trato feito"
 author: "Leonardo Diebmann"
 collection: cartas
+added: 2025-09-15
 available: false
 legacyPath: "trato-feito"
 ---

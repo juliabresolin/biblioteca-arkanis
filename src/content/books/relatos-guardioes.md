@@ -1,6 +1,7 @@
 ---
 title: "Relatos dos Guardiões"
 collection: registros
+added: 2025-10-18
 available: true
 legacyPath: "fantasmas/relatos-guardioes"
 ---

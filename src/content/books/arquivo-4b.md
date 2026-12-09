@@ -2,6 +2,7 @@
 title: "Arquivo 4-B"
 author: "Saulo K."
 collection: registros
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/arquivo-4b"
 ---

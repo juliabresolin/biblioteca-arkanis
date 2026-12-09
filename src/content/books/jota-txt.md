@@ -2,6 +2,7 @@
 title: "Jota Txt"
 author: "Jota Macedo"
 collection: cartas
+added: 2025-09-14
 available: true
 legacyPath: "jota-txt"
 ---

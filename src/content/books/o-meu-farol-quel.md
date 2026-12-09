@@ -2,6 +2,7 @@
 title: "O meu farol"
 author: "Quel"
 collection: farol
+added: 2025-09-09
 available: true
 legacyPath: "farol/o-meu-farol-quel"
 ---

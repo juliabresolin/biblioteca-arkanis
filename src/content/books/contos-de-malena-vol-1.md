@@ -2,6 +2,7 @@
 title: "Contos de Malena"
 subtitle: "Volume 1"
 collection: contos
+added: 2025-09-07
 available: true
 legacyPath: "contos-de-malena-vol-1"
 ---

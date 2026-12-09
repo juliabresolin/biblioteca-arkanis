@@ -1,6 +1,7 @@
 ---
 title: "Carta de Alexandre Barbosa"
 collection: cartas
+added: 2025-09-14
 available: true
 legacyPath: "fantasmas/carta-de-alexandre-barbosa"
 ---

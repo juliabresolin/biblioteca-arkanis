@@ -2,6 +2,7 @@
 title: "À prefeitura"
 author: "Marcos Macedo"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "a-prefeitura"
 ---

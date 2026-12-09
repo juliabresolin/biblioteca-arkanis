@@ -2,6 +2,7 @@
 title: "Desgraça, primavera, Eu venci, VERÃO BOM!"
 author: "Leonardo Diebmann"
 collection: diarios
+added: 2025-09-15
 available: false
 legacyPath: "desgraca-primavera-eu-venci-verao-bom"
 ---

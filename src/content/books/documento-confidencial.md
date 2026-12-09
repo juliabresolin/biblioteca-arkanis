@@ -2,6 +2,7 @@
 title: "Documento Confidencial"
 collection: documentos
 date: "??/??/2001"
+added: 2025-10-18
 available: true
 legacyPath: "documento-confidencial"
 ---

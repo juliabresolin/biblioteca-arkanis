@@ -2,6 +2,7 @@
 title: "Medo"
 author: "Medo"
 collection: poemas
+added: 2025-11-12
 available: true
 legacyPath: "medo"
 ---

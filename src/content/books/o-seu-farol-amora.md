@@ -2,6 +2,7 @@
 title: "O seu farol"
 author: "Amora"
 collection: farol
+added: 2025-09-07
 available: true
 legacyPath: "farol/o-seu-farol-amora"
 ---

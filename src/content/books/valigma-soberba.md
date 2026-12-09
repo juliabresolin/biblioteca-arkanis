@@ -2,6 +2,7 @@
 title: "Valigma, Soberba"
 author: "Leonardo Diebmann"
 collection: diarios
+added: 2025-09-14
 available: true
 legacyPath: "valigma-soberba"
 ---

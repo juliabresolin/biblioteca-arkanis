@@ -2,6 +2,7 @@
 title: "Conto de fadas"
 author: "Carolina Macedo"
 collection: cartas
+added: 2025-11-25
 available: true
 legacyPath: "conto-de-fadas"
 ---

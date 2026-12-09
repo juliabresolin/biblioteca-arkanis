@@ -3,6 +3,7 @@ title: "Convite"
 author: "Araldo"
 collection: cartas
 date: "??/??/2007 < 15/08/2007"
+added: 2025-10-18
 available: true
 legacyPath: "convite"
 ---

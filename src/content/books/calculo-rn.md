@@ -2,6 +2,7 @@
 title: "Cálculo Rn"
 author: "Jota Macedo"
 collection: registros
+added: 2025-09-14
 available: true
 legacyPath: "calculo-rn"
 ---

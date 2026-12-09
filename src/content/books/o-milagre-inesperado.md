@@ -3,6 +3,7 @@ title: "O milagre inesperado"
 author: "Sonetos de Arkanya"
 collection: contos
 date: "??/??/1990 (Versão 01)"
+added: 2025-09-14
 available: true
 legacyPath: "o-milagre-inesperado"
 ---

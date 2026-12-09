@@ -2,6 +2,7 @@
 title: "O Chamado"
 author: "Élise Laurent"
 collection: cartas
+added: 2025-10-18
 available: true
 legacyPath: "fantasmas/o-chamado-elise"
 ---

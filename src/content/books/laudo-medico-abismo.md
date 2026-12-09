@@ -2,6 +2,7 @@
 title: "Laudo Médico Legal"
 subtitle: "Abismo"
 collection: documentos
+added: 2025-11-06
 available: true
 legacyPath: "laudo-medico-abismo"
 ---

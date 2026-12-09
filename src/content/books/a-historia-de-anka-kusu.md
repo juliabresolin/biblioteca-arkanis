@@ -2,6 +2,7 @@
 title: "A história de Anka Kusu"
 author: "..."
 collection: contos
+added: 2025-11-07
 available: true
 legacyPath: "a-historia-de-anka-kusu"
 ---

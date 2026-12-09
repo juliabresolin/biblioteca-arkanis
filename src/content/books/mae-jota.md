@@ -2,6 +2,7 @@
 title: "Mãe"
 author: "Jota Macedo (Criança)"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "mae-jota"
 ---

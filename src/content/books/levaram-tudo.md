@@ -2,6 +2,7 @@
 title: "Levaram tudo"
 author: "Jota Macedo"
 collection: diarios
+added: 2025-11-07
 available: true
 legacyPath: "levaram-tudo"
 ---

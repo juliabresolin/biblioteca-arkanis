@@ -1,6 +1,7 @@
 ---
 title: "Ele se foi em dois mil e oito"
 collection: diarios
+added: 2025-09-15
 available: true
 legacyPath: "ele-se-foi-em-dois-mil-e-oito"
 ---

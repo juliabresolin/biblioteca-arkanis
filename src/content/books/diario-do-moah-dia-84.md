@@ -2,6 +2,7 @@
 title: "Diário de Moah"
 subtitle: "Dia 84 após o rompimento"
 collection: diarios
+added: 2025-09-15
 available: true
 legacyPath: "moah/diario-do-moah-dia-84"
 ---

@@ -2,6 +2,7 @@
 title: "Ensaio sobre os especialistas"
 author: "Julio Medo"
 collection: ensaios
+added: 2025-09-10
 available: true
 legacyPath: "ensaio-sobre-os-especialistas"
 ---

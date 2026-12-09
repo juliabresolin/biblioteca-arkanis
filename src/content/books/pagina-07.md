@@ -2,6 +2,7 @@
 title: "Página 07"
 author: "Lorena A"
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/pagina-07"
 ---

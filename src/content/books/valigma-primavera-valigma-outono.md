@@ -2,6 +2,7 @@
 title: "Valigma, Primavera, Valigma, Outono"
 author: "Leonardo Diebmann"
 collection: diarios
+added: 2025-09-15
 available: false
 legacyPath: "valigma-primavera-valigma-outono"
 ---

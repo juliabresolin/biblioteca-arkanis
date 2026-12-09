@@ -2,6 +2,7 @@
 title: "Cântico VIII"
 author: "Jota Macedo"
 collection: poemas
+added: 2025-11-25
 available: true
 legacyPath: "cantico-viii"
 ---

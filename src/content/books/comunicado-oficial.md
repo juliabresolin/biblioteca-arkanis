@@ -3,6 +3,7 @@ title: "Comunicado Oficial"
 author: "Prefeitura de Valigma"
 collection: documentos
 date: "??/??/1955"
+added: 2025-10-18
 available: true
 legacyPath: "comunicado-oficial"
 ---

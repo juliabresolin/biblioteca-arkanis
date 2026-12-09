@@ -1,6 +1,7 @@
 ---
 title: "A Menina Que Conheceu sua Fraqueza"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "a-menina-que-conheceu-sua-fraqueza"
 ---

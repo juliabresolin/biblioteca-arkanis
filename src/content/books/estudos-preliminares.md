@@ -1,6 +1,7 @@
 ---
 title: "Estudos Preliminares"
 collection: ensaios
+added: 2025-10-18
 available: true
 legacyPath: "estudos-preliminares"
 ---

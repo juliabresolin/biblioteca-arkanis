@@ -2,6 +2,7 @@
 title: "Oi, maninho"
 author: "Bagi"
 collection: cartas
+added: 2025-11-12
 available: true
 legacyPath: "oi-maninho"
 ---

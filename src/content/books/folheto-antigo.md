@@ -2,6 +2,7 @@
 title: "Folheto Antigo"
 collection: documentos
 date: "??/??/2016"
+added: 2025-10-18
 available: true
 legacyPath: "folheto-antigo"
 ---

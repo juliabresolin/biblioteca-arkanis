@@ -1,6 +1,7 @@
 ---
 title: "La poema"
 collection: poemas
+added: 2025-09-07
 available: true
 legacyPath: "la-poema"
 ---

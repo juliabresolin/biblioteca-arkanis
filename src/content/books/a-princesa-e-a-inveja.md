@@ -2,6 +2,7 @@
 title: "A princesa e a inveja"
 author: "Desconhecido"
 collection: contos
+added: 2025-11-12
 available: true
 legacyPath: "a-princesa-e-a-inveja"
 ---

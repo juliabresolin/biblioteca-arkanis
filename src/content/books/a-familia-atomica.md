@@ -1,6 +1,7 @@
 ---
 title: "A família atômica"
 collection: contos
+added: 2025-11-25
 available: true
 legacyPath: "contos-de-arkanya/a-familia-atomica"
 ---

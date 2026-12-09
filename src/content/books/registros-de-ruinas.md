@@ -1,6 +1,7 @@
 ---
 title: "Registros de Ruínas"
 collection: registros
+added: 2025-11-06
 available: true
 legacyPath: "registros-de-ruinas"
 ---

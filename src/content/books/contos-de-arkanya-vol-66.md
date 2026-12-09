@@ -2,6 +2,7 @@
 title: "Contos de Arkanya"
 subtitle: "Volume 66"
 collection: contos
+added: 2025-09-07
 available: true
 legacyPath: "contos-de-arkanya/contos-de-arkanya-vol-66"
 ---

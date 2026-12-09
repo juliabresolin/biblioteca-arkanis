@@ -1,6 +1,7 @@
 ---
 title: "Era uma vez Clara Santos"
 collection: contos
+added: 2025-09-11
 available: true
 legacyPath: "era-uma-vez-clara-santos"
 ---

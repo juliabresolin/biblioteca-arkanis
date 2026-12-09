@@ -2,6 +2,7 @@
 title: "Carta de Laudêmio"
 author: "Davinor Balmostid"
 collection: documentos
+added: 2025-09-14
 available: true
 legacyPath: "fantasmas/carta-de-laudemio"
 ---

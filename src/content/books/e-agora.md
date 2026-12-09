@@ -1,6 +1,7 @@
 ---
 title: "E agora"
 collection: contos
+added: 2025-09-15
 available: true
 legacyPath: "e-agora"
 ---

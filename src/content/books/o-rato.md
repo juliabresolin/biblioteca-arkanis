@@ -1,6 +1,7 @@
 ---
 title: "O Rato"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "entidades/o-rato"
 ---

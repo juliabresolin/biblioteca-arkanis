@@ -2,6 +2,7 @@
 title: "Ensaio de alerta"
 author: "Filly Rocky"
 collection: ensaios
+added: 2025-09-07
 available: true
 legacyPath: "ensaio-de-alerta"
 ---

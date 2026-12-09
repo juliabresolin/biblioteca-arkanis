@@ -1,6 +1,7 @@
 ---
 title: "Livro remendado"
 collection: poemas
+added: 2025-09-14
 available: true
 legacyPath: "preludio/livro-remendado"
 ---

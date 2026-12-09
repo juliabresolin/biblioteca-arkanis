@@ -3,6 +3,7 @@ title: "Laudo Médico"
 subtitle: "Araldo"
 author: "Atendimento Médico N303BL4"
 collection: documentos
+added: 2025-11-06
 available: true
 legacyPath: "laudo-medico-araldo"
 ---

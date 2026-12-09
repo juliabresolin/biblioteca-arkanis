@@ -2,6 +2,7 @@
 title: "Rascunho da Primeira Semana"
 author: "R. Mendes"
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/rascunho-da-primeira-semana"
 ---

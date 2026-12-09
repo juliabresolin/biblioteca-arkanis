@@ -2,6 +2,7 @@
 title: "Carta para a Prefeitura"
 author: "Seu Bira"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "carta-para-a-prefeitura"
 ---

@@ -9,6 +9,7 @@
   - Converts the frontmatter to the v2 schema (see src/content.config.ts).
   - Converts MDX-only syntax to plain Markdown + HTML (className -> class, Tailwind
     text colors -> .ink-* classes, blank lines around HTML blocks).
+  - Sets `added` to the date each file first appeared in v1.
   - Writes public/_redirects so the old /books/... URLs keep working.
 
   Usage: node scripts/migrate-v1.mjs [--ref v1] [--dry-run]
@@ -51,6 +52,13 @@ const INK_CLASSES = {
 const git = (...cmd) =>
   execFileSync('git', cmd, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 });
 
+// Date the file first appeared in v1 (follows renames), used for "Adicionados recentemente".
+const addedDate = (path) =>
+  git('log', ref, '--follow', '--diff-filter=A', '--format=%as', '--', path)
+    .trim()
+    .split('\n')
+    .pop() || undefined;
+
 function parseFrontmatter(source) {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) throw new Error('missing frontmatter');
@@ -91,6 +99,7 @@ function toFrontmatter(entry) {
   if (entry.author) lines.push(`author: ${yamlString(entry.author)}`);
   lines.push(`collection: ${entry.collection}`);
   if (entry.date) lines.push(`date: ${yamlString(entry.date)}`);
+  if (entry.added) lines.push(`added: ${entry.added}`);
   lines.push(`available: ${entry.available}`);
   lines.push(`legacyPath: ${yamlString(entry.legacyPath)}`);
   lines.push('---');
@@ -122,6 +131,7 @@ const books = files.map((path) => {
     collection,
     date: data.date || undefined,
     available: data.available !== 'false',
+    added: addedDate(path),
     body: convertBody(body, path),
   };
 });

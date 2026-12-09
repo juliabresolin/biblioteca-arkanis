@@ -1,6 +1,7 @@
 ---
 title: "Convite Especial"
 collection: cartas
+added: 2025-11-07
 available: true
 legacyPath: "convite-especial"
 ---

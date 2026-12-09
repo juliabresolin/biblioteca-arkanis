@@ -2,6 +2,7 @@
 title: "Para Pac"
 author: "Desconhecido"
 collection: poemas
+added: 2025-09-14
 available: true
 legacyPath: "preludio/para-pac"
 ---

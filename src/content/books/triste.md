@@ -2,6 +2,7 @@
 title: "Triste"
 author: "Leonardo Diebmann"
 collection: diarios
+added: 2025-09-15
 available: true
 legacyPath: "triste"
 ---

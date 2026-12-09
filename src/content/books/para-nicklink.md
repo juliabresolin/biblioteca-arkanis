@@ -2,6 +2,7 @@
 title: "Para Nicklink"
 author: "Desconhecido"
 collection: cartas
+added: 2025-11-01
 available: true
 legacyPath: "preludio/para-nicklink"
 ---

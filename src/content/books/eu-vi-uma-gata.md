@@ -2,6 +2,7 @@
 title: "Eu vi uma gata"
 author: "Seu Bira"
 collection: diarios
+added: 2025-09-15
 available: true
 legacyPath: "eu-vi-uma-gata"
 ---

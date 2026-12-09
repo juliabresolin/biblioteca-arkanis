@@ -2,6 +2,7 @@
 title: "O que seria"
 author: "Se nada disso fosse"
 collection: ensaios
+added: 2025-09-14
 available: true
 legacyPath: "o-que-seria"
 ---

@@ -2,6 +2,7 @@
 title: "A morte de uma soberana"
 author: "Desconhecido"
 collection: contos
+added: 2025-11-12
 available: true
 legacyPath: "a-morte-de-uma-soberana"
 ---

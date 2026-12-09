@@ -2,6 +2,7 @@
 title: "Contos de Arkanya"
 subtitle: "Volume Bagi"
 collection: contos
+added: 2025-11-25
 available: true
 legacyPath: "contos-de-arkanya/contos-de-arkanya-vol-bagi"
 ---

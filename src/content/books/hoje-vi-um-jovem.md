@@ -2,6 +2,7 @@
 title: "Hoje vi um jovem"
 author: "..."
 collection: diarios
+added: 2025-09-15
 available: true
 legacyPath: "hoje-vi-um-jovem"
 ---

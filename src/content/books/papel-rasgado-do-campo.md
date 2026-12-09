@@ -1,6 +1,7 @@
 ---
 title: "Papel Rasgado do Campo"
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/papel-rasgado-do-campo"
 ---

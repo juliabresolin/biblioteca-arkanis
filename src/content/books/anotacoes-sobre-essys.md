@@ -2,6 +2,7 @@
 title: "Anotações sobre o minério Éssys"
 author: "Jota Macedo"
 collection: registros
+added: 2025-11-07
 available: true
 legacyPath: "anotacoes-sobre-essys"
 ---

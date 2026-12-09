@@ -2,6 +2,7 @@
 title: "Registro 022"
 author: "Rafaela Santos"
 collection: registros
+added: 2025-09-14
 available: true
 legacyPath: "registro-022"
 ---

@@ -2,6 +2,7 @@
 title: "Contos de Arkanya"
 subtitle: "Clara Santos"
 collection: contos
+added: 2025-11-07
 available: true
 legacyPath: "contos-de-arkanya/contos-de-arkanya-vol-clara-santos"
 ---

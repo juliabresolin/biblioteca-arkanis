@@ -2,6 +2,7 @@
 title: "O Chamado"
 author: "Malcom Carter"
 collection: cartas
+added: 2025-10-18
 available: true
 legacyPath: "fantasmas/o-chamado-malcom"
 ---

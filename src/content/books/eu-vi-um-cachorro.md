@@ -2,6 +2,7 @@
 title: "Hoje eu vi um cachorro"
 author: "Clara Santos"
 collection: diarios
+added: 2025-09-15
 available: true
 legacyPath: "eu-vi-um-cachorro"
 ---

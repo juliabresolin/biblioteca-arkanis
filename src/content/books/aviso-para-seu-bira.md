@@ -3,6 +3,7 @@ title: "Aviso"
 subtitle: "Para Seu Bira"
 author: "Bia Raux"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "aviso-para-seu-bira"
 ---

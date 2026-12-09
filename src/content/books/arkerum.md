@@ -2,6 +2,7 @@
 title: "Arkerum"
 author: "Mulher de Vermelho"
 collection: ensaios
+added: 2025-09-07
 available: true
 legacyPath: "arkerum"
 ---

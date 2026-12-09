@@ -2,6 +2,7 @@
 title: "Diário de Ruthra"
 author: "Arthur (Pipoco)"
 collection: diarios
+added: 2025-11-01
 available: true
 legacyPath: "relato-arthur"
 ---

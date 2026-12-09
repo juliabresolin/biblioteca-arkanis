@@ -2,6 +2,7 @@
 title: "Contos de Arkanya"
 subtitle: "Volume Altair"
 collection: contos
+added: 2025-10-12
 available: false
 legacyPath: "contos-de-arkanya/contos-de-arkanya-vol-altair"
 ---

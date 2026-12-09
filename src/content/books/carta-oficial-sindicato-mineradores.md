@@ -2,6 +2,7 @@
 title: "Carta Oficial"
 author: "Sindicato dos Mineradores de Valigma"
 collection: documentos
+added: 2025-09-15
 available: true
 legacyPath: "carta-oficial-sindicato-mineradores"
 ---

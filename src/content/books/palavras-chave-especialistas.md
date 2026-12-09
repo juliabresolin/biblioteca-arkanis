@@ -2,6 +2,7 @@
 title: "Palavras-chave Especialistas"
 author: "Araldo"
 collection: documentos
+added: 2025-11-06
 available: true
 legacyPath: "palavras-chave-especialistas"
 ---

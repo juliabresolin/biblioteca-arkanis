@@ -2,6 +2,7 @@
 title: "..."
 author: "Desconhecido"
 collection: poemas
+added: 2025-11-06
 available: true
 legacyPath: "reticencias-desconhecido"
 ---

@@ -2,6 +2,7 @@
 title: "Diário de Fusrobya"
 author: "Clara Santos"
 collection: diarios
+added: 2025-09-11
 available: true
 legacyPath: "diario-de-fusrobya"
 ---

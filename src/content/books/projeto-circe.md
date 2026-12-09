@@ -2,6 +2,7 @@
 title: "Projeto Circe"
 author: "Jota Macedo"
 collection: ensaios
+added: 2025-09-14
 available: true
 legacyPath: "projeto-circe"
 ---

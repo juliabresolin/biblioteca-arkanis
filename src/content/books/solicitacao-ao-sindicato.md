@@ -2,6 +2,7 @@
 title: "Solicitação ao Sindicato"
 author: "Marcos Macedo"
 collection: cartas
+added: 2025-09-15
 available: true
 legacyPath: "solicitacao-ao-sindicato"
 ---

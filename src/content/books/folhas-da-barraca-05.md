@@ -1,6 +1,7 @@
 ---
 title: "Folhas da Barraca 05"
 collection: diarios
+added: 2025-11-25
 available: true
 legacyPath: "spinoffs/a-era-de-rubranya/folhas-da-barraca-05"
 ---

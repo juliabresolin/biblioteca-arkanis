@@ -2,6 +2,7 @@
 title: "As que Foram, as que Ficaram"
 author: "Desconhecido"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "preludio/as-que-foram-as-que-ficaram"
 ---

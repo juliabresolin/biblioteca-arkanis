@@ -1,6 +1,7 @@
 ---
 title: "Carta de Chieko Tanaka"
 collection: cartas
+added: 2025-09-14
 available: true
 legacyPath: "fantasmas/carta-de-chieko-tanaka"
 ---

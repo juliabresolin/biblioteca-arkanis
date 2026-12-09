@@ -2,6 +2,7 @@
 title: "Carta sobre Valigma"
 author: "Desconhecido"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "carta-sobre-valigma"
 ---

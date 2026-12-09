@@ -2,6 +2,7 @@
 title: "Trabalho de Redação"
 author: "Alice Filha Silva"
 collection: contos
+added: 2025-09-15
 available: true
 legacyPath: "trabalho-de-redacao"
 ---

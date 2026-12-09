@@ -2,6 +2,7 @@
 title: "Elevações dos Obstinados"
 author: "Yorua"
 collection: cartas
+added: 2025-09-15
 available: true
 legacyPath: "elevacoes-dos-obstinados"
 ---

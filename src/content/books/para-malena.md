@@ -2,6 +2,7 @@
 title: "Para Malena"
 author: "Bia Raux"
 collection: cartas
+added: 2025-11-06
 available: true
 legacyPath: "para-malena"
 ---

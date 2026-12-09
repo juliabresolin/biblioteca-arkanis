@@ -2,6 +2,7 @@
 title: "Despedida"
 author: "Tayrk"
 collection: cartas
+added: 2025-09-14
 available: true
 legacyPath: "despedida-tayrk"
 ---

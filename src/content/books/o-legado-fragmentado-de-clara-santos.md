@@ -2,6 +2,7 @@
 title: "O Legado"
 author: "Investigador Particular e Privado Sem Nome"
 collection: documentos
+added: 2025-09-14
 available: true
 legacyPath: "o-legado-fragmentado-de-clara-santos"
 ---

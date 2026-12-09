@@ -2,6 +2,7 @@
 title: "..."
 author: "..."
 collection: diarios
+added: 2025-11-12
 available: true
 legacyPath: "reticencias-2"
 ---

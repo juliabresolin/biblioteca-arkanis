@@ -2,6 +2,7 @@
 title: "O meu farol de agora"
 author: "Pac"
 collection: farol
+added: 2025-09-07
 available: true
 legacyPath: "farol/o-meu-farol-pac"
 ---

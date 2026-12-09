@@ -2,6 +2,7 @@
 title: "Flor sem raízes"
 author: "Desconhecido"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "preludio/flor-sem-raizes"
 ---

@@ -2,6 +2,7 @@
 title: "A salvação do irmão"
 author: "Desconhecido"
 collection: contos
+added: 2025-11-25
 available: true
 legacyPath: "a-salvacao-do-irmao"
 ---

@@ -2,6 +2,7 @@
 title: "Adeus"
 author: "Bruxaria"
 collection: cartas
+added: 2025-09-07
 available: true
 legacyPath: "adeus"
 ---

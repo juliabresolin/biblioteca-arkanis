@@ -2,6 +2,7 @@
 title: "Ela"
 author: "Clara Santos"
 collection: contos
+added: 2025-09-14
 available: true
 legacyPath: "ela"
 ---

@@ -2,6 +2,7 @@
 title: "As respostas de Quel"
 author: "Chronocosmos"
 collection: registros
+added: 2025-09-09
 available: true
 legacyPath: "as-respostas-de-quel"
 ---
