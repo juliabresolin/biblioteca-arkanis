@@ -1,0 +1,80 @@
+---
+/*
+  One form field: label with OBRIGATÓRIO/OPCIONAL, hint, the input or textarea, and an
+  error line that src/scripts/forms.ts fills in. Required fields carry their message.
+*/
+interface Props {
+  id: string;
+  label: string;
+  hint?: string;
+  required?: boolean;
+  /** Shown when a required field is left empty. */
+  message?: string;
+  /** Name in the error summary (defaults to the label). */
+  summaryLabel?: string;
+  multiline?: boolean;
+  rows?: number;
+  placeholder?: string;
+  maxlength?: number;
+}
+
+const {
+  id,
+  label,
+  hint,
+  required = false,
+  message,
+  summaryLabel = label,
+  multiline = false,
+  rows = 6,
+  placeholder,
+  maxlength = multiline ? 20000 : 200,
+} = Astro.props;
+const describedBy = [hint && `${id}-dica`, `${id}-erro`].filter(Boolean).join(' ');
+---
+
+<div
+  class="field"
+  id={`campo-${id}`}
+  data-field={id}
+  data-required={required ? '' : undefined}
+  data-message={message}
+  data-label={summaryLabel}
+>
+  <div class="field-head">
+    <label for={id} class="field-label">
+      {label}
+      <span class:list={['field-tag', { required }]}>{required ? 'Obrigatório' : 'Opcional'}</span>
+    </label>
+    {hint && (
+      <span class="field-hint" id={`${id}-dica`}>
+        {hint}
+      </span>
+    )}
+  </div>
+  {multiline ? (
+    <textarea
+      id={id}
+      name={id}
+      class="input textarea"
+      rows={rows}
+      placeholder={placeholder}
+      maxlength={maxlength}
+      required={required}
+      aria-describedby={describedBy}
+    />
+  ) : (
+    <input
+      id={id}
+      name={id}
+      class="input"
+      type="text"
+      placeholder={placeholder}
+      maxlength={maxlength}
+      required={required}
+      aria-describedby={describedBy}
+      autocomplete="off"
+    />
+  )}
+  <p class="field-error" id={`${id}-erro`} hidden data-field-error></p>
+</div>

@@ -1,0 +1,51 @@
+---
+/*
+  Screenshot upload: a drop zone that is also the label of a file input.
+  src/scripts/forms.ts keeps the list (max 5 PNG/JPG of 10 MB) and lets each file be removed.
+*/
+interface Props {
+  id: string;
+  label: string;
+  hint?: string;
+}
+
+const { id, label, hint } = Astro.props;
+---
+
+<div class="field" id={`campo-${id}`} data-field={id} data-files>
+  <div class="field-head">
+    <span class="field-label" id={`${id}-rotulo`}>
+      {label}
+      <span class="field-tag">Opcional</span>
+    </span>
+    {hint && (
+      <span class="field-hint" id={`${id}-dica`}>
+        {hint}
+      </span>
+    )}
+  </div>
+  <label class="drop" for={id} data-drop>
+    <svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+      <path
+        d="M5 1h2v7H5zM3 3h2v1H3zM4 2h1v1H4zM7 3h2v1H7zM7 2h1v1H7zM1 8h1v3H1zM10 8h1v3h-1zM1 10h10v1H1z"
+        fill="var(--color-arkanya-lavender)"
+      ></path>
+    </svg>
+    <span class="drop-title">
+      Arraste as imagens para cá ou <span class="drop-link">escolha no aparelho</span>
+    </span>
+    <span class="drop-note">PNG ou JPG · até 5 imagens de 10 MB</span>
+    <input
+      id={id}
+      name={id}
+      type="file"
+      accept="image/png,image/jpeg"
+      multiple
+      class="drop-input"
+      aria-labelledby={`${id}-rotulo`}
+      aria-describedby={[hint && `${id}-dica`, `${id}-erro`].filter(Boolean).join(' ')}
+    />
+  </label>
+  <ul class="files" hidden data-file-list></ul>
+  <p class="field-error" id={`${id}-erro`} hidden data-field-error></p>
+</div>

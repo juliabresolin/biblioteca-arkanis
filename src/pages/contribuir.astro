@@ -1,0 +1,191 @@
+---
+/* "Como contribuir": how a book gets in, the submission form and tips. */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FormArea from '@/components/forms/FormArea.astro';
+import Field from '@/components/forms/Field.astro';
+import Choices from '@/components/forms/Choices.astro';
+import FileDrop from '@/components/forms/FileDrop.astro';
+import InfoBox from '@/components/forms/InfoBox.astro';
+import { COLLECTIONS } from '@/data/collections';
+import '@/styles/forms.css';
+
+const collectionOptions = [
+  ...COLLECTIONS.map((c) => ({ value: c.key, label: c.label, color: c.color })),
+  { value: 'nao-sei', label: 'Não sei', color: '#6E6680' },
+];
+
+const steps = [
+  {
+    title: 'Você envia',
+    text: 'Preenche o formulário com o que encontrou.',
+    color: 'var(--color-arkanya-lilac)',
+  },
+  {
+    title: 'Revisão',
+    text: 'Cada envio é conferido com a fonte original.',
+    color: 'var(--color-focus)',
+  },
+  {
+    title: 'Na estante',
+    text: 'O livro entra no acervo com o seu crédito.',
+    color: 'var(--color-xp)',
+  },
+];
+---
+
+<PageLayout
+  title="Como contribuir"
+  description="Encontrou um livro de Arkanis que ainda não está na estante? Envie para a Biblioteca Arkanis."
+>
+  <div class="form-page">
+    <div data-reveal>
+      <Breadcrumb items={[{ label: 'Como contribuir' }]} />
+    </div>
+
+    <section class="box intro" data-reveal style="--reveal-delay: 100ms">
+      <h1>Como contribuir</h1>
+      <p>
+        A Biblioteca Arkanis cresce com a ajuda da comunidade. Encontrou uma carta, um diário ou um
+        registro que ainda não está na estante? Mande por aqui. Todo envio é lido e, quando o livro
+        entra no acervo, você pode aparecer nos créditos.
+      </p>
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li>
+            <span class="step-number" style={`--step-color: ${step.color}`} aria-hidden="true">
+              {i + 1}
+            </span>
+            <span class="step-text">
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="form-layout">
+      <div data-reveal style="--reveal-delay: 200ms">
+        <FormArea
+          id="enviar-livro"
+          action="/api/contribuir"
+          label="Enviar um livro"
+          submitLabel="Enviar livro"
+          successTitle="Envio recebido!"
+          anotherLabel="Enviar outro livro"
+        >
+          <Field
+            id="titulo"
+            label="Título do livro"
+            required
+            message="Diga o título do livro, mesmo que aproximado."
+            hint="Do jeito que aparece na capa ou na primeira página."
+            placeholder="Ex.: Diário de Moah — Dia 57"
+          />
+          <Field
+            id="autor"
+            label="Autor"
+            hint="Deixe em branco se o livro não diz quem escreveu."
+            placeholder="Ex.: Moah"
+          />
+          <Choices
+            name="colecao"
+            legend="Coleção"
+            hint="Escolha a que parece mais certa. Se não souber, tudo bem."
+            options={collectionOptions}
+          />
+          <Field
+            id="onde"
+            label="Onde ele aparece"
+            required
+            message="Conte onde o livro aparece, para que ele possa ser conferido."
+            hint="Episódio, live ou post. Se tiver link, cole com a minutagem."
+            placeholder="Ex.: Live do Pac, 12/11, 1:24:30"
+          />
+          <Field
+            id="texto"
+            label="Texto do livro"
+            multiline
+            rows={8}
+            hint="Copie exatamente como está no jogo, mesmo com erros. Separe as páginas com uma linha em branco."
+            placeholder="Transcreva aqui, página por página…"
+          />
+          <FileDrop
+            id="prints"
+            label="Prints das páginas"
+            hint="Se preferir, mande só os prints: a transcrição é feita na revisão."
+          />
+          <p
+            class="field-error group-error"
+            id="conteudo-erro"
+            hidden
+            data-one-of="texto prints"
+            data-message="Transcreva o texto ou envie pelo menos um print das páginas."
+            data-label="Texto ou prints do livro"
+            data-target="campo-texto"
+          ></p>
+
+          <div class="divider-label">
+            <span>Créditos e contato</span>
+          </div>
+
+          <Field
+            id="nome"
+            label="Nome para os créditos"
+            hint="Aparece como “Enviado por” na página do livro."
+            placeholder="Ex.: Lua"
+          />
+          <Field
+            id="contato"
+            label="Contato"
+            hint="Só se quiser receber retorno sobre o envio."
+            placeholder="Discord, e-mail ou @"
+          />
+
+          <Fragment slot="success">
+            “<span data-echo="titulo" data-echo-fallback="Seu livro"></span>” chegou à caixa de
+            entrada da biblioteca. Ele será conferido com calma e, quando entrar na estante,
+            <span data-show-if="nome">
+              vai aparecer como enviado por <span data-echo="nome"></span>.
+            </span>
+            <span data-show-if-empty="nome">
+              ele aparece com a etiqueta “Enviado pela comunidade”.
+            </span>
+          </Fragment>
+        </FormArea>
+      </div>
+
+      <aside class="form-aside">
+        <div data-reveal style="--reveal-delay: 250ms">
+          <InfoBox
+            title="Antes de enviar"
+            tips={[
+              {
+                text: 'Procure na estante: o livro pode já estar lá com outro nome.',
+                color: 'var(--color-arkanya-lilac)',
+              },
+              {
+                text: 'Prints nítidos e na ordem das páginas ajudam muito.',
+                color: 'var(--color-focus)',
+              },
+              { text: 'Um livro por envio, para nada se misturar.', color: 'var(--color-xp)' },
+            ]}
+            link={{ href: '/#estante', label: 'Procurar na estante' }}
+          />
+        </div>
+        <div data-reveal style="--reveal-delay: 350ms">
+          <InfoBox
+            title="Achou um erro em um livro?"
+            text="Erros de digitação, trechos faltando ou livros repetidos têm um formulário próprio."
+            link={{ href: '/reportar', label: 'Reportar um problema' }}
+          />
+        </div>
+      </aside>
+    </div>
+  </div>
+</PageLayout>
+
+<script>
+  import '@/scripts/forms';
+</script>

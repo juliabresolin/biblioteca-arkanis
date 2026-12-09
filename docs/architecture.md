@@ -45,7 +45,7 @@ Wrap every read/write in `try/catch`: storage can be unavailable.
 
 ## Forms
 
-`/contribuir` and `/reportar` post to Cloudflare Pages Functions (`functions/api/…`):
+`/contribuir` and `/reportar` post `multipart/form-data` to `/api/contribuir` and `/api/reportar` (Cloudflare Pages Functions in `functions/api/…`, still to build). Field names: `titulo`, `autor`, `colecao`, `onde`, `texto`, `prints` (files), `nome`, `contato`; and `tipo`, `livro`, `livro_slug`, `descricao`, `prints`, `contato`. The UI (`src/scripts/forms.ts`) validates first and shows the failure alert for any non-2xx answer. The functions will use:
 
 - **Turnstile** (invisible/managed) against spam, verified server-side;
 - **D1** table for submissions with a status: `new`, `reviewing`, `accepted`, `published`, `rejected`;

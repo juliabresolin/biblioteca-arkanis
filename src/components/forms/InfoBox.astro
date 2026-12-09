@@ -1,0 +1,32 @@
+---
+/* Sidebar box of the form pages: a title, a few tips with colored pixel bullets and a link. */
+interface Props {
+  title: string;
+  tips?: { text: string; color: string }[];
+  text?: string;
+  link: { href: string; label: string };
+}
+
+const { title, tips = [], text, link } = Astro.props;
+---
+
+<section class="box info">
+  <h2>{title}</h2>
+  {text && <p class="info-text">{text}</p>}
+  {tips.length > 0 && (
+    <ul class="tips" role="list">
+      {tips.map((tip) => (
+        <li>
+          <span class="bullet" style={`background: ${tip.color}`} aria-hidden="true" />
+          <span>{tip.text}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <a class="info-link" href={link.href}>
+    {link.label}
+    <svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true">
+      <path d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z" fill="currentColor"></path>
+    </svg>
+  </a>
+</section>

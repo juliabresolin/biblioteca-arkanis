@@ -1,0 +1,132 @@
+---
+/*
+  A form with the shared pieces of /contribuir and /reportar: error summary, the
+  failure alert, the submit row and the success panel that replaces the form.
+  Fields go in the default slot; the success text in the "success" slot.
+  Behaviour in src/scripts/forms.ts.
+*/
+interface Props {
+  id: string;
+  action: string;
+  label: string;
+  submitLabel: string;
+  successTitle: string;
+  anotherLabel: string;
+}
+
+const { id, action, label, submitLabel, successTitle, anotherLabel } = Astro.props;
+---
+
+<div class="form-area" data-form-area>
+  <form
+    id={id}
+    class="form box"
+    action={action}
+    method="post"
+    enctype="multipart/form-data"
+    aria-label={label}
+    novalidate
+    data-form
+  >
+    <div class="alert" role="alert" tabindex="-1" hidden data-error-summary>
+      <svg width="20" height="20" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true">
+        <path d="M0 0h5v5H0z" fill="var(--color-arkanis-red)"></path>
+        <path d="M2 1h1v2H2zM2 4h1v1H2z" fill="#fff"></path>
+      </svg>
+      <div class="alert-body">
+        <strong class="alert-title" data-error-summary-title></strong>
+        <ul class="alert-list" data-error-summary-list></ul>
+      </div>
+    </div>
+
+    <slot />
+
+    <p class="privacy">
+      <svg width="14" height="18" viewBox="0 0 7 9" shape-rendering="crispEdges" aria-hidden="true">
+        <path
+          d="M1 0h5v1H1zM1 1h1v3H1zM5 1h1v3H5zM0 4h7v5H0z"
+          fill="var(--color-text-muted)"
+        ></path>
+        <path d="M3 5h1v2H3z" fill="var(--color-surface)"></path>
+      </svg>
+      <span>
+        O contato só é usado para falar com você sobre este envio. Ele nunca aparece no site e é
+        apagado quando o envio é concluído.
+      </span>
+    </p>
+
+    <div class="alert" role="alert" hidden data-form-failure>
+      <svg width="20" height="20" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true">
+        <path d="M0 0h5v5H0z" fill="var(--color-arkanis-red)"></path>
+        <path d="M2 1h1v2H2zM2 4h1v1H2z" fill="#fff"></path>
+      </svg>
+      <div class="alert-body">
+        <strong class="alert-title">Não foi possível enviar agora</strong>
+        <span class="alert-text">
+          A conexão falhou no caminho. Nada do que você escreveu se perdeu: é só tentar de novo
+          daqui a pouco.
+        </span>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="button-primary" aria-busy="false" data-submit>
+        <span class="submit-idle">{submitLabel}</span>
+        <span class="submit-sending">
+          Enviando
+          <span class="dot" aria-hidden="true"></span>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="dot" aria-hidden="true"></span>
+        </span>
+      </button>
+      <span class="spam-note">
+        <svg
+          width="16"
+          height="14"
+          viewBox="0 0 8 7"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 3h1v1H0zM1 4h1v1H1zM2 5h1v1H2zM3 4h1v1H3zM4 3h1v1H4zM5 2h1v1H5zM6 1h1v1H6zM7 0h1v1H7z"
+            fill="var(--color-xp)"
+          ></path>
+        </svg>
+        Protegido contra spam pelo Cloudflare
+      </span>
+    </div>
+  </form>
+
+  <div class="success box" role="status" tabindex="-1" hidden data-form-success>
+    <svg
+      class="success-ghost"
+      width="90"
+      height="90"
+      viewBox="0 0 9 9"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path
+        d="M2 0h5v1H2zM1 1h7v1H1zM0 2h9v6H0zM0 8h1v1H0zM2 8h1v1H2zM4 8h1v1H4zM6 8h1v1H6zM8 8h1v1H8z"
+        fill="#C9BEDD"
+      ></path>
+      <path
+        d="M1 4h1v1H1zM2 3h1v1H2zM3 4h1v1H3zM5 4h1v1H5zM6 3h1v1H6zM7 4h1v1H7zM4 6h1v1H4z"
+        fill="var(--color-ghost-eye)"
+      ></path>
+      <path d="M1 5h1v1H1zM7 5h1v1H7z" fill="#FF9BB0"></path>
+    </svg>
+    <h2>{successTitle}</h2>
+    <p class="success-text">
+      <slot name="success" />
+    </p>
+    <div class="success-actions">
+      <button type="button" class="button" data-form-reset>
+        {anotherLabel}
+      </button>
+      <a class="button" href="/#estante">
+        Voltar para a estante
+      </a>
+    </div>
+  </div>
+</div>

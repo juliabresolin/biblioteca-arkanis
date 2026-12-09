@@ -1,0 +1,58 @@
+---
+/*
+  Chips that work as radio buttons (real radio inputs, so they work without
+  JavaScript and with the arrow keys). Each chip has a small book in its color.
+*/
+import BookIcon from '@/components/icons/BookIcon.astro';
+
+interface Option {
+  value: string;
+  label: string;
+  color: string;
+}
+
+interface Props {
+  name: string;
+  legend: string;
+  hint?: string;
+  options: Option[];
+  required?: boolean;
+  message?: string;
+}
+
+const { name, legend, hint, options, required = false, message } = Astro.props;
+---
+
+<fieldset
+  class="field choices"
+  id={`campo-${name}`}
+  data-field={name}
+  data-required={required ? '' : undefined}
+  data-message={message}
+  data-label={legend}
+  aria-describedby={`${name}-erro`}
+>
+  <legend class="field-head">
+    <span class="field-label">
+      {legend}
+      <span class:list={['field-tag', { required }]}>{required ? 'Obrigatório' : 'Opcional'}</span>
+    </span>
+    {hint && <span class="field-hint">{hint}</span>}
+  </legend>
+  <div class="chips">
+    {options.map((option, i) => (
+      <label class="chip">
+        <input
+          type="radio"
+          name={name}
+          value={option.value}
+          required={required && i === 0}
+          class="chip-input"
+        />
+        <BookIcon color={option.color} size={20} />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </div>
+  <p class="field-error" id={`${name}-erro`} hidden data-field-error></p>
+</fieldset>

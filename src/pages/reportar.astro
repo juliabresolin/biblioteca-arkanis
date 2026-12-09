@@ -1,0 +1,179 @@
+---
+/*
+  "Reportar um problema": form for typos, missing text, duplicates and site issues.
+  Coming from a book (/reportar?livro=<slug>) prefills the book and says so.
+*/
+import PageLayout from '@/layouts/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import FormArea from '@/components/forms/FormArea.astro';
+import Field from '@/components/forms/Field.astro';
+import Choices from '@/components/forms/Choices.astro';
+import FileDrop from '@/components/forms/FileDrop.astro';
+import InfoBox from '@/components/forms/InfoBox.astro';
+import BookIcon from '@/components/icons/BookIcon.astro';
+import { collectionByKey } from '@/data/collections';
+import { getAvailableBooks } from '@/lib/books';
+import '@/styles/forms.css';
+
+const problemTypes = [
+  { value: 'digitacao', label: 'Erro de digitação', color: '#F2D04B' },
+  { value: 'texto', label: 'Texto errado ou incompleto', color: '#E37A3B' },
+  { value: 'repetido', label: 'Livro repetido', color: '#4FA3E0' },
+  { value: 'link', label: 'Link quebrado', color: '#B04BE0' },
+  { value: 'site', label: 'Problema no site', color: '#E8263C' },
+  { value: 'outro', label: 'Outro', color: '#B7BCC8' },
+];
+
+// slug → title and collection, to prefill the form from ?livro=<slug>.
+const books = await getAvailableBooks();
+const bookNames = Object.fromEntries(
+  books.map((book) => [
+    book.id,
+    {
+      title: book.data.subtitle ? `${book.data.title}: ${book.data.subtitle}` : book.data.title,
+      collection: collectionByKey[book.data.collection].label,
+      color: collectionByKey[book.data.collection].color,
+    },
+  ]),
+);
+---
+
+<PageLayout
+  title="Reportar um problema"
+  description="Achou um erro em um livro ou no site da Biblioteca Arkanis? Conte aqui e a correção entra na fila."
+>
+  <div class="form-page">
+    <div data-reveal>
+      <Breadcrumb items={[{ label: 'Reportar um problema' }]} />
+    </div>
+
+    <section class="box intro" data-reveal style="--reveal-delay: 100ms">
+      <h1>Reportar um problema</h1>
+      <p>
+        Todos os livros foram transcritos à mão a partir dos canais de Arkanis, então às vezes
+        escapa um erro. Achou um erro de digitação, um trecho faltando, um livro repetido ou algo
+        estranho no site? Conte aqui e a correção entra na fila.
+      </p>
+    </section>
+
+    <div class="form-layout">
+      <div data-reveal style="--reveal-delay: 200ms">
+        <FormArea
+          id="reportar-problema"
+          action="/api/reportar"
+          label="Reportar um problema"
+          submitLabel="Enviar relato"
+          successTitle="Valeu por avisar!"
+          anotherLabel="Reportar outro problema"
+        >
+          <div class="from-book" hidden data-from-book>
+            <span class="from-book-icon" data-from-book-icon>
+              <BookIcon color="var(--color-collection-essays)" size={28} />
+            </span>
+            <span>
+              Você veio de <strong data-from-book-title></strong>. O livro já está preenchido
+              abaixo.
+            </span>
+          </div>
+          <input type="hidden" name="livro_slug" value="" data-book-slug />
+
+          <Choices
+            name="tipo"
+            legend="Tipo de problema"
+            options={problemTypes}
+            required
+            message="Escolha o tipo de problema."
+          />
+          <Field
+            id="livro"
+            label="Em qual livro ou página?"
+            required
+            message="Diga em qual livro ou página está o problema."
+            hint="Se for algo no site, diga em qual página estava."
+            placeholder="Ex.: Carta para Mainha"
+          />
+          <Field
+            id="descricao"
+            label="O que está errado?"
+            required
+            multiline
+            rows={5}
+            message="Descreva o problema para que ele possa ser corrigido."
+            hint="Copie o trecho com o problema e, se souber, diga como deveria ficar."
+            placeholder="Ex.: No segundo parágrafo está “sergedos”, o certo é “segredos”."
+          />
+          <FileDrop id="prints" label="Print" hint="Ajuda bastante em problemas visuais do site." />
+          <Field
+            id="contato"
+            label="Contato"
+            hint="Só se quiser saber quando for corrigido."
+            placeholder="Discord, e-mail ou @"
+          />
+
+          <Fragment slot="success">
+            O relato sobre “<span data-echo="livro" data-echo-fallback="o problema"></span>” chegou
+            à caixa de entrada da biblioteca. As correções entram no changelog assim que são feitas.
+          </Fragment>
+        </FormArea>
+      </div>
+
+      <aside class="form-aside">
+        <div data-reveal style="--reveal-delay: 250ms">
+          <InfoBox
+            title="O que acontece depois"
+            tips={[
+              {
+                text: 'O relato entra numa fila e é conferido com a fonte original.',
+                color: 'var(--color-arkanya-lilac)',
+              },
+              { text: 'Correções aparecem no changelog do site.', color: 'var(--color-focus)' },
+              {
+                text: 'Se deixar contato, você recebe um aviso quando estiver corrigido.',
+                color: 'var(--color-xp)',
+              },
+            ]}
+            link={{ href: '/changelog', label: 'Ver o changelog' }}
+          />
+        </div>
+        <div data-reveal style="--reveal-delay: 350ms">
+          <InfoBox
+            title="Quer enviar um livro novo?"
+            text="Livros que ainda não estão na estante são enviados pela página Como contribuir."
+            link={{ href: '/contribuir', label: 'Como contribuir' }}
+          />
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="livros" set:html={JSON.stringify(bookNames)} />
+</PageLayout>
+
+<script>
+  import '@/scripts/forms';
+
+  // Prefill the book when coming from the reader ("Avisar a biblioteca").
+  const slug = new URLSearchParams(location.search).get('livro');
+  const names = JSON.parse(document.getElementById('livros')?.textContent ?? '{}') as Record<
+    string,
+    { title: string; collection: string; color: string }
+  >;
+  const book = slug ? names[slug] : undefined;
+  if (book && slug) {
+    const input = document.querySelector<HTMLInputElement>('#livro');
+    const banner = document.querySelector<HTMLElement>('[data-from-book]');
+    const slugInput = document.querySelector<HTMLInputElement>('[data-book-slug]');
+    if (input) {
+      input.value = `${book.title} (${book.collection})`;
+      input.defaultValue = input.value;
+    }
+    if (slugInput) slugInput.value = slugInput.defaultValue = slug;
+    if (banner) {
+      banner.querySelector('[data-from-book-title]')!.textContent = book.title;
+      banner
+        .querySelector<HTMLElement>('[data-from-book-icon] rect:nth-child(1)')
+        ?.setAttribute('fill', book.color);
+      banner.hidden = false;
+    }
+  }
+</script>
