@@ -15,7 +15,8 @@ const links = [
   { href: '/contribuir', label: 'Como contribuir', match: '/contribuir' },
 ];
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// build.format 'file' gives "/sobre.html" at build time and "/sobre" in dev.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isCurrent = (match: string | null) => match !== null && path === match;
 ---
 
