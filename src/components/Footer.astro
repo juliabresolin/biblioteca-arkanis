@@ -5,8 +5,8 @@
   Below 600px everything stacks.
 */
 const links = [
-  { href: 'https://multiarkanis.com/', label: 'multiarkanis.com' },
-  { href: 'https://arkanis.com.br/', label: 'arkanis.com.br' },
+  { href: 'https://multiarkanis.com/', label: 'multiarkanis.com', target: '_blank' },
+  { href: 'https://arkanis.com.br/', label: 'arkanis.com.br', target: '_blank' },
   { href: '/changelog', label: 'changelog' },
   { href: '/reportar', label: 'reportar problema' },
 ];
@@ -18,7 +18,7 @@ const links = [
       <ul>
         {links.map((link) => (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href={link.href} target={link.target}>{link.label}</a>
           </li>
         ))}
       </ul>
@@ -26,7 +26,7 @@ const links = [
 
     <p class="signature">
       Criado, desenhado e construído com muito amor por{' '}
-      <a href="https://bento.me/xulia">@omgitsxulia</a>
+      <a href="https://juliabresolin.com">xulia</a>
     </p>
 
     <p class="notice">
