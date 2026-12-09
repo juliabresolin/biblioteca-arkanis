@@ -88,9 +88,9 @@ const { id = 'busca', action = '/#estante', value = '' } = Astro.props;
     opacity: 1;
   }
 
-  /* The frame shows focus with the lilac border; keep the ring inside the box. */
+  /* The frame already shows focus with the lilac border, so the input has no ring of its own. */
   input:focus-visible {
-    outline-offset: -6px;
+    outline: none;
   }
 
   input::-webkit-search-cancel-button {
