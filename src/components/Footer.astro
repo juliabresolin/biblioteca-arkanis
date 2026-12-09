@@ -1,0 +1,115 @@
+---
+/*
+  Site footer: links, the author's signature and the fan-project notice.
+  Desktop: links on the left, signature on the right, notice below a dashed line.
+  Below 600px everything stacks.
+*/
+const links = [
+  { href: 'https://multiarkanis.com/', label: 'multiarkanis.com' },
+  { href: 'https://arkanis.com.br/', label: 'arkanis.com.br' },
+  { href: '/changelog', label: 'changelog' },
+  { href: '/reportar', label: 'reportar problema' },
+];
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <nav class="links" aria-label="Rodapé">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <p class="signature">
+      Projeto fanmade · criado, desenhado e construído com muito amor por{' '}
+      <a href="https://bento.me/xulia">@omgitsxulia</a>
+    </p>
+
+    <p class="notice">
+      A Biblioteca Arkanis é um projeto de fã, não oficial e sem vínculo com a produção da série.
+      Arkanis, seus personagens, sua marca e suas histórias pertencem aos seus criadores.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-bg-footer);
+    border-top: var(--border-pixel) solid var(--color-border);
+  }
+
+  .inner {
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 28px var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: var(--font-pixel);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  a {
+    color: var(--color-link);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: #ffe680;
+  }
+
+  .signature {
+    margin: 0;
+  }
+
+  .notice {
+    flex: 1 1 100%;
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: 2px dashed #2a2236;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 599px) {
+    .inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: var(--space-5) var(--space-4);
+      gap: var(--space-4);
+    }
+
+    /* Bigger touch targets for the stacked links. */
+    ul {
+      gap: 4px 20px;
+    }
+
+    ul a {
+      display: inline-block;
+      padding: 6px 0;
+    }
+
+    .notice {
+      flex: none;
+      width: 100%;
+    }
+  }
+</style>

@@ -1,17 +1,14 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Header from '@/components/Header.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
 ---
 
-<BaseLayout>
-  <Header />
-
-  <main id="conteudo" class="placeholder">
+<PageLayout>
+  <div class="placeholder">
     <h1>Há histórias que não nascem de mãos humanas…</h1>
     <p>E há segredos que nem Arkanya quer revelar.</p>
     <p class="note">A nova biblioteca está sendo construída.</p>
-  </main>
-</BaseLayout>
+  </div>
+</PageLayout>
 
 <style>
   .placeholder {
