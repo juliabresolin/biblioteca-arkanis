@@ -18,7 +18,7 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
 ### Footer
 
 - Links: multiarkanis.com, arkanis.com.br, changelog, reportar problema.
-- "Projeto fanmade · criado, desenhado e construído com muito amor por @omgitsxulia" (links to `https://bento.me/xulia`).
+- "Criado, desenhado e construído com muito amor por @omgitsxulia" (links to `https://bento.me/xulia`).
 - Under a dashed line: "A Biblioteca Arkanis é um projeto de fã, não oficial e sem vínculo com a produção da série. Arkanis, seus personagens, sua marca e suas histórias pertencem aos seus criadores."
 
 ### Meta
