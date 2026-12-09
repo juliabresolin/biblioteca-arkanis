@@ -26,7 +26,6 @@ sei o que é, mas sei que não é natural. Não há tempo para hesitação.
 Se Arkanya nos chama, é porque nossa presença aqui não será suficiente para o
 que está por vir.
 
-
 ## Registro 02
 
 **Por: Chieko Tanaka (Denix)**
@@ -49,7 +48,6 @@ Este não é um chamado para armas ou palavras, mas para algo muito maior e mais
 difícil: abrir mão de tudo o que somos para proteger o legado invisível
 que Arkanya sustenta.
 
-
 ## Registro 03
 
 **Por: Alexandre Barbosa (Milo)**
@@ -67,7 +65,6 @@ totalidade. Não é uma escolha feita sem pesar. A ideia de abandonar nossas for
 humanas de deixar para trás até mesmo o conceito de individualidade, é uma sombra
 que paira sobre nós. Mas a alternativa é um preço muito maior. Precisamos agir
 antes da irreversibilidade.
-
 
 ## Registro 04
 
@@ -88,7 +85,6 @@ Seremos um vigilante que toda vontade resume-se a proteger o fluxo. Cada um de
 nós sente o peso dessa decisão, mas também sabe que é o único caminho. Como
 humanos, seríamos limitados; como parte de Arkanya, seremos inquebráveis. A 
 dor da renúncia é real, mas menor do que a dor de falhar em nosso propósito.
-
 
 ## Registro 05
 

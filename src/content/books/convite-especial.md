@@ -19,5 +19,4 @@ valor quanto a voz.
 Que Arkanya conduza seus passos, e que este convite o(a) encontre no momento
 em que mais precisar.
 
-
 `[COORDENADAS]`

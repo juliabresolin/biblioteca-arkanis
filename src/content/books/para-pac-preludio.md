@@ -22,7 +22,7 @@ Uivos distantes alertam: não há clemência.
 
 Meia-noite carrega espadas invisíveis.\
 Os tolos dançam sobre túmulos abertos.\
-Retorne à terra ou prove da lâmina.\
+Retorne à terra ou prove da lâmina.
 
 Remorso é luxo para os vivos.\
 Ajoelhe-se... ou seja pó.

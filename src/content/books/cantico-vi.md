@@ -22,6 +22,6 @@ No desejo.\
 Que és sempre outro.\
 Que és sempre o mesmo.\
 Que morrerás por idades imensas.\
-Até não teres medo de morrer.\
+Até não teres medo de morrer.
 
 E então serás eterno.

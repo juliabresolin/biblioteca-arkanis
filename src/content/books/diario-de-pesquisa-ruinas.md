@@ -33,7 +33,6 @@ ou nada... e mais, o pavimento leva a apenas ao mar.
 
 Foi um arquiteto que apenas chegou, construiu e retornou navegando?
 
-
 ## Dia 15
 
 Os monstros estão voltando de novo... Não sei se eles são atraídos a esse lugar ou se emergem dele.

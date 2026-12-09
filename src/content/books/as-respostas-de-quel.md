@@ -191,7 +191,4 @@ humanas suas. Cada reflexo seu viverá e morrerá, e você nunca deixará de ser
 criada, nunca deixará de existir. A chama que pede imortalidade deve arder em 
 todas as eras, sem jamais apagar.
 
-<br />
-<br />
-
 *Espero que estas respostas lhe agradem, Quel. Que Arkanya te guie.*

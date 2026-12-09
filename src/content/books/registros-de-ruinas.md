@@ -19,7 +19,6 @@ um que chegasse próximo ás pedras, podia sentir uma estranha **onda de energia
 Após esses relatos, o líder agendou uma visita amanhã ao meio dia para inspeção
 das pedras, e pediu que alguns investigadores nos acompanhasse.
 
-
 **13/??/????**
 
 Hoje acompanhamos o time de investigação, o líder e os patrulheiros até as praias
@@ -34,7 +33,6 @@ protegida e preservada para estudo.
 
 Os investigadores transcreveram os símbolos e estão estudando para traduzir o
 que está escrito, dizem que não irá demorar muito até que seja **decodificado.**
-
 
 ## Registros de Patrulha - 02
 
@@ -53,7 +51,6 @@ privada das escrituras ordenou que a área continuasse a ser escavada.
 
 Há suspeitas que alguns moradores da vila tenham se aproximado da área curiosos
 com o movimento dos grupos de patrulha, mas nada aconteceu com as pedras.
-
 
 ## Registros de Escavações
 
@@ -81,7 +78,6 @@ colheita já registrada em 50 anos.
 
 Segundo o líder, seu feito é um segredo, e as únicas pessoas que sabem do que 
 foi capaz de fazer é sua esposa e seu conselheiro.
-
 
 ## Relatório Final
 

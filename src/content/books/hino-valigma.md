@@ -10,7 +10,7 @@ Valigma, terra de valor\
 Onde o minério brilhou com esplendor.
 
 Hoje a Fábrica traz o novo alvorecer,\
-Com trabalho e coragem, a gente vai vencer.\
+Com trabalho e coragem, a gente vai vencer.
 
 Oh, Valigma, cidade querida\
 Do saber e da força nascida.\

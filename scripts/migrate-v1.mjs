@@ -83,10 +83,17 @@ function convertBody(body, file) {
     return `class="${ink}"`;
   });
 
-  // In plain Markdown, Markdown inside an HTML block is only parsed after a blank line.
+  // MDX and Markdown differ around raw HTML: in Markdown an HTML block runs until the
+  // next blank line, swallowing any headings or lists right after it.
   text = text
-    .replace(/^(<div[^>]*>)\n(?!\n)/gm, '$1\n\n')
-    .replace(/([^\n])\n(<\/div>)/g, '$1\n\n$2');
+    // Lines holding only <br /> were spacers in MDX; paragraph spacing does that now.
+    .replace(/^[ \t]*<br\s*\/?>[ \t]*$/gim, '')
+    // A line holding only a tag (<div class="quote">, <small>, </small>, <hr />) gets
+    // blank lines around it, so the Markdown inside and after it is still parsed.
+    .replace(/^[ \t]*(<\/?[a-z][^>]*>)[ \t]*$/gim, '\n$1\n')
+    // A hard break (\) at the end of a paragraph has nothing to break and shows as "\".
+    .replace(/\\[ \t]*(?=\n[ \t]*\n|\s*$)/g, '')
+    .replace(/\n{3,}/g, '\n\n');
 
   return text.trim() + '\n';
 }

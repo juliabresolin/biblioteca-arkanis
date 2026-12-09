@@ -13,12 +13,10 @@ Abismo. As vítimas não puderam ser identificadas imediatamente devido ao estad
 dos corpos e à natureza do evento. Identificação será realizada por outros meios
 (digitais/dentários/genéticos).
 
-
 ## Estado Geral dos Corpos
 Todas as vítimas apresentavam ausência de sinais vitais no momento da chegada à
 unidade de análise. Corpos com sinais variados de rigidez cadavérica e ausência
 de lesões externas macroscópicas visíveis.
-
 
 ## Marcas Subcutâneas
 Identificadas múltiplas manchas de coloração rosada, de aspecto hemorrágico subcutâneo,

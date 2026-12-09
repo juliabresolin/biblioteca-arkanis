@@ -34,7 +34,6 @@ Na cidade de Valigma, aprenderam que os desejos, quando feitos com amor verdadei
 podem se manifestar de maneiras surpreendentes, revelando que o que se torna
 realidade pode ser ainda mais belo do que os sonhos que um dia tiveram.
 
-
 ## Versão 02
 
 Na pacata cidade de Valigma, um casal anseia por um filho. O amor que

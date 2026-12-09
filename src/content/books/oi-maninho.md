@@ -40,7 +40,6 @@ Como escrito em "A dupla atômica":
 
 </div>
 
-
 Eu jamais seria lembrança viva se você não tivesse recolhido os meus cacos. 
 Eu jamais seria lembrança viva se o teu amor não transcendesse a barreira da existência.
 Teu amor é um dos mais puros que qualquer fluxo poderia ter o prazer de conduzir,

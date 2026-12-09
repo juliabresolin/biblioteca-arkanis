@@ -23,7 +23,6 @@ sugerindo aplicações potenciais em manipulação quântica, incluindo estados 
 por partículas virtuais. A hipótese central dessa investigação é que essas propriedades podem ser controladas e 
 direcionadas em um protótipo específico para manipular realidades paralelas através da coerência quântica presente.
 
-<br />
 ### Fundamentos teóricos da Coerência Multiversal e Sobreposição Quântica
 
 A mecânica quântica clássica define o estado de superposição como uma condição em que partículas coexistem simultaneamente
@@ -37,7 +36,6 @@ estados de superposição por meio de polarização eletrônica reversível, pot
 Além disso, a baixa resistividade termodinâmica do Éssys minimiza os efeitos de flutuações térmicas, permitindo a operação
 em temperaturas próximas ao zero absoluto, onde a coerência quântica é otimizada.
 
-<br />
 ### O protótipo: estrutura e mecanismos de operação
 
 O protótipo desenvolvido é denominado Interfase de Realidade Éssys-Quântica (IREQ), consistindo em três módulos principais:
@@ -55,7 +53,6 @@ por sensores tácteis de fluxo quântico, possibilitando a navegação intencion
 O funcionamento desses módulos é regido por um núcleo computacional quântico superior a 100 qubits, sustentado pela matriz
 supercondutora do Éssys.
 
-<br />
 ### Discussão: desafios e propriedades emergentistas
 
 Apesar dos resultados promissores, desafios permanecem, como a mitigação de colapsos espontâneos de função de onda 
@@ -65,7 +62,6 @@ estrutural.
 Um fenômeno emergente observou partículas confinadas exibindo comportamentos não localizados, sugerindo um tipo de 
 entrelaçamento além dos sistemas bipartidos clássicos.
 
-<br />
 ### O paradoxo temporal e os limites da estrutura multiversal
 
 A teoria dos muitos mundos (Everett, 1957) não incorpora a reversibilidade causal. Segundo a termodinâmica quântica (Zeh, 2007),
@@ -74,7 +70,6 @@ a seta do tempo emerge da irreversibilidade macroscópica, e o deslocamento temp
 O Éssys estabiliza partículas apenas no presente absoluto, sem permitir manipulação temporal. Experimentos confirmaram
 0% de sucesso em transições temporais e 87% em deslocamentos paralelos.
 
-<br />
 ### Conexão teórica com o IREQ: viabilidade multiversal vs impossibilidade temporal
 
 O IREQ foi projetado para navegar apenas entre realidades paralelas compartilhando o mesmo eixo temporal, conforme a 
@@ -82,7 +77,6 @@ Teoria M (Witten, 1995). Deslocamentos temporais exigiriam controle gravitaciona
 
 Assim, o IREQ atua como uma "âncora temporal", permitindo acessar realidades alternativas no mesmo instante universal.
 
-<br />
 ### Conclusão: avanços multiversais com limites temporais
 
 O Minério Éssys e o IREQ possibilitam a navegação entre realidades paralelas, mas viagens temporais permanecem inviáveis.
@@ -91,14 +85,15 @@ Isso respeita os limites teóricos estabelecidos pela física quântica moderna.
 Pesquisas futuras podem explorar o Éssys em computação quântica e armazenamento de dados multiversais, respeitando
 as restrições temporais.
 
-<br />
 ### Referências
 
 <small>
+
 - Everett, H. (1957). Relative State Formulation of Quantum Mechanics. Reviews of Modern Physics, 29, 454–462.
 - Zeh, H. D. (2007). The Physical Basis of the Direction of Time. Springer.
 - Zurek, W. H. (2003). Decoherence, Einselection, and the Quantum Origins of the Classical. Reviews of Modern Physics, 75, 715–775.
 - Hawking, S. (1992). Chronology Protection Conjecture. Physical Review D, 46, 603–611.
 - Witten, E. (1995). String Theory Dynamics in Various Dimensions. Nuclear Physics B, 443(1–2), 85–126.
 - Deutsch, D. (1991). Quantum Mechanics Near Closed Timelike Lines. Physical Review D, 44(10), 3197–3217.
+
 </small>
