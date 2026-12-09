@@ -19,6 +19,8 @@ const { id, action, label, submitLabel, successTitle, anotherLabel } = Astro.pro
 // Turnstile (spam protection). In `npm run dev` without a key, Cloudflare's test key
 // (always passes) is used; in production the key must be set (docs/forms-setup.md).
 const TURNSTILE_TEST_KEY = '1x00000000000000000000AA';
+// The Worker checks that the token was issued for this form ("contribuir" / "reportar").
+const turnstileAction = action.split('/').pop() ?? '';
 const turnstileKey =
   import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? TURNSTILE_TEST_KEY : '');
 ---
@@ -83,6 +85,7 @@ const turnstileKey =
       <div
         class="cf-turnstile turnstile"
         data-sitekey={turnstileKey}
+        data-action={turnstileAction}
         data-theme="dark"
         data-language="pt-br"
         data-appearance="interaction-only"

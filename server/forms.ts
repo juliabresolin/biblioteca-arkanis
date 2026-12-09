@@ -52,23 +52,73 @@ async function imageType(file: File): Promise<'image/png' | 'image/jpeg' | null>
 /** Cloudflare's test secret: every token passes (used by `wrangler dev`, see .dev.vars.example). */
 const TURNSTILE_TEST_SECRET = '1x0000000000000000000000000000000AA';
 
-async function verifyTurnstile(env: Env, token: string, ip: string | null) {
-  if (!env.TURNSTILE_SECRET_KEY || !token) return false;
+const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const MAX_TOKEN_LENGTH = 2048;
+const SITEVERIFY_TIMEOUT_MS = 10_000;
+
+/**
+ * Redeems the widget token with Cloudflare (tokens are single-use). Besides `success`,
+ * the token must come from this form (`action`, set as data-action in FormArea.astro)
+ * and from one of the site's hostnames.
+ */
+async function verifyTurnstile(
+  env: Env,
+  token: string,
+  ip: string | null,
+  expected: { action: string; hostnames: string[] },
+) {
+  if (!env.TURNSTILE_SECRET_KEY || !token || token.length > MAX_TOKEN_LENGTH) return false;
+  if (expected.hostnames.length === 0) return false;
   // Locally there may be no way to reach Cloudflare; the test secret always passes anyway.
   if (env.TURNSTILE_SECRET_KEY === TURNSTILE_TEST_SECRET) return true;
+
   const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token });
   if (ip) body.set('remoteip', ip);
   try {
-    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    const response = await fetch(SITEVERIFY_URL, {
       method: 'POST',
       body,
+      signal: AbortSignal.timeout(SITEVERIFY_TIMEOUT_MS),
     });
-    const result = (await response.json()) as { success?: boolean };
-    return result.success === true;
+    if (!response.ok) {
+      console.error(`turnstile: siteverify answered ${response.status}`);
+      return false;
+    }
+    const result = (await response.json()) as {
+      success?: boolean;
+      action?: string;
+      hostname?: string;
+      'error-codes'?: string[];
+    };
+    const ok =
+      result.success === true &&
+      result.action === expected.action &&
+      expected.hostnames.includes(result.hostname ?? '');
+    if (!ok) {
+      console.warn('turnstile: rejected', {
+        success: result.success,
+        action: result.action,
+        hostname: result.hostname,
+        errors: result['error-codes'],
+      });
+    }
+    return ok;
   } catch (error) {
     console.error('turnstile: verification failed', error);
     return false;
   }
+}
+
+/**
+ * Hostnames a token may come from: TURNSTILE_HOSTNAMES (comma-separated) when set,
+ * otherwise the exact hostname this request was served on.
+ */
+function allowedHostnames(env: Env, url: URL) {
+  const configured = (env.TURNSTILE_HOSTNAMES ?? '')
+    .split(',')
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean);
+  return configured.length > 0 ? configured : [url.hostname];
 }
 
 const cut = (text: string, length: number) =>
@@ -139,7 +189,11 @@ export async function handleForm(
 
   const ip = request.headers.get('CF-Connecting-IP');
   const token = String(form.get('cf-turnstile-response') ?? '');
-  if (!(await verifyTurnstile(env, token, ip))) return json({ error: 'turnstile' }, 403);
+  const verified = await verifyTurnstile(env, token, ip, {
+    action: spec.kind,
+    hostnames: allowedHostnames(env, url),
+  });
+  if (!verified) return json({ error: 'turnstile' }, 403);
 
   // Text fields
   const values: Values = {};

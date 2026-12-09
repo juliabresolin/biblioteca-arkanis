@@ -8,6 +8,11 @@ export interface Env {
   PRINTS: R2Bucket;
   /** Turnstile secret key (secret). */
   TURNSTILE_SECRET_KEY: string;
+  /**
+   * Hostnames Turnstile tokens may come from, comma-separated (optional). When unset, a
+   * token must come from the hostname the request was served on.
+   */
+  TURNSTILE_HOSTNAMES?: string;
   /** Discord webhook of a private channel, to be told about new submissions (secret, optional). */
   DISCORD_WEBHOOK_URL?: string;
 }

@@ -5,7 +5,7 @@ The site runs as a **Cloudflare Worker with static assets**: `dist/` is served a
 Each request goes through:
 
 1. **Origin check:** only the site's own pages can post.
-2. **Turnstile:** the token from the widget is verified with Cloudflare.
+2. **Turnstile:** the token from the widget is redeemed with Cloudflare's Siteverify (10 s timeout). It must succeed, carry this form's action (`contribuir` or `reportar`, the widget's `data-action`) and come from an allowed hostname: the one the request was served on, or the list in the optional `TURNSTILE_HOSTNAMES` variable (comma-separated). Tokens are single-use: the page resets the widget after each attempt.
 3. **Validation:** the same rules as the browser (required fields, sizes, allowed values; up to 5 PNG/JPG screenshots of 10 MB, checked by their first bytes).
 4. **R2:** screenshots go to the private bucket as `contribuir/<id>/1.png`, `reportar/<id>/2.jpg`…
 5. **D1:** one row in `submissions` or `reports` with status `new`.
