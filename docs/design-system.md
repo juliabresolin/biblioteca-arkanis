@@ -12,7 +12,7 @@ The "Biblioteca Arkanis" design system mixes two worlds: the **Minecraft interfa
 
 ## Voice
 
-Site copy is Brazilian Portuguese, written fan to fan. Use the mysterious tone of the lore where it fits ("Até os fantasmas se perdem em Arkanya") and plain words in the interface ("Carregar mais livros", "Limpar busca e filtros"). Buttons start with a verb. No emoji anywhere.
+Site copy is Brazilian Portuguese, written fan to fan. Use the mysterious tone of the lore where it fits ("Essa página se perdeu no fluxo") and plain words in the interface ("Carregar mais livros", "Limpar busca e filtros"). Buttons start with a verb. No emoji anywhere.
 
 ## Tokens
 

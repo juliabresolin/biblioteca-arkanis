@@ -79,4 +79,4 @@ A single Box with "Sobre o projeto", the project text, the highlighted line "Um 
 
 ## 404
 
-A large floating ghost with question marks, "404", "Até os fantasmas se perdem em Arkanya", "A página que você procurou não está nesta estante. Talvez tenha sido diluída pelo fluxo.", a "Voltar para a estante" button and a "Reportar problema" link.
+A large floating ghost with question marks, "404", "Essa página se perdeu no fluxo", "A página que você procurou não está nesta estante.", a "Voltar para a estante" button and a "Reportar problema" link.
