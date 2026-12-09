@@ -75,7 +75,7 @@ A single Box with "Sobre o projeto", the project text, the highlighted line "Um 
 
 ## Changelog (`/changelog`)
 
-"Changelog" + "Tudo o que mudou na biblioteca, do mais recente ao mais antigo." Then one Box per date (newest first, the first one tagged "MAIS RECENTE"), with grouped lists ("Melhorias", "Livros adicionados", …). Book lists use two columns on desktop and one on mobile.
+"Changelog" + "Tudo o que mudou na biblioteca, do mais recente ao mais antigo." Then one Box per date (newest first, the first one tagged "MAIS RECENTE"), with grouped lists ("Melhorias", "Livros adicionados", …). Book lists use two columns on desktop and one on mobile. Entries live in `src/data/changelog.ts` (migrated from v1; add new ones at the top). Dates use the readable font, since Pixelify digits are hard to tell apart.
 
 ## 404
 

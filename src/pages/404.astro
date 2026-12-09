@@ -1,0 +1,214 @@
+---
+/* Not found page (Cloudflare Pages serves dist/404.html for unknown paths). */
+import PageLayout from '@/layouts/PageLayout.astro';
+---
+
+<PageLayout title="Página não encontrada">
+  <div class="not-found">
+    <div class="ghost" aria-hidden="true">
+      <svg width="150" height="150" viewBox="0 0 7 7" shape-rendering="crispEdges">
+        <path
+          d="M1 0h5v1H1zM0 1h7v5H0zM0 6h1v1H0zM2 6h1v1H2zM4 6h1v1H4zM6 6h1v1H6z"
+          fill="#E9E4F2"
+        ></path>
+        <path d="M1 2h1v2H1zM3 2h1v2H3z" fill="var(--color-ghost-eye)"></path>
+      </svg>
+      <span class="mark mark-1">?</span>
+      <span class="mark mark-2">?</span>
+      <span class="mark mark-3">?</span>
+    </div>
+    <p class="code">404</p>
+    <h1>Até os fantasmas se perdem em Arkanya</h1>
+    <p class="text">
+      A página que você procurou não está nesta estante. Talvez tenha sido diluída pelo fluxo.
+    </p>
+    <div class="actions">
+      <a class="button" href="/#estante">
+        Voltar para a estante
+      </a>
+      <a class="report" href="/reportar">
+        Reportar problema
+      </a>
+    </div>
+  </div>
+</PageLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 96px var(--space-5) 120px;
+    text-align: center;
+  }
+
+  .ghost {
+    position: relative;
+    width: 150px;
+    height: 150px;
+  }
+
+  .ghost svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 18px var(--color-arkanya-magenta));
+  }
+
+  .mark {
+    position: absolute;
+    font-family: var(--font-pixel);
+    font-weight: 700;
+  }
+
+  .mark-1 {
+    top: -10px;
+    left: -30px;
+    color: var(--color-arkanya-lilac);
+    font-size: 34px;
+  }
+
+  .mark-2 {
+    top: -26px;
+    left: 150px;
+    color: var(--color-focus);
+    font-size: 26px;
+  }
+
+  .mark-3 {
+    top: 40px;
+    left: 170px;
+    color: var(--color-ghost-milo);
+    font-size: 22px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ghost {
+      animation: lost-float 3s ease-in-out infinite;
+    }
+
+    .mark {
+      animation: lost-blink 2.4s steps(2) infinite;
+    }
+
+    .mark-2 {
+      animation-delay: -0.8s;
+    }
+
+    .mark-3 {
+      animation-delay: -1.6s;
+    }
+  }
+
+  @keyframes lost-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes lost-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .code {
+    margin-top: var(--space-3);
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 96px;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 6px 6px 0 var(--color-arkanis-red-shadow);
+  }
+
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+  }
+
+  .text {
+    max-width: 560px;
+    color: var(--color-text-secondary);
+    font-size: 22px;
+    line-height: 1.5;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: 10px;
+  }
+
+  .button {
+    padding: 14px 22px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-button);
+    box-shadow: var(--shadow-bevel-button);
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 17px;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #333;
+  }
+
+  .button:hover {
+    color: var(--color-text-strong);
+    filter: brightness(1.15);
+  }
+
+  .report {
+    padding: 14px 10px;
+    font-family: var(--font-pixel);
+    font-size: 17px;
+  }
+
+  @media (max-width: 599px) {
+    .not-found {
+      padding: var(--space-7) 18px 64px;
+    }
+
+    .ghost {
+      width: 110px;
+      height: 110px;
+    }
+
+    .mark-2 {
+      left: 110px;
+    }
+
+    .mark-3 {
+      top: 30px;
+      left: 125px;
+    }
+
+    .code {
+      font-size: 72px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .text {
+      font-size: 19px;
+    }
+
+    .button {
+      flex: 1 1 100%;
+    }
+  }
+</style>
