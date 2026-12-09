@@ -21,11 +21,17 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
 <section id="estante" class="shelf" aria-labelledby="estante-titulo" data-shelf>
   <header class="head">
     <div class="intro">
-      <GhostRow />
-      <h2 id="estante-titulo">A estante</h2>
-      <p class="count">{books.length} livros disponíveis</p>
+      <div data-reveal>
+        <GhostRow />
+      </div>
+      <h2 id="estante-titulo" data-reveal style="--reveal-delay: 100ms">
+        A estante
+      </h2>
+      <p class="count" data-reveal style="--reveal-delay: 200ms">
+        {books.length} livros disponíveis
+      </p>
     </div>
-    <div class="sort js-only">
+    <div class="sort js-only" data-reveal style="--reveal-delay: 250ms">
       <label for="ordem">Ordenar por</label>
       <select id="ordem" data-sort>
         <option value="titulo">Título (A → Z)</option>
@@ -35,7 +41,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
     </div>
   </header>
 
-  <div class="filters js-only">
+  <div class="filters js-only" data-reveal style="--reveal-delay: 300ms">
     <div class="filter">
       <span class="filter-label" id="filtro-colecoes">
         Coleções
@@ -92,6 +98,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
           data-title={fullTitleKey(book)}
           data-author={author ? sortKey(author) : ''}
           data-added={added ? added.toISOString().slice(0, 10) : ''}
+          data-reveal="stagger"
         >
           <a class="book" href={bookUrl(book)}>
             <BookIcon class="cover" color={info.color} size={52} card />

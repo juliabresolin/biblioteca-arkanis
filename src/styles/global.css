@@ -131,3 +131,31 @@ textarea:focus-visible {
 .no-js .js-only {
   display: none !important;
 }
+
+/*
+  Scroll reveal: elements with [data-reveal] fade and rise in (like the hero) the first
+  time they enter the viewport; src/scripts/reveal.ts adds .is-revealed.
+  --reveal-delay staggers elements of one block; [data-reveal='stagger'] items that
+  enter together (book cards) get increasing delays from the script.
+  Only with JavaScript (so content never stays hidden) and without reduced motion.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+  }
+
+  .js [data-reveal].is-revealed {
+    animation: reveal-rise-in 450ms ease-out var(--reveal-delay, 0ms) both;
+  }
+}
+
+@keyframes reveal-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

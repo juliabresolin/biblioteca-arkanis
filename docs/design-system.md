@@ -220,7 +220,7 @@ Pixel-art icons drawn on a small grid and scaled by whole numbers without smooth
 
 ## Motion
 
-Small and slow: ghosts floating (3px), particles rising, a 6% zoom over 24s on the hero image, the "Carregando…" dots. On every page load, the header plays a short intro (about 700ms): the logo rises in (300ms), BIBLIOTECA appears letter by letter (35ms each), the nav links fade in one after another and "Apoie Arkanis!" fades in last. After that, a pixel shine crosses "Apoie Arkanis!" every 4 seconds. The bar itself never animates. Everything stops with `prefers-reduced-motion` (already handled in `global.css`).
+Small and slow: ghosts floating (3px), particles rising, a 6% zoom over 24s on the hero image, the "Carregando…" dots. On every page load, the header plays a short intro (about 700ms): the logo rises in (300ms), BIBLIOTECA appears letter by letter (35ms each), the nav links fade in one after another and "Apoie Arkanis!" fades in last. After that, a pixel shine crosses "Apoie Arkanis!" every 4 seconds. The bar itself never animates. Sections below the hero reveal as they scroll into view: add `data-reveal` (optionally `style="--reveal-delay: 100ms"`) and the element fades and rises 8px in 450ms, the same motion as the hero text; book cards use `data-reveal="stagger"` so cards that appear together come in 60ms apart (`src/scripts/reveal.ts`). Each element reveals once. Everything stops with `prefers-reduced-motion` (already handled in `global.css`).
 
 ## Accessibility
 
