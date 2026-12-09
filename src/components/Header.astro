@@ -304,7 +304,7 @@ const isCurrent = (match: string | null) => match !== null && path === match;
 
   /*
     Intro on page load: the bar itself is static,
-    its content fades in. Done in about 700ms, plus one pixel shine on the support button.
+    its content fades in. Done in about 700ms. The support button then gets a pixel shine every 4 seconds.
   */
   @media (prefers-reduced-motion: no-preference) {
     .nav li {
@@ -326,7 +326,8 @@ const isCurrent = (match: string | null) => match !== null && path === match;
       width: 10px;
       background: rgba(255, 255, 255, 0.45);
       box-shadow: 6px 0 0 rgba(255, 255, 255, 0.2);
-      animation: header-shine 360ms steps(8) 620ms both;
+      /* 360ms shine, then 4s of rest, repeated. */
+      animation: header-shine 4360ms steps(8) 620ms infinite both;
       pointer-events: none;
     }
   }
@@ -339,10 +340,11 @@ const isCurrent = (match: string | null) => match !== null && path === match;
   }
 
   @keyframes header-shine {
-    from {
+    0% {
       transform: translateX(-24px);
     }
-    to {
+    8.26%,
+    100% {
       transform: translateX(160px);
     }
   }
