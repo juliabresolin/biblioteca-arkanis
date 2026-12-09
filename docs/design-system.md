@@ -225,6 +225,6 @@ Small and slow: ghosts floating (3px), particles rising, a 6% zoom over 24s on t
 ## Accessibility
 
 - Minimum text contrast 4.5:1 (ratios are in the token table).
-- Keyboard focus ring: 3px solid `--color-focus`, 3px offset, square corners, only on `:focus-visible`. In the reader paper, the ring uses the paper ink. Exception: the search field shows focus by turning its frame `--color-arkanya-lilac`, so the input itself has no ring (the button keeps it).
+- Keyboard focus ring: 3px solid `--color-focus`, 3px offset, square corners, only on `:focus-visible`. In the reader paper, the ring uses the paper ink. Exception: the search field shows focus by turning its frame `--color-focus` (yellow), so the input itself has no ring (the button keeps it).
 - Real buttons and links, 44px touch targets.
 - The reader offers size, four papers, a readable font and three line spacings.

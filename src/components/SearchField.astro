@@ -68,7 +68,7 @@ const { id = 'busca', action = '/#estante', value = '' } = Astro.props;
   }
 
   .frame:focus-within {
-    border-color: var(--color-arkanya-lilac);
+    border-color: var(--color-focus);
   }
 
   input {
@@ -88,7 +88,7 @@ const { id = 'busca', action = '/#estante', value = '' } = Astro.props;
     opacity: 1;
   }
 
-  /* The frame already shows focus with the lilac border, so the input has no ring of its own. */
+  /* The frame already shows focus with the yellow border, so the input has no ring of its own. */
   input:focus-visible {
     outline: none;
   }
