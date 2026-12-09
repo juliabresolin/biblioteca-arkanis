@@ -1,12 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Brand from '@/components/Brand.astro';
+import Header from '@/components/Header.astro';
 ---
 
 <BaseLayout>
-  <header class="site-header">
-    <Brand />
-  </header>
+  <Header />
 
   <main id="conteudo" class="placeholder">
     <h1>Há histórias que não nascem de mãos humanas…</h1>
@@ -16,13 +14,6 @@ import Brand from '@/components/Brand.astro';
 </BaseLayout>
 
 <style>
-  .site-header {
-    padding: 14px var(--space-5);
-    background: var(--color-bg-header);
-    border-bottom: var(--border-pixel) solid var(--color-border);
-    box-shadow: 0 3px 0 #2a2236;
-  }
-
   .placeholder {
     max-width: var(--width-content);
     margin: 0 auto;

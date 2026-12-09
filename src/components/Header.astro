@@ -1,0 +1,350 @@
+---
+/*
+  Site header.
+  - 1024px and up: brand, inline nav and the "Apoie Arkanis!" button.
+  - 600px to 1023px: brand, "Apoie Arkanis!" and a menu button that opens a drawer.
+  - Below 600px: brand and the menu button; "Apoie Arkanis!" moves into the drawer.
+*/
+import Brand from '@/components/Brand.astro';
+
+const SUPPORT_URL = 'https://orelo.cc/arkanis';
+
+const links = [
+  { href: '/#estante', label: 'Estante', match: null },
+  { href: '/sobre', label: 'Sobre o projeto', match: '/sobre' },
+  { href: '/contribuir', label: 'Como contribuir', match: '/contribuir' },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (match: string | null) => match !== null && path === match;
+---
+
+<header class="site-header" data-site-header>
+  <div class="bar">
+    <Brand />
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isCurrent(link.match) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="support" href={SUPPORT_URL}>
+      Apoie Arkanis!
+    </a>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      aria-label="Abrir menu"
+      data-menu-toggle
+    >
+      <svg
+        class="icon-open"
+        width="20"
+        height="16"
+        viewBox="0 0 10 8"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <rect y="0" width="10" height="2" fill="currentColor"></rect>
+        <rect y="3" width="10" height="2" fill="currentColor"></rect>
+        <rect y="6" width="10" height="2" fill="currentColor"></rect>
+      </svg>
+      <svg
+        class="icon-close"
+        width="16"
+        height="16"
+        viewBox="0 0 7 7"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </button>
+  </div>
+
+  <nav class="drawer" id="menu-principal" aria-label="Principal" hidden data-menu-drawer>
+    <ul>
+      {links.map((link) => (
+        <li>
+          <a href={link.href} aria-current={isCurrent(link.match) ? 'page' : undefined}>
+            <span>{link.label}</span>
+            <svg
+              width="6"
+              height="10"
+              viewBox="0 0 3 5"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM1 3h1v1H1zM0 4h1v1H0z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="drawer-support">
+      <a class="support" href={SUPPORT_URL}>
+        Apoie Arkanis!
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const drawer = header?.querySelector<HTMLElement>('[data-menu-drawer]');
+
+  if (header && toggle && drawer) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      drawer.hidden = !open;
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    drawer.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 10;
+    background: var(--color-bg-header);
+    border-bottom: var(--border-pixel) solid var(--color-border);
+    /* Second line under the black border, like the game UI. */
+    box-shadow: 0 3px 0 #2a2236;
+  }
+
+  .bar {
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 14px var(--space-5);
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Inline nav (desktop) */
+
+  .nav {
+    flex: 1 1 auto;
+  }
+
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav a {
+    display: block;
+    padding: 10px 14px;
+    font-family: var(--font-pixel);
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    color: var(--color-text-strong);
+    box-shadow: inset 0 -3px 0 var(--color-bevel-light);
+  }
+
+  .nav a[aria-current='page'] {
+    color: var(--color-text-strong);
+    box-shadow: inset 0 -3px 0 var(--color-arkanya-magenta);
+  }
+
+  /* "Apoie Arkanis!" brand button */
+
+  .support {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    background: var(--color-arkanis-red-button);
+    border: var(--border-pixel) solid var(--color-border);
+    box-shadow: var(--shadow-bevel-button-red);
+    font-family: var(--font-pixel);
+    font-size: 16px;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #4a0a13;
+  }
+
+  .support:hover {
+    color: #fff;
+    filter: brightness(1.15);
+  }
+
+  /* Menu button (tablet and mobile) */
+
+  .menu-button {
+    flex: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--color-button);
+    border: var(--border-pixel) solid var(--color-border);
+    box-shadow: var(--shadow-bevel-button);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .menu-button:hover {
+    filter: brightness(1.15);
+  }
+
+  .menu-button .icon-close,
+  .menu-button[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  .menu-button[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  /* Drawer (tablet and mobile) */
+
+  .drawer {
+    border-top: 2px solid #2a2236;
+    background: var(--color-bg-header);
+  }
+
+  .drawer li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 var(--space-5);
+    border-bottom: 2px solid #2a2236;
+    font-family: var(--font-pixel);
+    font-size: 18px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .drawer li a svg {
+    color: #6e6680;
+  }
+
+  .drawer li a:hover {
+    color: var(--color-text-strong);
+    background: var(--color-surface);
+  }
+
+  /* Full-width rows: keep the focus ring inside the row. */
+  .drawer li a:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .drawer li a[aria-current='page'] {
+    color: var(--color-text-strong);
+    box-shadow: inset 4px 0 0 var(--color-arkanya-magenta);
+  }
+
+  .drawer-support {
+    display: none;
+    padding: var(--space-4);
+  }
+
+  .drawer-support .support {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    font-size: 17px;
+  }
+
+  @media (max-width: 1023px) {
+    .bar {
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .nav {
+      display: none;
+    }
+
+    .bar :global(.brand) {
+      margin-right: auto;
+    }
+
+    .menu-button {
+      display: inline-flex;
+    }
+
+    .bar .support {
+      font-size: 15px;
+      padding: 0 14px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .drawer {
+      display: none;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .bar {
+      padding: 12px var(--space-4);
+    }
+
+    .bar .support {
+      display: none;
+    }
+
+    .drawer li a {
+      padding: 0 var(--space-4);
+    }
+
+    .drawer-support {
+      display: block;
+    }
+  }
+</style>

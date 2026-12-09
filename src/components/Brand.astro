@@ -2,23 +2,19 @@
 /*
   Site signature: the official Arkanis logo + "BIBLIOTECA".
   Always on a dark background, linking to the home page.
+  It shrinks automatically below 600px; `size="compact"` forces the small version.
 */
 import ArkanisLogo from '@/assets/logo-arkanis.svg';
 
 interface Props {
-  size?: 'default' | 'compact';
+  size?: 'responsive' | 'compact';
 }
 
-const { size = 'default' } = Astro.props;
-const logoHeight = size === 'compact' ? 30 : 44;
+const { size = 'responsive' } = Astro.props;
 ---
 
 <a href="/" class:list={['brand', size]} aria-label="Biblioteca Arkanis, página inicial">
-  <ArkanisLogo
-    height={logoHeight}
-    width={Math.round((logoHeight * 304.61) / 97.51)}
-    aria-hidden="true"
-  />
+  <ArkanisLogo class="logo" aria-hidden="true" />
   <span class="word" aria-hidden="true">
     BIBLIOTECA
   </span>
@@ -29,7 +25,14 @@ const logoHeight = size === 'compact' ? 30 : 44;
     display: inline-flex;
     align-items: center;
     gap: 14px;
+    min-width: 0;
     text-decoration: none;
+  }
+
+  .logo {
+    flex: none;
+    width: auto;
+    height: 44px;
   }
 
   .word {
@@ -44,8 +47,27 @@ const logoHeight = size === 'compact' ? 30 : 44;
     gap: 10px;
   }
 
+  .compact .logo {
+    height: 30px;
+  }
+
   .compact .word {
     font-size: 12px;
     letter-spacing: 2px;
+  }
+
+  @media (max-width: 599px) {
+    .responsive {
+      gap: 10px;
+    }
+
+    .responsive .logo {
+      height: 30px;
+    }
+
+    .responsive .word {
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
   }
 </style>
