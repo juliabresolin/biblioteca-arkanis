@@ -1,5 +1,7 @@
-/* Bindings and secrets of the Cloudflare Pages project (see docs/forms-setup.md). */
+/* Bindings and secrets of the Worker (wrangler.jsonc and docs/forms-setup.md). */
 export interface Env {
+  /** The static site (dist/), served by Workers static assets. */
+  ASSETS: Fetcher;
   /** D1 database with the submissions and reports tables (migrations/). */
   DB: D1Database;
   /** Private R2 bucket for uploaded screenshots. */

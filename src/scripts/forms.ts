@@ -4,7 +4,7 @@
     an error summary with links to the fields;
   - screenshot list (max 5 PNG/JPG of 10 MB), with drag and drop and remove buttons;
   - sending state, then the success panel, or the failure alert keeping everything typed.
-  The form posts multipart data to its action (Cloudflare Pages Functions).
+  The form posts multipart data to its action (the Cloudflare Worker, worker/index.ts).
 */
 
 declare global {

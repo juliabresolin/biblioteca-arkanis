@@ -14,7 +14,7 @@ This is the `v2` branch: a rebuild from scratch with Astro. The `v1` branch is t
 - Plain CSS with design tokens as custom properties (`src/styles/tokens.css`). No Tailwind, no CSS-in-JS.
 - Self-hosted fonts with Fontsource: Pixelify Sans, Crimson Pro, Atkinson Hyperlegible.
 - `@astrojs/sitemap` for the sitemap.
-- Hosting: Cloudflare Pages (production branch `v2`). Search: a JSON index of the book text built with the site (`/search-index.json`), searched in the browser. Planned: Pages Functions + D1 + Turnstile + R2 for the forms. See [`docs/architecture.md`](docs/architecture.md).
+- Hosting: Cloudflare Workers with static assets (production branch `v2`): `dist/` is served as assets and `worker/index.ts` handles `/api/*` (the forms: D1, R2, Turnstile, Discord). Config in `wrangler.jsonc`. Search: a JSON index of the book text built with the site (`/search-index.json`), searched in the browser. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Commands
 
@@ -26,8 +26,8 @@ npm run preview      # serve the build locally
 npm run check        # type-check .astro and .ts files
 npm run format       # format with Prettier
 npm run format:check # check formatting
-npx tsc -p functions/tsconfig.json   # type-check the Pages Functions (functions/, server/)
-npx wrangler pages dev dist          # run the built site with the form API (see docs/forms-setup.md)
+npx tsc -p worker/tsconfig.json      # type-check the Worker (worker/, server/)
+npx wrangler dev                     # run the built site with the form API (see docs/forms-setup.md)
 ```
 
 Before you finish a task, run `npm run build` and `npm run format:check`. Both must pass.

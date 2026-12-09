@@ -1,7 +1,8 @@
 /*
-  Handling of the /contribuir and /reportar forms, shared by the Pages Functions in
-  functions/api/. Each request is: same-origin check → Turnstile → validation →
-  screenshots to R2 → row in D1 → Discord message (in the background).
+  Handling of the /contribuir and /reportar forms, shared by both routes of the Worker
+  (worker/index.ts; the forms themselves are in server/specs.ts). Each request is:
+  same-origin check → Turnstile → validation → screenshots to R2 → row in D1 →
+  Discord message (in the background).
   The rules mirror the browser validation in src/scripts/forms.ts.
 */
 import type { Env } from './env';
@@ -48,7 +49,7 @@ async function imageType(file: File): Promise<'image/png' | 'image/jpeg' | null>
   return null;
 }
 
-/** Cloudflare's test secret: every token passes (used by `wrangler pages dev`, see .dev.vars.example). */
+/** Cloudflare's test secret: every token passes (used by `wrangler dev`, see .dev.vars.example). */
 const TURNSTILE_TEST_SECRET = '1x0000000000000000000000000000000AA';
 
 async function verifyTurnstile(env: Env, token: string, ip: string | null) {

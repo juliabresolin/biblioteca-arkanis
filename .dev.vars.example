@@ -1,4 +1,4 @@
-# Secrets for `npx wrangler pages dev` (copy to .dev.vars, never commit it).
+# Secrets for `npx wrangler dev` (copy to .dev.vars, never commit it).
 # Cloudflare's test secret: every token passes.
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 # Optional: a Discord webhook of a private channel.

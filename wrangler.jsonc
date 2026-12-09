@@ -1,0 +1,34 @@
+// Cloudflare Worker of the site: static assets from dist/ plus the form API (worker/index.ts).
+// Bindings live here (the dashboard can't add them to an assets-only Worker); secrets are set
+// in the dashboard or with `npx wrangler secret put`. See docs/forms-setup.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "biblioteca-arkanis",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the API runs the Worker; every other path is served straight from dist/.
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "biblioteca-arkanis",
+      // From the D1 dashboard (or `npx wrangler d1 list`).
+      "database_id": "COLE-AQUI-O-ID-DO-BANCO-D1",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PRINTS",
+      "bucket_name": "biblioteca-arkanis-prints",
+    },
+  ],
+  "observability": {
+    "enabled": true,
+  },
+}

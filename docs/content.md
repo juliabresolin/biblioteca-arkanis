@@ -62,7 +62,7 @@ Classes: `ink-pink`, `ink-red`, `ink-purple`, `ink-green`, `ink-yellow`, `ink-am
 2. Flattens the v1 folders (series) into one folder. The type of book comes from `scripts/v1-collections.json` (v1 path → collection key); the script stops if a book is missing from it. Two books that share a file name with another get a `-preludio` suffix.
 3. Maps the frontmatter: v1 `description` (mostly empty, sometimes "Volume 1" or "Dia 56") becomes `subtitle`; empty `author` is dropped; `available: false` is kept; `added` is the date the file first appeared in v1's git history.
 4. Converts MDX to Markdown + HTML: `className` → `class`, Tailwind text colors → `ink-*` classes, blank lines inside HTML blocks so Markdown still works there. The text is otherwise untouched.
-5. Writes `public/_redirects` (Cloudflare Pages) so the old `/books/<v1 path>` URLs go to `/livros/<slug>`.
+5. Writes `public/_redirects` (read by Cloudflare static assets) so the old `/books/<v1 path>` URLs go to `/livros/<slug>`.
 
 While v1 is still in production, new books are added to `v1` first, mapped in `scripts/v1-collections.json` and synced by running the script again. The script overwrites `src/content/books/`, so after launch, edit the `.md` files directly and stop using it.
 

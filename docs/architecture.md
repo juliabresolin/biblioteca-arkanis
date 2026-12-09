@@ -2,12 +2,12 @@
 
 ## Branches and deploy
 
-| Branch | What                                                    | Hosting                                  |
-| ------ | ------------------------------------------------------- | ---------------------------------------- |
-| `v1`   | Current site (Next.js 13 + Contentlayer), in production | Vercel                                   |
-| `v2`   | This rebuild (Astro)                                    | Cloudflare Pages, production branch `v2` |
+| Branch | What                                                    | Hosting                                    |
+| ------ | ------------------------------------------------------- | ------------------------------------------ |
+| `v1`   | Current site (Next.js 13 + Contentlayer), in production | Vercel                                     |
+| `v2`   | This rebuild (Astro)                                    | Cloudflare Workers, production branch `v2` |
 
-`main` was removed. When v2 is ready, the domain moves to Cloudflare Pages, `v2` becomes the default branch and the Vercel project is paused. Feature work happens on short branches (`feat/reader`, `feat/search`) with PRs into `v2`; each gets a Cloudflare preview.
+`main` was removed. When v2 is ready, the domain moves to the Cloudflare Worker, `v2` becomes the default branch and the Vercel project is paused. Feature work happens on short branches (`feat/reader`, `feat/search`) with PRs into `v2`; each gets a Cloudflare preview.
 
 ## Rendering
 
@@ -45,7 +45,7 @@ Wrap every read/write in `try/catch`: storage can be unavailable.
 
 ## Forms
 
-`/contribuir` and `/reportar` post `multipart/form-data` to `/api/contribuir` and `/api/reportar`: Cloudflare Pages Functions in `functions/api/`, with the shared handling in `server/forms.ts`. Field names: `titulo`, `autor`, `colecao`, `onde`, `texto`, `prints` (files), `nome`, `contato`; and `tipo`, `livro`, `livro_slug`, `descricao`, `prints`, `contato`.
+`/contribuir` and `/reportar` post `multipart/form-data` to `/api/contribuir` and `/api/reportar`, handled by the Cloudflare Worker (`worker/index.ts`; the site itself is served from `dist/` as static assets and only `/api/*` runs the Worker). Form rules are in `server/specs.ts`, the shared handling in `server/forms.ts`, bindings in `wrangler.jsonc`. Field names: `titulo`, `autor`, `colecao`, `onde`, `texto`, `prints` (files), `nome`, `contato`; and `tipo`, `livro`, `livro_slug`, `descricao`, `prints`, `contato`.
 
 - **Turnstile** (managed, shown only when needed) against spam: the widget is in `FormArea.astro`, the token is verified server-side.
 - **D1** (`DB`): tables `submissions` and `reports` (`migrations/0001_forms.sql`) with a status: `new`, `reviewing`, `accepted`, `published`, `rejected`.
