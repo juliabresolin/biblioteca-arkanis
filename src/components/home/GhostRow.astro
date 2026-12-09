@@ -1,0 +1,107 @@
+---
+/*
+  The Arkanis ghosts in their red hats, floating above the shelf title.
+  Each ghost is a 9×12 pixel sprite; Íris is striped in rainbow colors.
+*/
+const GHOSTS = [
+  { name: 'Denix', color: 'var(--color-ghost-denix)' },
+  { name: 'Gris', color: 'var(--color-ghost-gris)' },
+  { name: 'Amora', color: 'var(--color-ghost-amora)' },
+  { name: 'Milo', color: 'var(--color-ghost-milo)' },
+  { name: 'Tucupi', color: 'var(--color-ghost-tucupi)' },
+  { name: 'Trevor', color: 'var(--color-ghost-trevor)' },
+  { name: 'Íris', color: 'rainbow' },
+  { name: 'GG', color: 'var(--color-ghost-gg)' },
+  { name: 'Zephiro', color: 'var(--color-ghost-zephiro)' },
+];
+
+// Íris: two columns per color, from left to right.
+const RAINBOW = ['#E8263C', '#E8263C', '#F2D04B', '#F2D04B', '#4CC96A', '#4CC96A', '#4FA3E0'];
+const IRIS_GLOW = '#E07BFF';
+
+const label = `Os fantasmas de Arkanis: ${GHOSTS.slice(0, -1)
+  .map((g) => g.name)
+  .join(', ')} e ${GHOSTS.at(-1)!.name}`;
+---
+
+<div class="ghosts" role="img" aria-label={label}>
+  {GHOSTS.map((ghost, i) => {
+    const rainbow = ghost.color === 'rainbow';
+    return (
+      <svg
+        class="ghost"
+        width="27"
+        height="36"
+        viewBox="0 -5 9 12"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+        style={`--ghost-glow: ${rainbow ? IRIS_GLOW : ghost.color}; animation-delay: ${(i % 5) * -0.8}s`}
+      >
+        {rainbow ? (
+          RAINBOW.map((color, x) => (
+            <>
+              <rect x={x} y="1" width="1" height="5" fill={color} />
+              {x % 2 === 0 && <rect x={x} y="6" width="1" height="1" fill={color} />}
+            </>
+          ))
+        ) : (
+          <g fill={ghost.color}>
+            <rect x="0" y="1" width="7" height="5" />
+            <rect x="0" y="6" width="1" height="1" />
+            <rect x="2" y="6" width="1" height="1" />
+            <rect x="4" y="6" width="1" height="1" />
+            <rect x="6" y="6" width="1" height="1" />
+          </g>
+        )}
+        <rect x="2" y="2" width="1" height="2" fill="var(--color-ghost-eye)" />
+        <rect x="4" y="2" width="1" height="2" fill="var(--color-ghost-eye)" />
+        <g fill="#C8102E">
+          <rect x="1" y="-1" width="5" height="1" />
+          <rect x="2" y="-2" width="4" height="1" />
+          <rect x="3" y="-3" width="4" height="1" />
+          <rect x="5" y="-4" width="2" height="1" />
+        </g>
+        <rect x="5" y="-2" width="1" height="2" fill="#8A0A1F" />
+        <rect x="0" y="0" width="7" height="1" fill="#fff" />
+        <rect x="7" y="-5" width="2" height="2" fill="#fff" />
+      </svg>
+    );
+  })}
+</div>
+
+<style>
+  .ghosts {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .ghost {
+    filter: drop-shadow(0 0 4px var(--ghost-glow));
+    animation: ghost-float 3s ease-in-out infinite;
+  }
+
+  @keyframes ghost-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ghost {
+      animation: none;
+    }
+  }
+
+  /* The phone layout keeps the shelf header compact. */
+  @media (max-width: 599px) {
+    .ghosts {
+      display: none;
+    }
+  }
+</style>

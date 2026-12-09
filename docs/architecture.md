@@ -13,7 +13,7 @@
 
 Static output (`astro build` → `dist/`). Pages are HTML first; client JavaScript only where there is interaction:
 
-- shelf filters, search and "Carregar mais" (a small script over a JSON index of all books: title, author, collection, first letter, slug, color);
+- shelf filters, sorting and "Carregar mais" (`src/components/home/Shelf.astro`: every book is rendered as a link, and a small script filters, sorts and pages the list using `data-*` attributes; without JavaScript the full list shows and the controls are hidden);
 - reading settings and progress;
 - mobile menu and reading-settings sheet;
 - forms.

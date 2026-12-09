@@ -126,3 +126,8 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Controls that only work with JavaScript (filters, sorting) are hidden without it. */
+.no-js .js-only {
+  display: none !important;
+}

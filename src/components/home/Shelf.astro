@@ -1,0 +1,736 @@
+---
+/*
+  "A estante": every available book, with filters by collection and initial letter,
+  sorting and "Carregar mais livros" (24 books at a time on desktop, 16 on tablet,
+  12 on phones).
+  All books are rendered as plain links, so the list works without JavaScript; the
+  script only filters, sorts and pages them. The filters are kept in the URL
+  (?colecao=, ?letra=, ?ordem=), so a filtered shelf can be shared.
+*/
+import BookIcon from '@/components/icons/BookIcon.astro';
+import GhostRow from '@/components/home/GhostRow.astro';
+import { COLLECTIONS, collectionByKey } from '@/data/collections';
+import { bookUrl, fullTitleKey, getAvailableBooks, initialLetter, sortKey } from '@/lib/books';
+
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+const books = await getAvailableBooks();
+const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
+---
+
+<section id="estante" class="shelf" aria-labelledby="estante-titulo" data-shelf>
+  <header class="head">
+    <div class="intro">
+      <GhostRow />
+      <h2 id="estante-titulo">A estante</h2>
+      <p class="count">{books.length} livros disponíveis</p>
+    </div>
+    <div class="sort js-only">
+      <label for="ordem">Ordenar por</label>
+      <select id="ordem" data-sort>
+        <option value="titulo">Título (A → Z)</option>
+        <option value="recentes">Adicionados recentemente</option>
+        <option value="autor">Autor</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="filters js-only">
+    <div class="filter">
+      <span class="filter-label" id="filtro-colecoes">
+        Coleções
+      </span>
+      <div class="chips" role="group" aria-labelledby="filtro-colecoes">
+        <button type="button" class="chip" data-collection="todos" aria-pressed="true">
+          <BookIcon color="var(--color-text)" />
+          Todos
+        </button>
+        {COLLECTIONS.map((c) => (
+          <button type="button" class="chip" data-collection={c.key} aria-pressed="false">
+            <BookIcon color={c.color} />
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="filter">
+      <span class="filter-label" id="filtro-letra">
+        Letra inicial
+      </span>
+      <div class="letters" role="group" aria-labelledby="filtro-letra">
+        <button type="button" class="letter" data-letter="" aria-pressed="true">
+          Todos
+        </button>
+        {LETTERS.map((letter) => (
+          <button
+            type="button"
+            class="letter"
+            data-letter={letter}
+            aria-pressed="false"
+            disabled={!lettersInUse.has(letter)}
+          >
+            {letter}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <ul class="books" role="list" data-list>
+    {books.map((book) => {
+      const { title, subtitle, author, collection, added } = book.data;
+      const info = collectionByKey[collection];
+      return (
+        <li
+          data-collection={collection}
+          data-letter={initialLetter(title)}
+          data-title={fullTitleKey(book)}
+          data-author={author ? sortKey(author) : ''}
+          data-added={added ? added.toISOString().slice(0, 10) : ''}
+        >
+          <a class="book" href={bookUrl(book)}>
+            <BookIcon class="cover" color={info.color} size={52} card />
+            <span class="text">
+              <span class="title">
+                {title}
+                {subtitle && <span class="subtitle">{subtitle}</span>}
+              </span>
+              <span class="author">{author ? `Por: ${author}` : 'Autor desconhecido'}</span>
+              <span class="tag" style={`color: ${info.color}`}>
+                {info.label}
+              </span>
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="empty" role="status" hidden data-empty>
+    <svg
+      class="empty-ghost"
+      width="84"
+      height="84"
+      viewBox="0 0 7 7"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+    >
+      <g fill="#C9BEDD">
+        <rect x="1" y="0" width="5" height="1" />
+        <rect x="0" y="1" width="7" height="5" />
+        <rect x="0" y="6" width="1" height="1" />
+        <rect x="2" y="6" width="1" height="1" />
+        <rect x="4" y="6" width="1" height="1" />
+        <rect x="6" y="6" width="1" height="1" />
+      </g>
+      <rect x="2" y="3" width="1" height="2" fill="var(--color-ghost-eye)" />
+      <rect x="4" y="3" width="1" height="2" fill="var(--color-ghost-eye)" />
+    </svg>
+    <h3>Nenhum livro nesta prateleira</h3>
+    <p>
+      Nem os fantasmas encontraram livros com esses filtros. Tente outra coleção ou outra letra.
+    </p>
+    <button type="button" class="button" data-clear>
+      Limpar filtros
+    </button>
+  </div>
+
+  <div class="more js-only" data-more-area>
+    <p class="showing" aria-live="polite" data-showing></p>
+    <button type="button" class="button button-more" data-more>
+      Carregar mais livros
+      <svg width="16" height="10" viewBox="0 0 8 5" shape-rendering="crispEdges" aria-hidden="true">
+        <path
+          d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h2v1H3zM5 2h1v1H5zM6 1h1v1H6zM7 0h1v1H7z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  import { compareKeys } from '@/lib/sort';
+
+  type Sort = 'titulo' | 'recentes' | 'autor';
+  const SORTS: Sort[] = ['titulo', 'recentes', 'autor'];
+
+  const shelf = document.querySelector<HTMLElement>('[data-shelf]');
+
+  if (shelf) {
+    // Books per page: four rows of the grid on each layout (keep in sync with the CSS below).
+    const pageSize = matchMedia('(min-width: 1024px)').matches
+      ? 24
+      : matchMedia('(min-width: 600px)').matches
+        ? 16
+        : 12;
+    const list = shelf.querySelector<HTMLUListElement>('[data-list]')!;
+    const items = Array.from(list.children) as HTMLLIElement[];
+    const chips = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-collection]'));
+    const letters = Array.from(shelf.querySelectorAll<HTMLButtonElement>('[data-letter]'));
+    const sortSelect = shelf.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const empty = shelf.querySelector<HTMLElement>('[data-empty]')!;
+    const moreArea = shelf.querySelector<HTMLElement>('[data-more-area]')!;
+    const showing = shelf.querySelector<HTMLElement>('[data-showing]')!;
+    const moreButton = shelf.querySelector<HTMLButtonElement>('[data-more]')!;
+
+    const collections = new Set(chips.map((c) => c.dataset.collection));
+    const params = new URLSearchParams(location.search);
+    const fromUrl = {
+      collection: params.get('colecao') ?? '',
+      letter: (params.get('letra') ?? '').toUpperCase(),
+      sort: params.get('ordem') as Sort,
+    };
+
+    const state = {
+      collection: collections.has(fromUrl.collection) ? fromUrl.collection : 'todos',
+      letter: /^[A-Z]$/.test(fromUrl.letter) ? fromUrl.letter : '',
+      sort: SORTS.includes(fromUrl.sort) ? fromUrl.sort : ('titulo' as Sort),
+      limit: pageSize,
+    };
+
+    const byTitle = (a: HTMLElement, b: HTMLElement) =>
+      compareKeys(a.dataset.title ?? '', b.dataset.title ?? '');
+
+    const comparators: Record<Sort, (a: HTMLElement, b: HTMLElement) => number> = {
+      titulo: byTitle,
+      recentes: (a, b) =>
+        (b.dataset.added ?? '').localeCompare(a.dataset.added ?? '') || byTitle(a, b),
+      autor: (a, b) => compareKeys(a.dataset.author ?? '', b.dataset.author ?? '') || byTitle(a, b),
+    };
+
+    let sortedBy: Sort = 'titulo';
+    function sortItems() {
+      if (sortedBy === state.sort) return;
+      items.sort(comparators[state.sort]);
+      list.append(...items);
+      sortedBy = state.sort;
+    }
+
+    function writeUrl() {
+      const url = new URL(location.href);
+      const set = (key: string, value: string, fallback: string) =>
+        value === fallback ? url.searchParams.delete(key) : url.searchParams.set(key, value);
+      set('colecao', state.collection, 'todos');
+      set('letra', state.letter.toLowerCase(), '');
+      set('ordem', state.sort, 'titulo');
+      history.replaceState(history.state, '', url);
+    }
+
+    function render() {
+      sortItems();
+
+      const inCollection = items.filter(
+        (item) => state.collection === 'todos' || item.dataset.collection === state.collection,
+      );
+      const matched = inCollection.filter(
+        (item) => !state.letter || item.dataset.letter === state.letter,
+      );
+      const visible = new Set(matched.slice(0, state.limit));
+      for (const item of items) item.hidden = !visible.has(item);
+
+      for (const chip of chips) {
+        chip.setAttribute('aria-pressed', String(chip.dataset.collection === state.collection));
+      }
+      const lettersInCollection = new Set(inCollection.map((item) => item.dataset.letter));
+      for (const button of letters) {
+        const letter = button.dataset.letter ?? '';
+        const pressed = letter === state.letter;
+        button.setAttribute('aria-pressed', String(pressed));
+        button.disabled = !pressed && letter !== '' && !lettersInCollection.has(letter);
+      }
+      sortSelect.value = state.sort;
+
+      empty.hidden = matched.length > 0;
+      moreArea.hidden = matched.length === 0;
+      moreButton.hidden = matched.length <= state.limit;
+      showing.textContent = `Mostrando ${visible.size} de ${matched.length} ${matched.length === 1 ? 'livro' : 'livros'}`;
+      return matched;
+    }
+
+    function update(change: Partial<typeof state>) {
+      Object.assign(state, { limit: pageSize }, change);
+      render();
+      writeUrl();
+    }
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        const collection = chip.dataset.collection ?? 'todos';
+        // Keep the letter only if the new collection has books with it.
+        const keepLetter = items.some(
+          (item) =>
+            item.dataset.letter === state.letter &&
+            (collection === 'todos' || item.dataset.collection === collection),
+        );
+        update({ collection, letter: keepLetter ? state.letter : '' });
+      });
+    }
+    for (const button of letters) {
+      button.addEventListener('click', () => update({ letter: button.dataset.letter ?? '' }));
+    }
+    sortSelect.addEventListener('change', () => update({ sort: sortSelect.value as Sort }));
+    shelf.querySelector('[data-clear]')!.addEventListener('click', () => {
+      update({ collection: 'todos', letter: '' });
+      chips[0].focus();
+    });
+
+    moreButton.addEventListener('click', () => {
+      const firstNew = state.limit;
+      state.limit += pageSize;
+      const matched = render();
+      // Move focus to the first book that just appeared, so keyboard users continue from there.
+      matched[firstNew]?.querySelector('a')?.focus();
+    });
+
+    render();
+    shelf.classList.add('is-ready');
+  }
+</script>
+
+<style>
+  .shelf {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: var(--width-content);
+    margin: 0 auto;
+    padding: 0 var(--space-5) 64px;
+    scroll-margin-top: var(--space-5);
+  }
+
+  /* Header: ghosts, title, count and sort. */
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  h2 {
+    font-size: 40px;
+  }
+
+  .count {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 16px;
+  }
+
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-pixel);
+    font-size: 15px;
+  }
+
+  .sort label {
+    flex: none;
+    color: var(--color-text-muted);
+  }
+
+  .sort select {
+    height: 44px;
+    padding: 0 12px;
+    border: var(--border-pixel) solid var(--color-field-border);
+    background: #000;
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  /* Filter box */
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: 20px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+  }
+
+  .filter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter + .filter {
+    padding-top: var(--space-4);
+    border-top: 2px dashed var(--color-bevel-light);
+  }
+
+  .filter-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .letters {
+    display: flex;
+    gap: var(--space-1);
+    overflow-x: auto;
+    /* Room for the focus ring inside the scroll area. */
+    padding: 6px 6px 8px;
+    margin: -6px -6px -4px;
+    scrollbar-width: thin;
+  }
+
+  .chip,
+  .letter {
+    flex: none;
+    border: var(--border-chip) solid var(--color-bevel-light);
+    background: var(--color-surface);
+    font-family: var(--font-pixel);
+    cursor: pointer;
+  }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: 44px;
+    padding: 0 14px 0 10px;
+    color: var(--color-text-strong);
+    font-size: 15px;
+  }
+
+  .letter {
+    min-width: 34px;
+    height: 36px;
+    padding: 0 var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .chip:hover,
+  .letter:hover:not(:disabled) {
+    border-color: var(--color-arkanya-lilac);
+  }
+
+  .chip[aria-pressed='true'],
+  .letter[aria-pressed='true'] {
+    border-color: var(--color-arkanya-lilac);
+    background: var(--color-arkanya-magenta-active);
+    color: var(--color-text-strong);
+  }
+
+  .chip[aria-pressed='true'] {
+    box-shadow: var(--shadow-pixel);
+  }
+
+  .letter:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* Book list */
+  .books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Before the script runs, show only the first page (no flash of the whole list). */
+  :global(.js) .shelf:not(.is-ready) .books > li:nth-child(n + 25) {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    :global(.js) .shelf:not(.is-ready) .books > li:nth-child(n + 17) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 599px) {
+    :global(.js) .shelf:not(.is-ready) .books > li:nth-child(n + 13) {
+      display: none;
+    }
+  }
+
+  .book {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    height: 100%;
+    padding: var(--space-4);
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 120ms,
+      box-shadow 120ms;
+  }
+
+  .book:hover {
+    color: inherit;
+    box-shadow:
+      inset 3px 3px 0 #4a3f60,
+      inset -3px -3px 0 var(--color-bevel-dark),
+      0 0 0 3px var(--color-arkanya-magenta);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .book:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  .book :global(.cover) {
+    flex: none;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .title {
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 19px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    display: block;
+    margin-top: 2px;
+    color: var(--color-text-muted);
+    font-size: 15px;
+  }
+
+  .author {
+    color: var(--color-text-secondary);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .tag {
+    align-self: flex-start;
+    margin-top: var(--space-1);
+    padding: 3px var(--space-2);
+    background: #000;
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    letter-spacing: 1px;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  /* Empty state */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: var(--space-7) var(--space-5);
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-bevel-box);
+    text-align: center;
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+
+  .empty-ghost {
+    rotate: -12deg;
+    filter: drop-shadow(0 0 10px var(--color-arkanya-magenta));
+  }
+
+  .empty h3 {
+    margin-top: var(--space-2);
+    font-size: 26px;
+  }
+
+  .empty p {
+    max-width: 460px;
+    color: var(--color-text-secondary);
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  /* Minecraft button */
+  .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 22px;
+    border: var(--border-pixel) solid var(--color-border);
+    background: var(--color-button);
+    box-shadow: var(--shadow-bevel-button);
+    color: var(--color-text-strong);
+    font-family: var(--font-pixel);
+    font-size: 16px;
+    text-shadow: 2px 2px 0 #333;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    filter: brightness(1.15);
+  }
+
+  .button:active {
+    box-shadow:
+      inset -3px -3px 0 var(--color-button-light),
+      inset 3px 3px 0 var(--color-button-dark);
+  }
+
+  .empty .button {
+    margin-top: 6px;
+  }
+
+  /* Load more */
+  .more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: var(--space-2);
+  }
+
+  .more[hidden],
+  .button[hidden] {
+    display: none;
+  }
+
+  .showing {
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+  }
+
+  .button-more {
+    min-width: 240px;
+    height: 52px;
+    padding: 0 26px;
+    font-size: 17px;
+  }
+
+  /* Tablet: two columns, sort under the title. */
+  @media (max-width: 1023px) {
+    .shelf {
+      gap: 20px;
+      padding: 0 var(--space-6) 56px;
+    }
+
+    h2 {
+      font-size: 36px;
+    }
+
+    .books {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  /* Phone: one column, chips scroll sideways. */
+  @media (max-width: 599px) {
+    .shelf {
+      padding: 0 var(--space-4) var(--space-7);
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    .count {
+      font-size: 15px;
+    }
+
+    .head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .sort select {
+      flex: 1;
+      min-width: 0;
+      padding: 0 10px;
+    }
+
+    .filters {
+      gap: 14px;
+      padding: var(--space-4);
+      overflow: hidden;
+    }
+
+    .filter + .filter {
+      padding-top: 14px;
+    }
+
+    .chips,
+    .letters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin: -6px -22px -4px;
+      padding: 6px 22px 8px;
+      scrollbar-width: none;
+    }
+
+    .letter {
+      min-width: 40px;
+      height: 44px;
+    }
+
+    .books {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .book {
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+    }
+
+    .book :global(.cover) {
+      width: 44px;
+      height: 44px;
+    }
+
+    .title {
+      font-size: 17px;
+    }
+
+    .author {
+      font-size: 16px;
+    }
+
+    .button-more {
+      width: 100%;
+    }
+  }
+</style>
