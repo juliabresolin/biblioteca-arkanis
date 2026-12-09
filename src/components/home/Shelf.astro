@@ -140,14 +140,28 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
 
   <div class="more js-only" data-more-area>
     <p class="showing" aria-live="polite" data-showing></p>
-    <button type="button" class="button button-more" data-more>
-      Carregar mais livros
-      <svg width="16" height="10" viewBox="0 0 8 5" shape-rendering="crispEdges" aria-hidden="true">
-        <path
-          d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h2v1H3zM5 2h1v1H5zM6 1h1v1H6zM7 0h1v1H7z"
-          fill="currentColor"
-        ></path>
-      </svg>
+    <button type="button" class="button button-more" aria-busy="false" data-more>
+      <span class="more-idle">
+        Carregar mais livros
+        <svg
+          width="16"
+          height="10"
+          viewBox="0 0 8 5"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h2v1H3zM5 2h1v1H5zM6 1h1v1H6zM7 0h1v1H7z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </span>
+      <span class="more-loading">
+        Carregando
+        <span class="dot" aria-hidden="true"></span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="dot" aria-hidden="true"></span>
+      </span>
     </button>
   </div>
 </section>
@@ -252,6 +266,7 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
     }
 
     function update(change: Partial<typeof state>) {
+      cancelLoading();
       Object.assign(state, { limit: pageSize }, change);
       render();
       writeUrl();
@@ -278,12 +293,33 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
       chips[0].focus();
     });
 
+    // The books are already in the page; a short pause shows the "Carregando" state
+    // so the new books don't just pop in.
+    const LOADING_MS = 600;
+    let loadingTimer: number | undefined;
+
+    function setLoading(loading: boolean) {
+      moreButton.setAttribute('aria-busy', String(loading));
+    }
+
+    function cancelLoading() {
+      clearTimeout(loadingTimer);
+      loadingTimer = undefined;
+      setLoading(false);
+    }
+
     moreButton.addEventListener('click', () => {
-      const firstNew = state.limit;
-      state.limit += pageSize;
-      const matched = render();
-      // Move focus to the first book that just appeared, so keyboard users continue from there.
-      matched[firstNew]?.querySelector('a')?.focus();
+      if (loadingTimer !== undefined) return;
+      setLoading(true);
+      loadingTimer = window.setTimeout(() => {
+        loadingTimer = undefined;
+        setLoading(false);
+        const firstNew = state.limit;
+        state.limit += pageSize;
+        const matched = render();
+        // Move focus to the first book that just appeared, so keyboard users continue from there.
+        matched[firstNew]?.querySelector('a')?.focus();
+      }, LOADING_MS);
     });
 
     // Fades on rows that scroll sideways: show the side that still has buttons.
@@ -691,6 +727,60 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
     color: var(--color-text-muted);
     font-family: var(--font-pixel);
     font-size: 15px;
+  }
+
+  .button-more > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .button-more .more-loading,
+  .button-more[aria-busy='true'] .more-idle {
+    display: none;
+  }
+
+  .button-more[aria-busy='true'] .more-loading {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-1);
+  }
+
+  .button-more[aria-busy='true'] {
+    cursor: progress;
+  }
+
+  .dot {
+    width: 4px;
+    height: 4px;
+    margin-bottom: 5px;
+    background: currentColor;
+    box-shadow: 1px 1px 0 #333;
+    animation: dot-blink 1.2s steps(1) infinite;
+  }
+
+  .dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes dot-blink {
+    0% {
+      opacity: 0.2;
+    }
+    30%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
   }
 
   .button-more {
