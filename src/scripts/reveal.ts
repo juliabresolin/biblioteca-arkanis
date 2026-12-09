@@ -1,6 +1,6 @@
 /*
   Scroll reveal for [data-reveal] elements (styles in global.css).
-  Each element is revealed once, when at least a bit of it is on screen. Items marked
+  Each element is revealed once, as soon as any part of it is on screen. Items marked
   [data-reveal='stagger'] that appear in the same moment (a row of book cards, the
   books shown by "Carregar mais") come in one after another.
 */
@@ -30,7 +30,8 @@ if (reduceMotion || !('IntersectionObserver' in window)) {
         observer.unobserve(element);
       }
     },
-    { rootMargin: '0px 0px -8% 0px' },
+    // No bottom margin: items at the very end of the page (the footer) must still reach it.
+    { threshold: 0 },
   );
 
   for (const element of elements) observer.observe(element);

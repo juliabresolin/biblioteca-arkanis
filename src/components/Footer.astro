@@ -14,22 +14,24 @@ const links = [
 
 <footer class="site-footer">
   <div class="inner">
-    <nav class="links" aria-label="Rodapé">
+    <nav class="links" aria-label="Rodapé" data-reveal>
       <ul>
         {links.map((link) => (
           <li>
-            <a href={link.href} target={link.target}>{link.label}</a>
+            <a href={link.href} target={link.target}>
+              {link.label}
+            </a>
           </li>
         ))}
       </ul>
     </nav>
 
-    <p class="signature">
+    <p class="signature" data-reveal style="--reveal-delay: 100ms">
       Criado, desenhado e construído com muito amor por{' '}
       <a href="https://juliabresolin.com">xulia</a>
     </p>
 
-    <p class="notice">
+    <p class="notice" data-reveal style="--reveal-delay: 200ms">
       A Biblioteca Arkanis é um projeto de fã, não oficial e sem vínculo com a produção da série.
       Arkanis, seus personagens, sua marca e suas histórias pertencem aos seus criadores.
     </p>

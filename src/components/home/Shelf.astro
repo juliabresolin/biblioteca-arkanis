@@ -146,8 +146,15 @@ const lettersInUse = new Set(books.map((b) => initialLetter(b.data.title)));
   </div>
 
   <div class="more js-only" data-more-area>
-    <p class="showing" aria-live="polite" data-showing></p>
-    <button type="button" class="button button-more" aria-busy="false" data-more>
+    <p class="showing" aria-live="polite" data-showing data-reveal></p>
+    <button
+      type="button"
+      class="button button-more"
+      aria-busy="false"
+      data-more
+      data-reveal
+      style="--reveal-delay: 100ms"
+    >
       <span class="more-idle">
         Carregar mais livros
         <svg
