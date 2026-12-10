@@ -17,6 +17,12 @@ export interface Env {
    * token must come from the hostname the request was served on.
    */
   TURNSTILE_HOSTNAMES?: string;
+  /** Cloudflare Access team, https://<team>.cloudflareaccess.com (server/access.ts). */
+  ACCESS_TEAM_DOMAIN?: string;
+  /** Audience (AUD) tag of the Access application that protects the admin. */
+  ACCESS_AUD?: string;
+  /** Local development only (.dev.vars): lets localhost into the admin as this email. */
+  ACCESS_DEV_EMAIL?: string;
   /** Discord webhook of a private channel, to be told about new submissions (secret, optional). */
   DISCORD_WEBHOOK_URL?: string;
 }

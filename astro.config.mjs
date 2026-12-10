@@ -9,5 +9,6 @@ export default defineConfig({
   build: {
     format: 'file',
   },
-  integrations: [sitemap()],
+  // The admin board is private (Cloudflare Access): keep it out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/painel/admin') })],
 });

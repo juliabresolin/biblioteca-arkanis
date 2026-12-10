@@ -1,0 +1,74 @@
+---
+/*
+  Public board: every book sent and every problem reported, by status. The cards come
+  from /api/painel (server/board.ts) and are drawn by src/scripts/board.ts. Screenshots
+  and contacts are never shown here; only how many screenshots were attached.
+*/
+import PageLayout from '@/layouts/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import BoardColumns from '@/components/board/BoardColumns.astro';
+import '@/styles/board.css';
+
+const filters = [
+  { key: 'todos', label: 'Todos' },
+  { key: 'livro', label: 'Livros novos' },
+  { key: 'problema', label: 'Problemas' },
+];
+---
+
+<PageLayout
+  title="Painel"
+  description="Acompanhe cada livro enviado e cada problema reportado na Biblioteca Arkanis, do envio até a estante."
+>
+  <div class="board-page" data-board-page>
+    <div data-reveal>
+      <Breadcrumb items={[{ label: 'Painel' }]} />
+    </div>
+
+    <div class="board-head" data-reveal style="--reveal-delay: 100ms">
+      <div class="board-intro">
+        <h1>Painel da biblioteca</h1>
+        <p>Acompanhe cada livro enviado e cada problema reportado, do envio até a estante.</p>
+      </div>
+      <div class="board-filters" role="group" aria-label="Filtrar o painel">
+        {filters.map((filter, i) => (
+          <button
+            type="button"
+            class="board-chip"
+            data-filter={filter.key}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {filter.label} (
+            <span class="num" data-filter-count>
+              0
+            </span>
+            )
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <p class="board-note" data-reveal style="--reveal-delay: 150ms">
+      <svg width="15" height="15" viewBox="0 0 5 5" shape-rendering="crispEdges" aria-hidden="true">
+        <path
+          d="M0 0h5v1H0zM0 4h5v1H0zM0 1h1v3H0zM4 1h1v3H4zM2 2h1v1H2z"
+          fill="var(--color-arkanya-lavender)"
+        ></path>
+      </svg>
+      Os prints ficam guardados só com a equipe. Aqui aparece apenas quantos foram anexados.
+    </p>
+
+    <p class="board-status" data-board-status role="status">
+      Carregando o painel…
+    </p>
+    <noscript>
+      <p class="board-status">O painel precisa de JavaScript para carregar os cards.</p>
+    </noscript>
+
+    <BoardColumns />
+  </div>
+</PageLayout>
+
+<script>
+  import '@/scripts/board';
+</script>

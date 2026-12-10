@@ -44,9 +44,32 @@ Send a test book on `/contribuir`. You should see "Envio recebido!", the row in 
 cp .dev.vars.example .dev.vars          # test Turnstile secret (always passes)
 npm run build
 npx wrangler d1 execute biblioteca-arkanis --local --file=migrations/0001_forms.sql
+npx wrangler d1 execute biblioteca-arkanis --local --file=migrations/0002_board.sql
 npx wrangler dev                        # http://localhost:8787, local D1 and R2
+```
+
+## Admin board (`/painel/admin`)
+
+1. **Database.** Apply the board migration once (only adds columns and a table):
+
+   ```sh
+   npx wrangler d1 execute biblioteca-arkanis --remote --file=migrations/0002_board.sql
+   ```
+
+2. **Cloudflare Access.** Zero Trust → (first time: choose the Free plan) → Access controls → Applications → Add → Self-hosted:
+   - name `Biblioteca Arkanis admin`; session duration as you like (24 h is fine);
+   - public hostnames: `bibliotecaarkanis.com.br` with path `painel/admin`, and `bibliotecaarkanis.com.br` with path `api/admin`;
+   - policy `Admin`, action Allow, include **Emails**: the admin's email;
+   - login method: One-time PIN (a code sent to that email).
+3. **Tell the Worker.** From the application's overview copy the **Application Audience (AUD) Tag**, and from Settings the **team domain** (`https://<team>.cloudflareaccess.com`). Put them in `wrangler.jsonc` → `vars` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`), commit and push. Until then the admin API answers 403 to everyone.
+
+Locally, `ACCESS_DEV_EMAIL` in `.dev.vars` lets `localhost` in (only localhost):
+
+```sh
+npx wrangler d1 execute biblioteca-arkanis --local --file=migrations/0002_board.sql
+npx wrangler dev                        # http://localhost:8787/painel/admin
 ```
 
 ## Reviewing submissions
 
-Until there is an admin page, use the D1 console and the R2 bucket in the dashboard. Statuses: `new` → `reviewing` → `accepted` / `published` / `rejected`. When an item is closed, clear its contact (`UPDATE submissions SET contato = NULL WHERE id = '…';`), as promised on the forms.
+On `/painel/admin`: drag cards between the columns or open one to see its screenshots and change it. Rejecting needs a reason (shown on the public board). When an item is closed, answer the person if they left a contact, then use "Apagar contato", as promised on the forms; the admin flags closed cards that still hold one.

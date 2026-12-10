@@ -24,7 +24,7 @@
 
 - [x] Live presence: people online in the footer, "lendo agora" on each book (Durable Object + WebSocket)
 
-- [ ] Admin page for submissions behind Cloudflare Access
+- [x] Board of submissions and reports (`/painel`) and its admin behind Cloudflare Access (`/painel/admin`)
 - [x] Seasonal Santa hats on the ghosts switched on by date (December)
 - [ ] EPUB download generated from the same Markdown
 - [ ] A collections page (the "Coleções" menu link was removed for now)

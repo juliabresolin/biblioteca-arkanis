@@ -34,6 +34,13 @@
     "bindings": [{ "name": "PRESENCE", "class_name": "Presence" }],
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Presence"] }],
+  // Cloudflare Access in front of /painel/admin and /api/admin (server/access.ts). Fill in
+  // after creating the Access application (docs/forms-setup.md, "Admin board"); while empty,
+  // the admin API refuses everyone.
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+  },
   "observability": {
     "enabled": true,
   },

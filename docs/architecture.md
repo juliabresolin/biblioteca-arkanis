@@ -46,15 +46,24 @@ Wrap every read/write in `try/catch`: storage can be unavailable.
 
 ## Forms
 
-`/contribuir` and `/reportar` post `multipart/form-data` to `/api/contribuir` and `/api/reportar`, handled by the Cloudflare Worker (`worker/index.ts`; the site itself is served from `dist/` as static assets and only `/api/*` runs the Worker). Form rules are in `server/specs.ts`, the shared handling in `server/forms.ts`, bindings in `wrangler.jsonc`. Field names: `titulo`, `autor`, `colecao`, `onde`, `texto`, `prints` (files), `nome`, `contato`; and `tipo`, `livro`, `livro_slug`, `descricao`, `prints`, `contato`.
+`/contribuir` and `/reportar` post `multipart/form-data` to `/api/contribuir` and `/api/reportar`, handled by the Cloudflare Worker (`worker/index.ts`; the site itself is served from `dist/` as static assets and only `/api/*` runs the Worker). Form rules are in `server/specs.ts`, the shared handling in `server/forms.ts`, bindings in `wrangler.jsonc`. Field names: `titulo`, `autor`, `colecao`, `onde`, `prints` (files, required: 1 to 10 of 8 MB; the text is transcribed from them on review), `nome`, `contato`; and `tipo`, `livro`, `livro_slug`, `descricao`, `prints` (optional, up to 5 of 10 MB), `contato`. Older submissions may also have a `texto`.
 
 - **Turnstile** (managed, shown only when needed) against spam: the widget is in `FormArea.astro`, the token is verified server-side.
 - **D1** (`DB`): tables `submissions` and `reports` (`migrations/0001_forms.sql`) with a status: `new`, `reviewing`, `accepted`, `published`, `rejected`.
-- **R2** (`PRINTS`, private): screenshots (PNG/JPG checked by their first bytes, up to 5 × 10 MB).
+- **R2** (`PRINTS`, private): screenshots (PNG/JPG checked by their first bytes; limits per form in `server/specs.ts`, mirrored by the `FileDrop` props).
 - a **Discord webhook** to a private channel for new items (never with the contact).
-- later, an admin page protected by **Cloudflare Access** to review submissions.
+- the **board** at `/painel` and its admin at `/painel/admin` (below).
 
-The UI (`src/scripts/forms.ts`) validates first; it shows the success panel for a 201, a Turnstile message for a 403 and the generic failure otherwise. Contact details are optional, used only to reply, never shown, and deleted when the item is closed. Secrets go in Cloudflare environment variables (`.dev.vars` locally, never committed). **Setup and local testing: [forms-setup.md](forms-setup.md).**
+The UI (`src/scripts/forms.ts`) validates first; it shows the success panel for a 201, a Turnstile message for a 403 and the generic failure otherwise. Contact details are optional, used only to reply, never shown, and deleted when the item is closed (the admin has an "Apagar contato" button and flags closed cards that still hold one). Secrets go in Cloudflare environment variables (`.dev.vars` locally, never committed). **Setup and local testing: [forms-setup.md](forms-setup.md).**
+
+## Board (`/painel`) and admin (`/painel/admin`)
+
+Every book sent and problem reported, in four columns: **Na fila** (`new`), **Em andamento** (`reviewing`, also `accepted`), **Concluído** (`published`), **Recusado** (`rejected`). Columns and problem types live in `src/data/board.ts`; the API in `server/board.ts`; extra columns and the `status_history` table in `migrations/0002_board.sql`.
+
+- **Public** (`src/pages/painel.astro`, `src/scripts/board.ts`): `GET /api/painel` returns the visible cards without contact or screenshots (only how many). Filters: Todos, Livros novos, Problemas. A concluded card links to `book_url` ("Ler o livro" / "Ver a correção"); a rejected one shows its reason.
+- **Admin** (`src/pages/painel/admin.astro`, `src/scripts/board-admin.ts`): cards are dragged between columns with SortableJS (`POST /api/admin/order` saves the column's order and status) or opened in a `<dialog>` drawer: status, "Ocultar do painel público", reject reason (required to reject; dragging to Recusado opens the drawer to ask for it), screenshots (`GET /api/admin/prints/<kind>/<id>/<n>`, straight from R2), every field, "Apagar contato", the book link, "Copiar Markdown" (a new book file with the frontmatter filled in, see `content.md`) and the status history. Saved with `PATCH /api/admin/items/<kind>/<id>`.
+- **Who gets in:** Cloudflare Access protects `/painel/admin` and `/api/admin` (login by a code sent to an allowed email). The Worker also checks the Access token on every `/api/admin/*` call (`server/access.ts`, settings `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` in `wrangler.jsonc`), so the API stays closed on the `*.workers.dev` address or if Access is misconfigured. Changes must also come from the site's own pages (Origin check). The page itself holds no data and is `noindex`, out of the sitemap.
+- Book links must point inside the site (`/livros/...`), so a card can't send people elsewhere.
 
 ## Live presence
 

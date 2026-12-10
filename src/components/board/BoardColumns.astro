@@ -1,0 +1,30 @@
+---
+/*
+  The four columns of the /painel board, empty: src/scripts/board.ts (public) or
+  board-admin.ts (admin) fills each [data-cards] list from the API.
+*/
+import { BOARD_COLUMNS } from '@/data/board';
+---
+
+<div class="board" data-board hidden>
+  {BOARD_COLUMNS.map((column) => (
+    <section
+      class="board-column"
+      data-column={column.key}
+      aria-labelledby={`coluna-${column.key}`}
+      style={`--column-color: ${column.color}`}
+    >
+      <h2 id={`coluna-${column.key}`}>
+        <span class="column-light" aria-hidden="true"></span>
+        {column.label}
+        <span class="column-count" data-count>
+          0
+        </span>
+      </h2>
+      <ul class="cards" role="list" data-cards data-column-key={column.key}></ul>
+      <p class="cards-empty" data-empty>
+        Nada por aqui.
+      </p>
+    </section>
+  ))}
+</div>

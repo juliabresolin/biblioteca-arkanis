@@ -7,7 +7,7 @@ What each page does, in the order people meet them. The design prototype has des
 ### Header
 
 - Left: the [Brand](design-system.md#brand-srccomponentsbrandastro) signature, linking to `/`.
-- Nav: **Estante** (`/#estante`), **Sobre o projeto** (`/sobre`), **Como contribuir** (`/contribuir`). The current page gets `aria-current="page"` and a 3px `--color-arkanya-magenta` underline.
+- Nav: **Estante** (`/#estante`), **Sobre o projeto** (`/sobre`), **Como contribuir** (`/contribuir`), **Painel** (`/painel`). The current page gets `aria-current="page"` and a 3px `--color-arkanya-magenta` underline.
 - Right: **Apoie Arkanis!** brand button linking to `https://apoie.arkanis.com.br/`.
 - Below 600px: a square menu button (pixel hamburger / close icon, `aria-expanded`) opens a drawer under the header with the same links and a full-width "Apoie Arkanis!". On tablet the "Apoie Arkanis!" button stays visible next to the menu button.
 
@@ -53,9 +53,9 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
 
 ## Como contribuir (`/contribuir`)
 
-- Intro box: "Como contribuir", a short text, and three steps (1 Você envia, 2 Revisão, 3 Na estante).
+- Intro box: "Como contribuir", a short text, and three steps (1 Você envia: the prints, 2 Revisão: transcribed from the prints and checked, 3 Na estante).
 - Form "Enviar um livro":
-  - Título do livro (required), Autor (optional), Coleção (chips + "Não sei", optional), Onde ele aparece (required: episode, live or post, with timestamp), Texto do livro (textarea) and/or Prints das páginas (PNG/JPG, up to 5 files of 10 MB). Text **or** prints is required.
+  - Título do livro (required), Autor (optional), Coleção (chips + "Não sei", optional), Onde ele aparece (required: episode, live or post, with timestamp), Prints das páginas (required, PNG/JPG, up to 10 files of 8 MB: all the pages, in order, edges not cut; the text is transcribed from them on review).
   - "CRÉDITOS E CONTATO": Nome para os créditos (optional, shown as "Enviado por"), Contato (optional: Discord, e-mail or @).
   - Privacy note: the contact is only used to reply about this submission, never shown and deleted when the submission is closed.
   - Submit "Enviar livro" (primary button) with "Protegido contra spam pelo Cloudflare".
@@ -68,6 +68,19 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
 - Form: Tipo de problema (required chips: Erro de digitação, Texto errado ou incompleto, Livro repetido, Link quebrado, Problema no site, Outro), Em qual livro ou página? (required; prefilled from `?livro=` with a note "Você veio de <livro>"), O que está errado? (required), Print (optional), Contato (optional) + privacy note. Submit "Enviar relato".
 - Sidebar: "O que acontece depois" (with "Ver o changelog ›") and "Quer enviar um livro novo?" (link to `/contribuir`).
 - Same states as the contribute form; the success title is "Valeu por avisar!".
+
+## Painel (`/painel`)
+
+- Breadcrumb, "Painel da biblioteca" and a lead; filter chips Todos / Livros novos / Problemas with counts.
+- Note: the screenshots stay with the team; the board only says how many were attached.
+- Four columns (Na fila, Em andamento, Concluído, Recusado) with a colored light and a count. Each card: tag ("Livro novo" or the problem type in its color), date, title, collection (or "Problema reportado"), "N prints anexados", "Enviado por" when there is a name; rejected cards show "Motivo da recusa"; concluded ones link "Ler o livro ›" / "Ver a correção ›".
+- New submissions show up right away. Success panels of both forms link here.
+
+## Painel admin (`/painel/admin`)
+
+- Behind Cloudflare Access; `noindex`. Same columns with an ADMIN badge, "Ver painel público" and "Sair".
+- Cards drag between columns (touch: press and hold). Dragging to Recusado without a reason opens the drawer to ask for it.
+- Drawer: tag, title, sent date; Status (four buttons) and "Ocultar do painel público"; Motivo da recusa (only for Recusado, required); Prints (big view with arrows, thumbnails, opens full size); Dados do envio with the contact marked PRIVADO and "Apagar contato" (two clicks); link of the published book or fix; "Copiar Markdown" (new books) and "Salvar alterações"; Histórico.
 
 ## Sobre o projeto (`/sobre`)
 

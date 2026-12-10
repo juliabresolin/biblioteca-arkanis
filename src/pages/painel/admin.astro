@@ -1,0 +1,176 @@
+---
+/*
+  Admin board (/painel/admin): the same columns as /painel, with every field, the
+  screenshots, drag and drop between columns and a drawer to change a card.
+  Behind Cloudflare Access (the API checks the Access token, see server/access.ts);
+  this page itself holds no data. Script: src/scripts/board-admin.ts.
+*/
+import PageLayout from '@/layouts/PageLayout.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import BoardColumns from '@/components/board/BoardColumns.astro';
+import { BOARD_COLUMNS } from '@/data/board';
+import '@/styles/board.css';
+---
+
+<PageLayout title="Painel (admin)" noindex>
+  <div class="board-page" data-admin-page>
+    <Breadcrumb items={[{ label: 'Painel', href: '/painel' }, { label: 'Admin' }]} />
+
+    <div class="board-head">
+      <div class="board-intro">
+        <h1>
+          Painel <span class="admin-badge">ADMIN</span>
+        </h1>
+        <p>
+          Arraste os cards entre as colunas ou abra um card para ver os prints e mudar o status.
+        </p>
+      </div>
+      <div class="drawer-actions">
+        <a class="board-button" href="/painel" style="display: inline-grid; place-items: center">
+          Ver painel público
+        </a>
+        <a
+          class="board-button"
+          href="/cdn-cgi/access/logout"
+          style="display: inline-grid; place-items: center"
+        >
+          Sair
+        </a>
+      </div>
+    </div>
+
+    <p class="board-status" data-board-status role="status">
+      Carregando o painel…
+    </p>
+
+    <BoardColumns />
+  </div>
+
+  <dialog class="drawer" data-drawer aria-labelledby="drawer-title">
+    <div class="drawer-body">
+      <div class="drawer-head">
+        <div>
+          <span class="card-tag" data-d-tag></span>
+          <h2 id="drawer-title" data-d-title></h2>
+          <p class="drawer-hint" data-d-sent></p>
+        </div>
+        <button type="button" class="icon-button" data-d-close aria-label="Fechar detalhes">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 7 7"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label" id="drawer-status">
+          Status
+        </span>
+        <div class="board-filters" role="group" aria-labelledby="drawer-status">
+          {BOARD_COLUMNS.map((column) => (
+            <button type="button" class="board-seg" data-d-column={column.key} aria-pressed="false">
+              {column.label}
+            </button>
+          ))}
+        </div>
+        <label class="drawer-check">
+          <input type="checkbox" data-d-hidden />
+          Ocultar do painel público
+        </label>
+      </div>
+
+      <label class="drawer-section" data-d-reason-wrap hidden>
+        <span class="drawer-label" style="color: var(--color-arkanis-red-text)">
+          Motivo da recusa
+        </span>
+        <textarea
+          class="drawer-field"
+          rows="3"
+          maxlength="500"
+          data-d-reason
+          placeholder="Ex.: Esse livro já está na estante com outro nome."
+        ></textarea>
+        <span class="drawer-hint">
+          Obrigatório para recusar. Aparece no card do painel público.
+        </span>
+      </label>
+
+      <div class="drawer-section" data-d-prints>
+        <div class="board-head" style="align-items: baseline">
+          <span class="drawer-label">Prints</span>
+          <span class="drawer-hint">Só você vê</span>
+        </div>
+        <div class="viewer">
+          <a data-d-full target="_blank" rel="noopener">
+            <img data-d-image alt="" />
+          </a>
+          <button type="button" class="icon-button prev" data-d-prev aria-label="Print anterior">
+            ‹
+          </button>
+          <button type="button" class="icon-button next" data-d-next aria-label="Próximo print">
+            ›
+          </button>
+        </div>
+        <p class="viewer-count" data-d-count></p>
+        <ul class="thumbs" role="list" data-d-thumbs></ul>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Dados do envio</span>
+        <dl class="details" data-d-details></dl>
+        <div class="drawer-section" data-d-contact-actions>
+          <span class="drawer-hint">
+            Os formulários prometem apagar o contato quando o envio for fechado: responda a pessoa e
+            depois apague.
+          </span>
+          <div>
+            <button type="button" class="board-button" data-d-clear-contact>
+              Apagar contato
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <label class="drawer-section">
+        <span class="drawer-label" data-d-link-label>
+          Link do livro publicado
+        </span>
+        <input class="drawer-field" type="text" maxlength="300" data-d-link />
+        <span class="drawer-hint" data-d-link-hint>
+          Vira o botão “Ler o livro” quando o card estiver em Concluído. Use um endereço do site,
+          como /livros/nome-do-livro.
+        </span>
+      </label>
+
+      <div class="drawer-actions">
+        <button type="button" class="board-button" data-d-markdown>
+          Copiar Markdown
+        </button>
+        <button type="button" class="board-button primary" data-d-save>
+          Salvar alterações
+        </button>
+      </div>
+      <p class="drawer-message" data-d-message role="status"></p>
+
+      <div
+        class="drawer-section"
+        style="padding-top: 18px; border-top: 2px dashed var(--color-bevel-light)"
+      >
+        <span class="drawer-label">Histórico</span>
+        <ol class="history" data-d-history></ol>
+      </div>
+    </div>
+  </dialog>
+</PageLayout>
+
+<script>
+  import '@/scripts/board-admin';
+</script>

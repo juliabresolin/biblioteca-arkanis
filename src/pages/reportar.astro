@@ -12,17 +12,11 @@ import FileDrop from '@/components/forms/FileDrop.astro';
 import InfoBox from '@/components/forms/InfoBox.astro';
 import BookIcon from '@/components/icons/BookIcon.astro';
 import { collectionByKey } from '@/data/collections';
+import { REPORT_TYPES } from '@/data/board';
 import { getAvailableBooks } from '@/lib/books';
 import '@/styles/forms.css';
 
-const problemTypes = [
-  { value: 'digitacao', label: 'Erro de digitação', color: '#F2D04B' },
-  { value: 'texto', label: 'Texto errado ou incompleto', color: '#E37A3B' },
-  { value: 'repetido', label: 'Livro repetido', color: '#4FA3E0' },
-  { value: 'link', label: 'Link quebrado', color: '#B04BE0' },
-  { value: 'site', label: 'Problema no site', color: '#E8263C' },
-  { value: 'outro', label: 'Outro', color: '#B7BCC8' },
-];
+const problemTypes = [...REPORT_TYPES];
 
 // slug → title and collection, to prefill the form from ?livro=<slug>.
 const books = await getAvailableBooks();
@@ -112,7 +106,8 @@ const bookNames = Object.fromEntries(
 
           <Fragment slot="success">
             O relato sobre “<span data-echo="livro" data-echo-fallback="o problema"></span>” chegou
-            à caixa de entrada da biblioteca. As correções entram no changelog assim que são feitas.
+            à caixa de entrada da biblioteca. Você pode acompanhar o andamento no
+            <a href="/painel">painel</a>, e as correções entram no changelog assim que são feitas.
           </Fragment>
         </FormArea>
       </div>

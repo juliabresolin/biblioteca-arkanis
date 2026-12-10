@@ -3,3 +3,6 @@
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 # Optional: a Discord webhook of a private channel.
 DISCORD_WEBHOOK_URL=
+# Lets localhost into /painel/admin as this email (the admin API skips Cloudflare Access
+# only on localhost; see server/access.ts).
+ACCESS_DEV_EMAIL=
