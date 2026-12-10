@@ -583,10 +583,16 @@
   display: none !important;
 }
 
-/* Public board: the way into the admin, at the end of the page. */
+/* Public board: the way into the admin, above the filters. */
+.board-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
 .board-team {
   display: flex;
-  justify-content: flex-end;
 }
 
 .board-team a {
@@ -596,4 +602,10 @@
   min-height: 44px;
   font-family: var(--font-pixel);
   font-size: 15px;
+}
+
+@media (max-width: 767px) {
+  .board-side {
+    align-items: flex-start;
+  }
 }
