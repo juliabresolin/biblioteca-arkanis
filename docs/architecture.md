@@ -61,8 +61,14 @@ Fonts are self-hosted through Fontsource, imported in `BaseLayout.astro` (only t
 
 ## SEO and sharing
 
-- Canonical URL, Open Graph and Twitter tags in `BaseLayout.astro`; sitemap via `@astrojs/sitemap`; `robots.txt` points to it.
-- Planned: a share image per book (1200×630: title in pixel type, the book in the collection color, the Arkanis logo), generated at build time.
+- `BaseLayout.astro` prints the title, description, canonical URL (without `.html`; `/` for the home), Open Graph and Twitter tags. Pages pass `image`, `imageAlt`, `type` (`article` for books), `noindex` (the 404) and `jsonLd` through `PageLayout`.
+- Share images (1200×630) are drawn at build time by `src/lib/og.ts` with Satori and resvg, using the site fonts and the logo:
+  - `/og/livros/<slug>.png`: collection (color bar and label), title, subtitle, author;
+  - `/og/site.jpg`: the default for the home and inner pages, over the hero image (JPEG to stay small for WhatsApp).
+- Structured data (JSON-LD): `WebSite` with a `SearchAction` (`/?q=`) on the home; `Book` and `BreadcrumbList` on each book.
+- Sitemap via `@astrojs/sitemap` (the 404 is left out); `robots.txt` points to it.
+- Production lives on `bibliotecaarkanis.com.br` (Custom Domains on the Worker); `www` serves the same site and the canonical URL points to the bare domain.
+- To check a link preview after a change: [opengraph.xyz](https://www.opengraph.xyz/), or the Facebook Sharing Debugger to refresh a cached preview.
 
 ## Analytics
 

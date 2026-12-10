@@ -6,6 +6,7 @@
   clear at small sizes. The logo shrinks below 600px; `size="compact"` forces it.
 */
 import ArkanisLogo from '@/assets/logo-arkanis.svg';
+import { pixelWord } from '@/lib/pixel-word';
 
 interface Props {
   size?: 'responsive' | 'compact';
@@ -13,35 +14,7 @@ interface Props {
 
 const { size = 'responsive' } = Astro.props;
 
-// 7 rows per glyph; "1" is a filled pixel.
-const GLYPHS: Record<string, string[]> = {
-  A: ['0110', '1001', '1001', '1111', '1001', '1001', '1001'],
-  B: ['1110', '1001', '1001', '1110', '1001', '1001', '1110'],
-  C: ['0111', '1000', '1000', '1000', '1000', '1000', '0111'],
-  E: ['1111', '1000', '1000', '1110', '1000', '1000', '1111'],
-  I: ['111', '010', '010', '010', '010', '010', '111'],
-  L: ['1000', '1000', '1000', '1000', '1000', '1000', '1111'],
-  O: ['0110', '1001', '1001', '1001', '1001', '1001', '0110'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-};
-
-const WORD = 'BIBLIOTECA';
-const LETTER_GAP = 1;
-
-let cursor = 0;
-const letters: string[] = [];
-for (const letter of WORD) {
-  const rows = GLYPHS[letter];
-  let path = '';
-  rows.forEach((row, y) => {
-    [...row].forEach((cell, x) => {
-      if (cell === '1') path += `M${cursor + x} ${y}h1v1h-1z`;
-    });
-  });
-  letters.push(path);
-  cursor += rows[0].length + LETTER_GAP;
-}
-const wordWidth = cursor - LETTER_GAP;
+const { letters, width: wordWidth } = pixelWord('BIBLIOTECA');
 ---
 
 <a href="/" class:list={['brand', size]} aria-label="Biblioteca Arkanis, página inicial">

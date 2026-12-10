@@ -4,9 +4,27 @@ import Hero from '@/components/home/Hero.astro';
 import ContinueReading from '@/components/home/ContinueReading.astro';
 import Shelf from '@/components/home/Shelf.astro';
 import ContributeBlock from '@/components/home/ContributeBlock.astro';
+
+const site = new URL('/', Astro.site).href;
+
+// Lets search engines show the shelf search (?q=) under the result.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Biblioteca Arkanis',
+  url: site,
+  inLanguage: 'pt-BR',
+  description:
+    'Cartas, diários, contos e registros de Arkanis, reunidos para que nenhuma história seja esquecida.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${site}?q={search_term_string}` },
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 
-<PageLayout>
+<PageLayout jsonLd={jsonLd}>
   <Hero />
   <ContinueReading />
   <Shelf />

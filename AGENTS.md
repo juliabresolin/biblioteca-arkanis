@@ -13,7 +13,7 @@ This is the `v2` branch: a rebuild from scratch with Astro. The `v1` branch is t
 - [Astro](https://astro.build) 7, static output, TypeScript in strict mode.
 - Plain CSS with design tokens as custom properties (`src/styles/tokens.css`). No Tailwind, no CSS-in-JS.
 - Self-hosted fonts with Fontsource: Pixelify Sans, Crimson Pro, Atkinson Hyperlegible.
-- `@astrojs/sitemap` for the sitemap.
+- `@astrojs/sitemap` for the sitemap; share images drawn at build time with Satori + resvg (`src/lib/og.ts`, served under `/og/`).
 - Hosting: Cloudflare Workers with static assets (production branch `v2`): `dist/` is served as assets and `worker/index.ts` handles `/api/*` (the forms: D1, R2, Turnstile, Discord). Config in `wrangler.jsonc`. Search: a JSON index of the book text built with the site (`/search-index.json`), searched in the browser. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Commands
@@ -41,7 +41,7 @@ src/
   components/      reusable .astro components
   layouts/         BaseLayout.astro (fonts, global CSS, <head>, skip link)
                    PageLayout.astro (header + main + footer; use it for every page)
-  pages/           routes
+  pages/           routes (`og/` holds the share image endpoints)
   styles/
     tokens.css     design tokens (generated from the design system)
     global.css     reset, base typography, focus ring, reduced motion

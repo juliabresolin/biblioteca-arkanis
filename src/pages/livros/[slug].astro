@@ -38,9 +38,50 @@ const description =
   plainText.length > 155 ? `${plainText.slice(0, plainText.lastIndexOf(' ', 152))}…` : plainText;
 const byline = author ? `Por: ${author}` : 'Por: autor desconhecido';
 const collectionUrl = `/?colecao=${collection}#estante`;
+const fullTitle = subtitle ? `${title}: ${subtitle}` : title;
+
+const site = new URL('/', Astro.site).href;
+const pageUrl = new URL(bookUrl(book), Astro.site).href;
+const image = `/og/livros/${book.id}.png`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Book',
+    name: title,
+    ...(subtitle && { alternativeHeadline: subtitle }),
+    ...(author && { author: { '@type': 'Person', name: author } }),
+    genre: info.label,
+    inLanguage: 'pt-BR',
+    url: pageUrl,
+    image: new URL(image, Astro.site).href,
+    description,
+    isPartOf: { '@type': 'WebSite', name: 'Biblioteca Arkanis', url: site },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Biblioteca', item: site },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: info.label,
+        item: new URL(`/?colecao=${collection}`, Astro.site).href,
+      },
+      { '@type': 'ListItem', position: 3, name: fullTitle },
+    ],
+  },
+];
 ---
 
-<PageLayout title={subtitle ? `${title}: ${subtitle}` : title} description={description}>
+<PageLayout
+  title={fullTitle}
+  description={description}
+  type="article"
+  image={image}
+  imageAlt={`${fullTitle}, ${author ? `por ${author}` : 'autor desconhecido'} (${info.label})`}
+  jsonLd={jsonLd}
+>
   <div class="reader" data-reader data-slug={book.id}>
     <div class="book-column">
       <nav class="crumbs" aria-label="Caminho" data-reveal>

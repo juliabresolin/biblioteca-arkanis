@@ -16,9 +16,9 @@
 5. [x] Search in the shelf (title, author and text, with excerpts)
 6. [x] Inner pages: Sobre, Changelog, 404
 7. [x] Forms: `/contribuir`, `/reportar` UI and backend (Worker + D1 + R2 + Turnstile + Discord webhook); setup in `forms-setup.md`
-8. [ ] Share image per book (1200×630) generated at build time
+8. [x] SEO and sharing: share images per book and for the site (1200×630, built with Satori), full meta tags, JSON-LD
 9. [ ] Cloudflare Worker project (created; bindings in `wrangler.jsonc`), preview deploys, Web Analytics
-10. [ ] Launch: move the domain, make `v2` the default branch, pause Vercel
+10. [ ] Launch: move the domain (done: DNS on Cloudflare, domain on the Worker), make `v2` the default branch, pause Vercel
 
 ## Later
 

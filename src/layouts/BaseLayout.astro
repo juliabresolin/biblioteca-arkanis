@@ -11,19 +11,47 @@ import '@fontsource/atkinson-hyperlegible/700.css';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 
-interface Props {
+export interface Props {
   /** Page title. The site name is appended automatically. */
   title?: string;
   description?: string;
+  /** Share image path (1200×630, PNG or JPEG). Defaults to the site image. */
+  image?: string;
+  /** Text alternative of the share image. */
+  imageAlt?: string;
+  /** Open Graph type: "article" for books, "website" for the rest. */
+  type?: 'website' | 'article';
+  /** Keeps the page out of search results (404). */
+  noindex?: boolean;
+  /** Structured data (schema.org), printed as JSON-LD. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const SITE_NAME = 'Biblioteca Arkanis';
 const DEFAULT_DESCRIPTION =
   'Cartas, diários, contos e registros de Arkanis, reunidos para que nenhuma história seja esquecida.';
+const DEFAULT_IMAGE = '/og/site.jpg';
+const DEFAULT_IMAGE_ALT = 'Biblioteca Arkanis: acervo fanmade dos livros da série Arkanis.';
 
-const { title, description = DEFAULT_DESCRIPTION } = Astro.props;
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  image = DEFAULT_IMAGE,
+  imageAlt = image === DEFAULT_IMAGE ? DEFAULT_IMAGE_ALT : (title ?? SITE_NAME),
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 const fullTitle = title ? `${title} — ${SITE_NAME}` : SITE_NAME;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Pages are built as .html files but served without the extension (and "/" for the home).
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
+const canonical = new URL(path, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+const imageType = image.endsWith('.png') ? 'image/png' : 'image/jpeg';
+
+// "<" is escaped so the JSON can't close the script tag.
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 ---
 
 <!doctype html>
@@ -38,7 +66,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -47,13 +75,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#15111D" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content={imageType} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
 
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
