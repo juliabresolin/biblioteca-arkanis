@@ -31,4 +31,7 @@
   "observability": {
     "enabled": true,
   },
+  "vars": {
+     "TURNSTILE_SECRET_KEY": "0x4AAAAAAGoMzKr8N3ZEnaXgO6O4f1lzHGg"
+   }
 }
