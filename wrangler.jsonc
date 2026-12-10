@@ -34,12 +34,12 @@
     "bindings": [{ "name": "PRESENCE", "class_name": "Presence" }],
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Presence"] }],
-  // Cloudflare Access in front of /painel/admin and /api/admin (server/access.ts). Fill in
-  // after creating the Access application (docs/forms-setup.md, "Admin board"); while empty,
-  // the admin API refuses everyone.
+  // Cloudflare Access in front of /painel/admin and /api/admin (server/access.ts): the team
+  // domain and the application's AUD tag (both public, not secrets). See docs/forms-setup.md,
+  // "Admin board". While empty, the admin API refuses everyone.
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": "https://misty-fire-a4d5.cloudflareaccess.com",
+    "ACCESS_AUD": "53c9bfeb8c3008dec50ee5b5eb74113d327618d45fa9bcc8f49084b2ea8303dc",
   },
   "observability": {
     "enabled": true,
