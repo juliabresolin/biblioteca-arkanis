@@ -1,4 +1,6 @@
 /* Bindings and secrets of the Worker (wrangler.jsonc and docs/forms-setup.md). */
+import type { Presence } from './presence';
+
 export interface Env {
   /** The static site (dist/), served by Workers static assets. */
   ASSETS: Fetcher;
@@ -6,6 +8,8 @@ export interface Env {
   DB: D1Database;
   /** Private R2 bucket for uploaded screenshots. */
   PRINTS: R2Bucket;
+  /** Live presence counter (server/presence.ts). */
+  PRESENCE: DurableObjectNamespace<Presence>;
   /** Turnstile secret key (secret). */
   TURNSTILE_SECRET_KEY: string;
   /**

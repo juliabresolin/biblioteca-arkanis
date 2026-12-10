@@ -327,6 +327,10 @@ const jsonLd = [
             </>
           )}
         </dl>
+        <p class="reading-now" data-presence="book" hidden>
+          <span class="reading-dot" aria-hidden="true"></span>
+          <span data-presence-text></span>
+        </p>
       </section>
 
       {more.length > 0 && (
@@ -712,6 +716,52 @@ const jsonLd = [
 
   .collection-link {
     text-decoration: none;
+  }
+
+  /* "Você e mais 2 pessoas lendo agora", filled by src/scripts/presence.ts. */
+  .reading-now {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 2px dashed var(--color-bevel-light);
+    color: var(--color-text-secondary);
+    font-family: var(--font-pixel);
+    font-size: 15px;
+  }
+
+  /* Numbers in the readable font (the pixel 1 and 7 are easy to mix up). */
+  .reading-now :global(.presence-num) {
+    font-family: var(--font-readable);
+    font-weight: 700;
+  }
+
+  .reading-now[hidden] {
+    display: none;
+  }
+
+  .reading-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--color-xp);
+    box-shadow:
+      0 0 0 2px var(--color-xp-shadow),
+      0 0 8px var(--color-xp);
+    animation: reading-pulse 2s steps(2) infinite;
+  }
+
+  @keyframes reading-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reading-dot {
+      animation: none;
+    }
   }
 
   .collection-link:hover {

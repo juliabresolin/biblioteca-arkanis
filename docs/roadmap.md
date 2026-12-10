@@ -22,6 +22,8 @@
 
 ## Later
 
+- [x] Live presence: people online in the footer, "lendo agora" on each book (Durable Object + WebSocket)
+
 - [ ] Admin page for submissions behind Cloudflare Access
 - [x] Seasonal Santa hats on the ghosts switched on by date (December)
 - [ ] EPUB download generated from the same Markdown

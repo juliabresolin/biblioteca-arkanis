@@ -14,7 +14,7 @@ This is the `v2` branch: a rebuild from scratch with Astro. The `v1` branch is t
 - Plain CSS with design tokens as custom properties (`src/styles/tokens.css`). No Tailwind, no CSS-in-JS.
 - Self-hosted fonts with Fontsource: Pixelify Sans, Crimson Pro, Atkinson Hyperlegible.
 - `@astrojs/sitemap` for the sitemap; share images drawn at build time with Satori + resvg (`src/lib/og.ts`, served under `/og/`).
-- Hosting: Cloudflare Workers with static assets (production branch `v2`): `dist/` is served as assets and `worker/index.ts` handles `/api/*` (the forms: D1, R2, Turnstile, Discord). Config in `wrangler.jsonc`. Search: a JSON index of the book text built with the site (`/search-index.json`), searched in the browser. See [`docs/architecture.md`](docs/architecture.md).
+- Hosting: Cloudflare Workers with static assets (production branch `v2`): `dist/` is served as assets and `worker/index.ts` handles `/api/*` (the forms: D1, R2, Turnstile, Discord; the live presence counter: a Durable Object over WebSockets). Config in `wrangler.jsonc`. Search: a JSON index of the book text built with the site (`/search-index.json`), searched in the browser. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Commands
 

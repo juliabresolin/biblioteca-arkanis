@@ -1,7 +1,9 @@
 ---
 /*
-  Site footer: links, the author's signature and the fan-project notice.
-  Desktop: links on the left, signature on the right, notice below a dashed line.
+  Site footer: links, the live "people online" line, the author's signature and the
+  fan-project notice. Desktop: links on the left, online line and signature on the right,
+  notice below a dashed line. The online line stays hidden until src/scripts/presence.ts
+  gets a count.
   Below 600px everything stacks.
 */
 const links = [
@@ -26,10 +28,16 @@ const links = [
       </ul>
     </nav>
 
-    <p class="signature" data-reveal style="--reveal-delay: 100ms">
-      Criado, desenhado e construído com muito amor por{' '}
-      <a href="https://juliabresolin.com">xulia</a>
-    </p>
+    <div class="side" data-reveal style="--reveal-delay: 100ms">
+      <p class="online" data-presence="online" hidden>
+        <span class="online-dot" aria-hidden="true"></span>
+        <span data-presence-text></span>
+      </p>
+      <p class="signature">
+        Criado, desenhado e construído com muito amor por{' '}
+        <a href="https://juliabresolin.com">xulia</a>
+      </p>
+    </div>
 
     <p class="notice" data-reveal style="--reveal-delay: 200ms">
       A Biblioteca Arkanis é um projeto de fã, não oficial e sem vínculo com a produção da série.
@@ -77,8 +85,57 @@ const links = [
     color: #ffe680;
   }
 
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
   .signature {
     margin: 0;
+  }
+
+  .online {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+
+  /* Numbers in the readable font (the pixel 1 and 7 are easy to mix up). */
+  .online :global(.presence-num) {
+    font-family: var(--font-readable);
+    font-weight: 700;
+  }
+
+  .online[hidden] {
+    display: none;
+  }
+
+  /* A small XP-green square that pulses like a server's "online" light. */
+  .online-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--color-xp);
+    box-shadow:
+      0 0 0 2px var(--color-xp-shadow),
+      0 0 8px var(--color-xp);
+    animation: online-pulse 2s steps(2) infinite;
+  }
+
+  @keyframes online-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .online-dot {
+      animation: none;
+    }
   }
 
   .notice {
@@ -97,6 +154,10 @@ const links = [
       align-items: flex-start;
       padding: var(--space-5) var(--space-4);
       gap: var(--space-4);
+    }
+
+    .side {
+      align-items: flex-start;
     }
 
     /* Bigger touch targets for the stacked links. */

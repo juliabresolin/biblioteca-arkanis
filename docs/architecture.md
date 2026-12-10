@@ -15,6 +15,7 @@ Static output (`astro build` → `dist/`). Pages are HTML first; client JavaScri
 
 - shelf filters, sorting and "Carregar mais" (`src/components/home/Shelf.astro`: every book is rendered as a link, and a small script filters, sorts and pages the list using `data-*` attributes; without JavaScript the full list shows and the controls are hidden);
 - reading settings and progress;
+- the live presence counter;
 - mobile menu and reading-settings sheet;
 - forms.
 
@@ -54,6 +55,15 @@ Wrap every read/write in `try/catch`: storage can be unavailable.
 - later, an admin page protected by **Cloudflare Access** to review submissions.
 
 The UI (`src/scripts/forms.ts`) validates first; it shows the success panel for a 201, a Turnstile message for a 403 and the generic failure otherwise. Contact details are optional, used only to reply, never shown, and deleted when the item is closed. Secrets go in Cloudflare environment variables (`.dev.vars` locally, never committed). **Setup and local testing: [forms-setup.md](forms-setup.md).**
+
+## Live presence
+
+The footer shows how many people have the site open ("12 pessoas na biblioteca agora") and each book shows "Você e mais 2 pessoas lendo agora" when someone else is on the same book.
+
+- `server/presence.ts`: one Durable Object (`Presence`, name `global`, SQLite-backed so the Free plan allows it) holds every visitor's WebSocket with the Hibernation API. Each socket is tagged `livro:<slug>` or `site`; on every arrival or departure all sockets get `{ online }` or `{ online, reading }`. Keep-alive `ping`s are answered by the runtime (`pong`) without waking the object.
+- `worker/index.ts` routes `/api/presence` there after checking it is a same-origin WebSocket upgrade. The binding and the migration that creates the class are in `wrangler.jsonc`; deploying applies them, nothing to set up in the dashboard.
+- `src/scripts/presence.ts` (loaded by `PageLayout`) keeps one socket while the page is visible: it pings every 45 s, disconnects after 60 s in a hidden tab or on `pagehide`, and reconnects with backoff (giving up after 5 failed attempts). Both lines stay hidden until a count arrives, so `astro dev` (no API) and failures look like before. Counts are open tabs, not unique people.
+- Local test: `npm run build && npx wrangler dev`, then open the site in two tabs.
 
 ## Fonts and assets
 
