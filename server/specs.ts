@@ -25,11 +25,12 @@ export const contribuir: FormSpec = {
     autor: { max: 200 },
     colecao: { max: 20, oneOf: COLLECTIONS },
     onde: { required: true, max: 200 },
-    texto: { max: 20000 },
     nome: { max: 200 },
     contato: { max: 200 },
   },
-  oneOf: ['texto', 'prints'],
+  // Only screenshots: the text is transcribed from them on review. (Older rows may have
+  // a `texto` column filled in.)
+  prints: { min: 1, max: 10, maxMb: 8 },
   discord: {
     title: 'Novo livro enviado',
     color: 0xb232cb,
@@ -39,7 +40,6 @@ export const contribuir: FormSpec = {
       ['colecao', 'Coleção'],
       ['onde', 'Onde aparece'],
       ['nome', 'Créditos'],
-      ['texto', 'Texto'],
     ],
   },
 };
@@ -57,6 +57,7 @@ export const reportar: FormSpec = {
     descricao: { required: true, max: 20000 },
     contato: { max: 200 },
   },
+  prints: { min: 0, max: 5, maxMb: 10 },
   discord: {
     title: 'Novo problema reportado',
     color: 0xe8263c,

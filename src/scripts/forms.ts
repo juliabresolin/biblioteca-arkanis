@@ -2,7 +2,8 @@
   Behaviour of the /contribuir and /reportar forms (markup in src/components/forms/):
   - validation on submit, then live: required fields, "one of" groups (text or prints),
     an error summary with links to the fields;
-  - screenshot list (max 5 PNG/JPG of 10 MB), with drag and drop and remove buttons;
+  - screenshot list (PNG/JPG; the limits come from FileDrop's data-max-files and
+    data-max-mb), with drag and drop and remove buttons;
   - sending state, then the success panel, or the failure alert keeping everything typed.
   The form posts multipart data to its action (the Cloudflare Worker, worker/index.ts).
 */
@@ -14,8 +15,6 @@ declare global {
   }
 }
 
-const MAX_FILES = 5;
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const FILE_TYPES = ['image/png', 'image/jpeg'];
 /** The sending state stays at least this long, so it doesn't just flash. */
 const MIN_SENDING_MS = 600;
@@ -36,6 +35,8 @@ function setupFiles(container: HTMLElement) {
   const list = container.querySelector<HTMLUListElement>('[data-file-list]')!;
   const drop = container.querySelector<HTMLElement>('[data-drop]')!;
   const error = container.querySelector<HTMLElement>('[data-field-error]')!;
+  const maxFiles = Number(container.dataset.maxFiles ?? 5);
+  const maxMb = Number(container.dataset.maxMb ?? 10);
   let files: File[] = [];
 
   function sync() {
@@ -78,13 +79,15 @@ function setupFiles(container: HTMLElement) {
     const rejected: string[] = [];
     for (const file of incoming) {
       if (!FILE_TYPES.includes(file.type)) rejected.push(`${file.name} não é PNG nem JPG`);
-      else if (file.size > MAX_FILE_BYTES) rejected.push(`${file.name} tem mais de 10 MB`);
-      else if (files.length >= MAX_FILES)
-        rejected.push(`${file.name} passou do limite de 5 imagens`);
+      else if (file.size > maxMb * 1024 * 1024)
+        rejected.push(`${file.name} tem mais de ${maxMb} MB`);
+      else if (files.length >= maxFiles)
+        rejected.push(`${file.name} passou do limite de ${maxFiles} imagens`);
       else files.push(file);
     }
     error.textContent = rejected.length ? `Não entrou: ${rejected.join('; ')}.` : '';
     error.hidden = rejected.length === 0;
+    delete error.dataset.required;
     sync();
   }
 
@@ -150,10 +153,21 @@ function setupForm(form: HTMLFormElement) {
   function setFieldError(field: HTMLElement, message: string) {
     field.classList.toggle('has-error', message !== '');
     const error = field.querySelector<HTMLElement>(':scope > [data-field-error]');
-    // The file field also uses its error line for rejected files: leave that alone.
     if (error && !field.hasAttribute('data-files')) {
       error.textContent = message;
       error.hidden = message === '';
+    } else if (error) {
+      // The file field also uses its error line for rejected files: only touch the
+      // "required" message.
+      if (message) {
+        error.textContent = message;
+        error.hidden = false;
+        error.dataset.required = '';
+      } else if (error.hasAttribute('data-required')) {
+        error.textContent = '';
+        error.hidden = true;
+        delete error.dataset.required;
+      }
     }
     for (const control of field.querySelectorAll('input:not([type="hidden"]), textarea')) {
       if (control.getAttribute('type') === 'radio' || control.getAttribute('type') === 'file')

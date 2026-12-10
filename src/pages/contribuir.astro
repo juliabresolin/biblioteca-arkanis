@@ -18,12 +18,12 @@ const collectionOptions = [
 const steps = [
   {
     title: 'Você envia',
-    text: 'Preenche o formulário com o que encontrou.',
+    text: 'Manda os prints das páginas do livro que encontrou.',
     color: 'var(--color-arkanya-lilac)',
   },
   {
     title: 'Revisão',
-    text: 'Cada envio é conferido com a fonte original.',
+    text: 'O texto é transcrito dos prints e conferido com a fonte original.',
     color: 'var(--color-focus)',
   },
   {
@@ -103,28 +103,15 @@ const steps = [
             hint="Episódio, live ou post. Se tiver link, cole com a minutagem."
             placeholder="Ex.: Live do Pac, 12/11, 1:24:30"
           />
-          <Field
-            id="texto"
-            label="Texto do livro"
-            multiline
-            rows={8}
-            hint="Copie exatamente como está no jogo, mesmo com erros. Separe as páginas com uma linha em branco."
-            placeholder="Transcreva aqui, página por página…"
-          />
           <FileDrop
             id="prints"
             label="Prints das páginas"
-            hint="Se preferir, mande só os prints: a transcrição é feita na revisão."
+            required
+            max={10}
+            maxMb={8}
+            message="Envie pelo menos um print das páginas do livro."
+            hint="Todas as páginas, na ordem e sem cortar as bordas. A transcrição é feita na revisão, a partir dos prints."
           />
-          <p
-            class="field-error group-error"
-            id="conteudo-erro"
-            hidden
-            data-one-of="texto prints"
-            data-message="Transcreva o texto ou envie pelo menos um print das páginas."
-            data-label="Texto ou prints do livro"
-            data-target="campo-texto"
-          ></p>
 
           <div class="divider-label">
             <span>Créditos e contato</span>
@@ -152,6 +139,7 @@ const steps = [
             <span data-show-if-empty="nome">
               ele aparece com a etiqueta “Enviado pela comunidade”.
             </span>
+            Você pode acompanhar o andamento no <a href="/painel">painel</a>.
           </Fragment>
         </FormArea>
       </div>
@@ -166,7 +154,7 @@ const steps = [
                 color: 'var(--color-arkanya-lilac)',
               },
               {
-                text: 'Prints nítidos e na ordem das páginas ajudam muito.',
+                text: 'Prints nítidos, de todas as páginas e na ordem, sem cortar as bordas.',
                 color: 'var(--color-focus)',
               },
               { text: 'Um livro por envio, para nada se misturar.', color: 'var(--color-xp)' },

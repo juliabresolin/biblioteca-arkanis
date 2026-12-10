@@ -1,22 +1,49 @@
 ---
 /*
   Screenshot upload: a drop zone that is also the label of a file input.
-  src/scripts/forms.ts keeps the list (max 5 PNG/JPG of 10 MB) and lets each file be removed.
+  src/scripts/forms.ts keeps the list (PNG/JPG, up to `max` files of `maxMb` MB each; the
+  Worker checks the same limits in server/specs.ts) and lets each file be removed.
 */
 interface Props {
   id: string;
   label: string;
   hint?: string;
+  required?: boolean;
+  /** Shown when a required field has no file. */
+  message?: string;
+  /** Name in the error summary (defaults to the label). */
+  summaryLabel?: string;
+  max?: number;
+  maxMb?: number;
 }
 
-const { id, label, hint } = Astro.props;
+const {
+  id,
+  label,
+  hint,
+  required = false,
+  message,
+  summaryLabel = label,
+  max = 5,
+  maxMb = 10,
+} = Astro.props;
 ---
 
-<div class="field" id={`campo-${id}`} data-field={id} data-files>
+<div
+  class="field"
+  id={`campo-${id}`}
+  data-field={id}
+  data-files
+  data-required={required ? '' : undefined}
+  data-message={message}
+  data-label={summaryLabel}
+  data-max-files={max}
+  data-max-mb={maxMb}
+>
   <div class="field-head">
     <span class="field-label" id={`${id}-rotulo`}>
       {label}
-      <span class="field-tag">Opcional</span>
+      <span class:list={['field-tag', { required }]}>{required ? 'Obrigatório' : 'Opcional'}</span>
     </span>
     {hint && (
       <span class="field-hint" id={`${id}-dica`}>
@@ -35,7 +62,7 @@ const { id, label, hint } = Astro.props;
       Arraste as imagens para cá ou <span class="drop-link">escolha no aparelho</span>
     </span>
     <span class="drop-note">
-      PNG ou JPG · até <span class="num">5</span> imagens de <span class="num">10</span> MB
+      PNG ou JPG · até <span class="num">{max}</span> imagens de <span class="num">{maxMb}</span> MB
     </span>
     <input
       id={id}

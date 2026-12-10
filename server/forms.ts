@@ -7,9 +7,6 @@
 */
 import type { Env } from './env';
 
-const MAX_FILES = 5;
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
-
 interface FieldRule {
   required?: boolean;
   max: number;
@@ -24,6 +21,8 @@ export interface FormSpec {
   fields: Record<string, FieldRule>;
   /** At least one of these must be filled ("prints" counts uploaded files). */
   oneOf?: string[];
+  /** Screenshot limits; keep in sync with the FileDrop props on the form page. */
+  prints: { min: number; max: number; maxMb: number };
   discord: {
     title: string;
     color: number;
@@ -206,12 +205,14 @@ export async function handleForm(
 
   // Screenshots
   const files = form.getAll('prints').filter((f): f is File => f instanceof File && f.size > 0);
-  if (files.length > MAX_FILES) errors.push('prints: too many');
+  const limits = spec.prints;
+  if (files.length > limits.max) errors.push('prints: too many');
+  if (files.length < limits.min) errors.push('prints: required');
   const prints: { file: File; type: string }[] = [];
-  for (const file of files.slice(0, MAX_FILES)) {
+  for (const file of files.slice(0, limits.max)) {
     const type = await imageType(file);
     if (!type) errors.push('prints: not an image');
-    else if (file.size > MAX_FILE_BYTES) errors.push('prints: too big');
+    else if (file.size > limits.maxMb * 1024 * 1024) errors.push('prints: too big');
     else prints.push({ file, type });
   }
 
