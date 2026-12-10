@@ -300,7 +300,11 @@ const particles = [
     }
   }
 
-  /* Wider than the stage: fade the image on the right as well, into the page background. */
+  /*
+    Wider than the stage: fade the image on the right as well, into the page background,
+    so it ends around the right edge of the content (the stage is 1600px, the content 1240px,
+    so the content edge sits at about 83% of the image, where the fade ends).
+  */
   @media (min-width: 1601px) {
     .art {
       -webkit-mask-image:
@@ -308,9 +312,10 @@ const particles = [
           to right,
           transparent 0%,
           rgb(0 0 0 / 0.3) 22%,
-          #000 52%,
-          #000 82%,
-          transparent 100%
+          #000 44%,
+          #000 54%,
+          rgb(0 0 0 / 0.3) 70%,
+          transparent 83%
         ),
         linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
       mask-image:
@@ -318,9 +323,10 @@ const particles = [
           to right,
           transparent 0%,
           rgb(0 0 0 / 0.3) 22%,
-          #000 52%,
-          #000 82%,
-          transparent 100%
+          #000 44%,
+          #000 54%,
+          rgb(0 0 0 / 0.3) 70%,
+          transparent 83%
         ),
         linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
     }
