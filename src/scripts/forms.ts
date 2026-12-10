@@ -273,6 +273,8 @@ function setupForm(form: HTMLFormElement) {
       const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
       ok = response.ok;
       if (response.status === 403) reason = 'turnstile';
+      // The answer says why (e.g. {"error":"turnstile","reason":"missing-token"}): keep it for debugging.
+      if (!ok) console.warn('Envio recusado:', response.status, await response.text());
     } catch {
       ok = false;
     }

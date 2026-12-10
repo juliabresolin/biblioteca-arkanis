@@ -59,18 +59,21 @@ const SITEVERIFY_TIMEOUT_MS = 10_000;
 /**
  * Redeems the widget token with Cloudflare (tokens are single-use). Besides `success`,
  * the token must come from this form (`action`, set as data-action in FormArea.astro)
- * and from one of the site's hostnames.
+ * and from one of the site's hostnames. Returns null when it passes, otherwise a short
+ * reason, sent back to the browser to make setup problems easy to spot (no secrets in it).
  */
 async function verifyTurnstile(
   env: Env,
   token: string,
   ip: string | null,
   expected: { action: string; hostnames: string[] },
-) {
-  if (!env.TURNSTILE_SECRET_KEY || !token || token.length > MAX_TOKEN_LENGTH) return false;
-  if (expected.hostnames.length === 0) return false;
+): Promise<string | null> {
+  if (!env.TURNSTILE_SECRET_KEY) return 'missing-secret';
+  if (!token) return 'missing-token';
+  if (token.length > MAX_TOKEN_LENGTH) return 'token-too-long';
+  if (expected.hostnames.length === 0) return 'no-hostnames';
   // Locally there may be no way to reach Cloudflare; the test secret always passes anyway.
-  if (env.TURNSTILE_SECRET_KEY === TURNSTILE_TEST_SECRET) return true;
+  if (env.TURNSTILE_SECRET_KEY === TURNSTILE_TEST_SECRET) return null;
 
   const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token });
   if (ip) body.set('remoteip', ip);
@@ -80,32 +83,21 @@ async function verifyTurnstile(
       body,
       signal: AbortSignal.timeout(SITEVERIFY_TIMEOUT_MS),
     });
-    if (!response.ok) {
-      console.error(`turnstile: siteverify answered ${response.status}`);
-      return false;
-    }
+    if (!response.ok) return `siteverify-${response.status}`;
     const result = (await response.json()) as {
       success?: boolean;
       action?: string;
       hostname?: string;
       'error-codes'?: string[];
     };
-    const ok =
-      result.success === true &&
-      result.action === expected.action &&
-      expected.hostnames.includes(result.hostname ?? '');
-    if (!ok) {
-      console.warn('turnstile: rejected', {
-        success: result.success,
-        action: result.action,
-        hostname: result.hostname,
-        errors: result['error-codes'],
-      });
+    if (result.success !== true) return `failed:${(result['error-codes'] ?? []).join(',')}`;
+    if (result.action !== expected.action) return `wrong-action:${result.action ?? ''}`;
+    if (!expected.hostnames.includes(result.hostname ?? '')) {
+      return `wrong-hostname:${result.hostname ?? ''}`;
     }
-    return ok;
-  } catch (error) {
-    console.error('turnstile: verification failed', error);
-    return false;
+    return null;
+  } catch {
+    return 'siteverify-unreachable';
   }
 }
 
@@ -178,7 +170,10 @@ export async function handleForm(
 
   // Only the site's own pages may post here.
   const origin = request.headers.get('Origin');
-  if (origin && origin !== url.origin) return json({ error: 'origin' }, 403);
+  if (origin && origin !== url.origin) {
+    console.warn(`${spec.kind}: origin rejected (${origin})`);
+    return json({ error: 'origin' }, 403);
+  }
 
   let form: FormData;
   try {
@@ -189,11 +184,14 @@ export async function handleForm(
 
   const ip = request.headers.get('CF-Connecting-IP');
   const token = String(form.get('cf-turnstile-response') ?? '');
-  const verified = await verifyTurnstile(env, token, ip, {
+  const rejected = await verifyTurnstile(env, token, ip, {
     action: spec.kind,
     hostnames: allowedHostnames(env, url),
   });
-  if (!verified) return json({ error: 'turnstile' }, 403);
+  if (rejected) {
+    console.warn(`${spec.kind}: turnstile rejected (${rejected})`);
+    return json({ error: 'turnstile', reason: rejected }, 403);
+  }
 
   // Text fields
   const values: Values = {};
