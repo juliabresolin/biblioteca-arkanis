@@ -16,6 +16,39 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-10',
+    groups: [
+      {
+        title: 'Nova versão da biblioteca',
+        items: [
+          'O site foi refeito do zero, com um visual novo em pixel art inspirado em Minecraft e nas cores de Arkanya.',
+          'Os livros agora estão organizados em coleções: Cartas, Diários, Contos, O meu farol, Documentos, Poemas, Ensaios e Registros.',
+          'Nova estante na página inicial, com filtros por coleção e por letra inicial, ordenação e o botão “Carregar mais livros”.',
+          'Busca por título, autor ou trecho do texto, com o termo destacado nos resultados.',
+          'Seção “Continuar lendo”, que leva de volta ao último livro, do ponto onde você parou.',
+          'Nova página de leitura: o livro é dividido em páginas, com barra de progresso no estilo da barra de XP e navegação pelas setas do teclado.',
+          'Ajustes de leitura: papel Pergaminho, Claro, Noite ou Alto contraste, fonte serifada ou legível e três espaçamentos entre linhas.',
+          'Novas páginas “Sobre o projeto”, “Como contribuir” e “Reportar problema”, com formulários para enviar livros e avisar de erros direto pelo site.',
+          'Contador de pessoas online no rodapé e aviso de quem está lendo o mesmo livro que você.',
+          'Prévia com imagem própria ao compartilhar um livro nas redes sociais.',
+          'Os links antigos dos livros continuam funcionando e levam para os endereços novos.',
+        ],
+      },
+      {
+        title: 'Melhorias',
+        items: [
+          'Correções de formatação em livros com subtítulos e quebras de linha que não apareciam direito.',
+          'Os fantasminhas ganham gorro de Papai Noel durante o mês de dezembro.',
+        ],
+      },
+      {
+        title: 'Livros adicionados',
+        books: true,
+        items: ['Anotações — Autora: Beatriz', 'Presente Poente — Autor: Mestre'],
+      },
+    ],
+  },
+  {
     date: '2025-11-25',
     groups: [
       { title: 'Melhorias', items: ['Correções gerais no site.'] },
