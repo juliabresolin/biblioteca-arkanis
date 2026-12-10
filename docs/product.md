@@ -73,7 +73,7 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
 
 - Breadcrumb, "Painel da biblioteca" and a lead; filter chips Todos / Livros novos / Problemas with counts.
 - Note: the screenshots stay with the team; the board only says how many were attached.
-- Four columns (Na fila, Em andamento, Concluído, Recusado) with a colored light and a count. Each card: tag ("Livro novo" or the problem type in its color), date, title, collection (or "Problema reportado"), "N prints anexados", "Enviado por" when there is a name; rejected cards show "Motivo da recusa"; concluded ones link "Ler o livro ›" / "Ver a correção ›".
+- Four columns (Na fila, Em andamento, Concluído, Recusado) with a colored light and a count. Each card: tag ("Livro novo" or the problem type in its color), date, title, collection (or "Problema reportado"), "N prints anexados", "Enviado por" when there is a name; rejected cards show "Motivo da recusa" and never "Enviado por"; concluded ones link "Ler o livro ›" / "Ver a correção ›".
 - New submissions show up right away. Success panels of both forms link here.
 - At the end, a small "Área da equipe ›" link (padlock icon) to `/painel/admin`; Cloudflare Access asks for the login.
 

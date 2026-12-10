@@ -90,7 +90,13 @@ function publicCard(table: Table, row: Row) {
     link: column === 'concluido' ? (row.book_url ?? '') : '',
   };
   return table === 'submissions'
-    ? { ...base, title: row.titulo, collection: row.colecao, by: row.nome ?? '' }
+    ? {
+        ...base,
+        title: row.titulo,
+        collection: row.colecao,
+        // A rejected card doesn't name who sent it (the name stays in the admin's details).
+        by: column === 'recusado' ? '' : (row.nome ?? ''),
+      }
     : { ...base, title: row.livro, type: row.tipo, bookSlug: row.livro_slug ?? '' };
 }
 
