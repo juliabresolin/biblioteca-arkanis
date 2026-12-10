@@ -4,6 +4,7 @@
   - GET  /api/painel                         public cards (no contact, no screenshots)
   - GET  /api/admin/items                    every card with all its fields and history
   - PATCH /api/admin/items/<kind>/<id>       status, reject reason, book link, hidden, contact
+  - DELETE /api/admin/items/<kind>/<id>      the card, its screenshots and its history, for good
   - POST /api/admin/order                    a column's new order after a drag
   - GET  /api/admin/prints/<kind>/<id>/<n>   one screenshot, from the private R2 bucket
   /api/admin/* answers only to the admin signed in through Cloudflare Access (access.ts).
@@ -252,6 +253,36 @@ async function reorder(env: Env, request: Request) {
   return json({ ok: true });
 }
 
+/** Deletes a card for good: the row, its status history and its screenshots in R2. */
+async function deleteItem(env: Env, kind: Kind, id: string) {
+  const table = TABLE_OF[kind];
+  const row = await findRow(env, table, id);
+  if (!row) return json({ error: 'not-found' }, 404);
+  let keys: unknown;
+  try {
+    keys = JSON.parse(String(row.prints ?? '[]'));
+  } catch {
+    keys = [];
+  }
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id),
+    env.DB.prepare('DELETE FROM status_history WHERE item_table = ? AND item_id = ?').bind(
+      table,
+      id,
+    ),
+  ]);
+  const printKeys = Array.isArray(keys)
+    ? keys.filter((k): k is string => typeof k === 'string')
+    : [];
+  if (printKeys.length > 0) {
+    // The row is already gone; a failure here only leaves orphan files behind.
+    await env.PRINTS.delete(printKeys).catch((error) =>
+      console.warn(`board: could not delete prints of ${table}/${id}`, error),
+    );
+  }
+  return json({ ok: true });
+}
+
 async function screenshot(env: Env, kind: Kind, id: string, n: number) {
   const row = await findRow(env, TABLE_OF[kind], id);
   if (!row) return new Response('Not Found', { status: 404 });
@@ -303,6 +334,7 @@ export async function handleBoard(request: Request, env: Env): Promise<Response 
 
   const item = pathname.match(ADMIN_ITEM);
   if (item && request.method === 'PATCH') return updateItem(env, item[1] as Kind, item[2], request);
+  if (item && request.method === 'DELETE') return deleteItem(env, item[1] as Kind, item[2]);
 
   const print = pathname.match(ADMIN_PRINT);
   if (print && request.method === 'GET') {

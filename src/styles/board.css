@@ -415,6 +415,12 @@
   text-shadow: 2px 2px 0 #4a0f57;
 }
 
+.board-button.danger {
+  background: var(--color-arkanis-red-button);
+  box-shadow: var(--shadow-bevel-button-red);
+  text-shadow: 2px 2px 0 var(--color-arkanis-red-shadow);
+}
+
 .board-button[aria-busy='true'] {
   cursor: progress;
   opacity: 0.7;
@@ -575,4 +581,19 @@
 
 .drawer [hidden] {
   display: none !important;
+}
+
+/* Public board: the way into the admin, at the end of the page. */
+.board-team {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.board-team a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-pixel);
+  font-size: 15px;
 }

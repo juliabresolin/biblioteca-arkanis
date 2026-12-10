@@ -167,6 +167,22 @@ import '@/styles/board.css';
         <span class="drawer-label">Histórico</span>
         <ol class="history" data-d-history></ol>
       </div>
+
+      <div
+        class="drawer-section"
+        style="padding-top: 18px; border-top: 2px dashed var(--color-bevel-light)"
+      >
+        <span class="drawer-label">Excluir</span>
+        <span class="drawer-hint">
+          Apaga o card, os prints e o histórico de vez, inclusive do painel público. Não dá para
+          desfazer. Para só tirar do painel público, use “Ocultar do painel público”.
+        </span>
+        <div>
+          <button type="button" class="board-button danger" data-d-delete>
+            Excluir card
+          </button>
+        </div>
+      </div>
     </div>
   </dialog>
 </PageLayout>

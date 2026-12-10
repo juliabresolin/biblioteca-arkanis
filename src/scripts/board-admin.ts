@@ -33,6 +33,7 @@ if (page && drawer) {
   let chosen: BoardColumn = 'fila';
   let shot = 1;
   let clearArmed = false;
+  let deleteArmed = false;
 
   const find = (kind: string, id: string) => cards.find((c) => c.kind === kind && c.id === id);
 
@@ -315,6 +316,8 @@ if (page && drawer) {
     q('[data-d-markdown]').hidden = card.kind !== 'livro';
 
     fillHistory(card);
+    deleteArmed = false;
+    q('[data-d-delete]').textContent = 'Excluir card';
     showMessage('');
     if (!drawer!.open) drawer!.showModal();
   }
@@ -398,6 +401,33 @@ if (page && drawer) {
       showMessage('Contato apagado.');
     } catch {
       showMessage('Não foi possível apagar o contato. Tente de novo.', true);
+    }
+  });
+
+  // Deleting takes two clicks too: the row, its history and its screenshots are gone for good.
+  const deleteButton = q<HTMLButtonElement>('[data-d-delete]');
+  deleteButton.addEventListener('click', async () => {
+    if (!current || deleteButton.getAttribute('aria-busy') === 'true') return;
+    if (!deleteArmed) {
+      deleteArmed = true;
+      deleteButton.textContent = 'Clique de novo para excluir de vez';
+      return;
+    }
+    deleteButton.setAttribute('aria-busy', 'true');
+    const title = current.title;
+    try {
+      await api(`/api/admin/items/${current.kind}/${current.id}`, { method: 'DELETE' });
+      drawer.close();
+      await load();
+      status.hidden = false;
+      status.textContent = `“${title}” foi excluído.`;
+      window.setTimeout(() => {
+        if (status.textContent?.endsWith('foi excluído.')) status.hidden = true;
+      }, 4000);
+    } catch {
+      showMessage('Não foi possível excluir. Tente de novo.', true);
+    } finally {
+      deleteButton.setAttribute('aria-busy', 'false');
     }
   });
 
