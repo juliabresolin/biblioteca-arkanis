@@ -583,17 +583,31 @@ function slugify(text: string): string {
     .slice(0, 80);
 }
 
-/** A new book file (docs/content.md), ready to paste the transcription under. */
+/**
+  A new book file with the frontmatter the library's books use (docs/content.md), in their
+  order, ready to paste the transcription under. Fields the submission doesn't answer are
+  left blank to fill in; blank optional fields count as not set (src/content.config.ts).
+*/
 function bookMarkdown(card: AdminCard): string {
   const f = card.fields;
   const value = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : '');
-  const lines = ['---', `title: ${JSON.stringify(value(f.titulo) || card.title)}`];
-  if (value(f.autor)) lines.push(`author: ${JSON.stringify(value(f.autor))}`);
-  const collection = collectionByKey[f.colecao as CollectionKey];
-  lines.push(collection ? `collection: ${f.colecao}` : 'collection: # escolha a coleção');
-  if (value(f.onde)) lines.push(`source: ${JSON.stringify(value(f.onde))}`);
-  if (value(f.nome)) lines.push(`contributor: ${JSON.stringify(value(f.nome))}`);
-  lines.push(`added: ${new Date().toISOString().slice(0, 10)}`, 'available: true', '---', '');
-  lines.push(value(f.texto) || '<!-- Transcreva aqui, a partir dos prints. -->', '');
-  return lines.join('\n');
+  const text = (v: unknown) => JSON.stringify(value(v));
+  const title = value(f.titulo) || card.title;
+  const collection = collectionByKey[f.colecao as CollectionKey] ? String(f.colecao) : '';
+  return [
+    '---',
+    `title: ${JSON.stringify(title)}`,
+    'subtitle: ""',
+    `author: ${text(f.autor)}`,
+    `collection: ${collection}`,
+    'date: ""',
+    `added: ${new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date())}`,
+    'available: true',
+    `legacyPath: ${JSON.stringify(slugify(title))}`,
+    `contributor: ${text(f.nome)}`,
+    '---',
+    '',
+    // Older submissions may carry a typed text; new ones are transcribed from the prints.
+    ...(value(f.texto) ? [value(f.texto), ''] : []),
+  ].join('\n');
 }

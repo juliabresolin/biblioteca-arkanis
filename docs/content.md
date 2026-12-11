@@ -42,7 +42,9 @@ legacyPath: 'moah/diario-do-moah-dia-56' # v1 path, only for migrated books
 Book text in Markdown. The reader splits it into pages of at most 12 lines automatically.
 ```
 
-Reading time is computed from the text.
+Reading time is computed from the text. Blank optional fields (`subtitle: ""`, `author: ""`, `date: ""`, `contributor: ""`…) count as not set, so a file can keep every field and fill in only what it has.
+
+Fields the books actually use, in this order: `title`, `subtitle`, `author`, `collection`, `date`, `added`, `available`, `legacyPath` (for new books, the file's slug), `contributor`. `source` exists in the schema but no book uses it.
 
 ### Colored words
 
@@ -68,7 +70,7 @@ While v1 is still in production, new books are added to `v1` first, mapped in `s
 
 ## Adding a book (after launch)
 
-Add one `.md` file with the frontmatter above, run `npm run build` (the schema check catches missing fields), commit as `feat(books): add <title>`, open a PR to `v2`.
+Add one `.md` file with the frontmatter above (from a submission, "Copiar Markdown" in `/painel/admin` copies it with every field, filled from the submission or left blank, and suggests the file name), run `npm run build` (the schema check catches missing fields), commit as `feat(books): add <title>`, open a PR to `v2`.
 
 ## Submissions
 
