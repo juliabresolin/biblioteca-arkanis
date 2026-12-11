@@ -409,6 +409,8 @@ if (page && drawer) {
       { passive: false },
     );
     stage.addEventListener('dblclick', (event) => {
+      // Quick clicks on the arrows are a double click too: those only change the print.
+      if ((event.target as HTMLElement).closest('button')) return;
       const { x, y } = fromCenter(event);
       zoomAt(zoom > 1 ? 1 : 2.5, x, y);
     });
