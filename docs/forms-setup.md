@@ -46,6 +46,7 @@ npm run build
 npx wrangler d1 execute biblioteca-arkanis --local --file=migrations/0001_forms.sql
 npx wrangler d1 execute biblioteca-arkanis --local --file=migrations/0002_board.sql
 npx wrangler d1 execute biblioteca-arkanis --local --file=migrations/0003_history_actor.sql
+npx wrangler d1 execute biblioteca-arkanis --local --file=migrations/0004_review_checklist.sql
 npx wrangler dev                        # http://localhost:8787, local D1 and R2
 ```
 
@@ -56,6 +57,7 @@ npx wrangler dev                        # http://localhost:8787, local D1 and R2
    ```sh
    npx wrangler d1 execute biblioteca-arkanis --remote --file=migrations/0002_board.sql
    npx wrangler d1 execute biblioteca-arkanis --remote --file=migrations/0003_history_actor.sql
+   npx wrangler d1 execute biblioteca-arkanis --remote --file=migrations/0004_review_checklist.sql
    ```
 
 2. **Cloudflare Access.** Zero Trust → (first time: choose the Free plan) → Access controls → Applications → Add → Self-hosted:

@@ -7,7 +7,8 @@
   so no table change was needed ("accepted" means: approved, being transcribed).
   - GET  /api/painel                         public cards (no contact, no screenshots)
   - GET  /api/admin/items                    every card with all its fields and history
-  - PATCH /api/admin/items/<kind>/<id>       stage, reject reason, book link, hidden, contact
+  - PATCH /api/admin/items/<kind>/<id>       stage, reject reason, book link, hidden, contact,
+                                             review checklist (new books)
   - DELETE /api/admin/items/<kind>/<id>      the card, its screenshots and its history, for good
   - POST /api/admin/order                    a column's new order after a drag
   - GET  /api/admin/prints/<kind>/<id>/<n>   one screenshot, from the private R2 bucket
@@ -43,6 +44,18 @@ const COLUMNS: Column[] = ['fila', 'revisao', 'transcricao', 'concluido'];
 const stageOf = (status: unknown): Stage => STAGE_OF_STATUS[String(status)] ?? 'fila';
 const columnOf = (stage: Stage): Column =>
   stage === 'publicado' || stage === 'recusado' ? 'concluido' : stage;
+
+// Keys of the review checklist of a new book (REVIEW_CHECKLIST in src/data/board.ts).
+const CHECKLIST_KEYS = ['link', 'momento', 'completo', 'informacoes', 'repetido'];
+
+function parseChecklist(value: unknown): string[] {
+  try {
+    const keys = JSON.parse(String(value ?? '[]'));
+    return Array.isArray(keys) ? keys.filter((k) => CHECKLIST_KEYS.includes(k)) : [];
+  } catch {
+    return [];
+  }
+}
 
 const MAX_REASON = 500;
 const MAX_URL = 300;
@@ -156,6 +169,7 @@ async function adminItems(env: Env): Promise<Response> {
     rejectReason: row.reject_reason ?? '',
     link: row.book_url ?? '',
     updatedAt: row.updated_at,
+    checklist: table === 'submissions' ? parseChecklist(row.checklist) : [],
     history: (historyOf.get(`${table}:${row.id}`) ?? []).map((h) => ({
       from: h.from_status ? stageOf(h.from_status) : null,
       to: stageOf(h.to_status),
@@ -220,6 +234,12 @@ async function updateItem(env: Env, kind: Kind, id: string, request: Request, ac
   }
   if (typeof body.hidden === 'boolean') set('hidden', body.hidden ? 1 : 0);
   if (body.clearContact === true) set('contato', null);
+  if (body.checklist !== undefined) {
+    if (table !== 'submissions' || !Array.isArray(body.checklist))
+      return json({ error: 'invalid-checklist' }, 400);
+    const keys = CHECKLIST_KEYS.filter((key) => (body.checklist as unknown[]).includes(key));
+    set('checklist', JSON.stringify(keys));
+  }
 
   if (sets.length === 0) return json({ ok: true });
   set('updated_at', now());

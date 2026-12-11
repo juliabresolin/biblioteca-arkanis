@@ -402,6 +402,39 @@
   accent-color: var(--color-arkanya-magenta-active);
 }
 
+.checklist {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checklist legend {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.checklist-count {
+  font-family: var(--font-readable);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.checklist .drawer-check {
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+.checklist .drawer-check input {
+  flex: none;
+  margin-top: 2px;
+}
+
+.checklist .drawer-check:has(input:checked) {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
 .icon-button,
 .board-button {
   min-height: 44px;

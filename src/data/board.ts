@@ -34,3 +34,17 @@ export const REPORT_TYPES = [
 
 /** Label of a new book on the board ("Livro novo"), in the Arkanya lavender. */
 export const NEW_BOOK = { label: 'Livro novo', color: 'var(--color-arkanya-lavender)' };
+
+/** Review checklist of a new book in the admin drawer. Keys are stored; keep them stable. */
+export const REVIEW_CHECKLIST = [
+  { key: 'link', label: 'Conferir o link enviado' },
+  { key: 'momento', label: 'Validar se o livro aparece no momento informado' },
+  { key: 'completo', label: 'Validar se o livro está completo' },
+  {
+    key: 'informacoes',
+    label: 'Verificar as informações gerais do livro (título, autor, conteúdo, etc.)',
+  },
+  { key: 'repetido', label: 'Conferir se o livro não existe na biblioteca' },
+] as const;
+
+export type ReviewCheck = (typeof REVIEW_CHECKLIST)[number]['key'];

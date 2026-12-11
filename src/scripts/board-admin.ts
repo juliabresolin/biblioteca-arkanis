@@ -16,6 +16,7 @@ interface AdminCard extends Card {
   hidden: boolean;
   updatedAt: string | null;
   history: { from: BoardStage | null; to: BoardStage; at: string; by: string | null }[];
+  checklist: string[];
 }
 
 const page = document.querySelector<HTMLElement>('[data-admin-page]');
@@ -243,6 +244,43 @@ if (page && drawer) {
     clearArmed = false;
   }
 
+  /* Review checklist (new books only): each box is saved as soon as it changes. */
+
+  const checks = () => Array.from(drawer!.querySelectorAll<HTMLInputElement>('[data-d-check]'));
+
+  function countChecklist() {
+    const done = checks().filter((box) => box.checked).length;
+    q('[data-d-checklist-count]').textContent = `(${done} de ${checks().length})`;
+  }
+
+  function fillChecklist(card: AdminCard) {
+    q('[data-d-checklist]').hidden = card.kind !== 'livro';
+    for (const box of checks()) box.checked = card.checklist.includes(box.dataset.dCheck!);
+    countChecklist();
+  }
+
+  for (const box of checks()) {
+    box.addEventListener('change', async () => {
+      if (!current) return;
+      countChecklist();
+      const keys = checks()
+        .filter((b) => b.checked)
+        .map((b) => b.dataset.dCheck!);
+      const card = current;
+      try {
+        await api(`/api/admin/items/${card.kind}/${card.id}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ checklist: keys }),
+        });
+        card.checklist = keys;
+      } catch {
+        box.checked = !box.checked;
+        countChecklist();
+        showMessage('Não foi possível salvar o checklist. Tente de novo.', true);
+      }
+    });
+  }
+
   function fillHistory(card: AdminCard) {
     const list = q('[data-d-history]');
     const items = [...card.history].reverse().map((entry) => {
@@ -307,6 +345,7 @@ if (page && drawer) {
         : 'Vira o botão “Ver a correção” quando o card estiver como Publicado.';
     q('[data-d-markdown]').hidden = card.kind !== 'livro';
 
+    fillChecklist(card);
     fillHistory(card);
     deleteArmed = false;
     q('[data-d-delete]').textContent = 'Excluir card';
