@@ -81,7 +81,7 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
 
 - Behind Cloudflare Access; `noindex`. Same columns with an ADMIN badge, "Ver painel público" and "Sair".
 - Cards drag between columns (touch: press and hold). Dropping a card into Concluídos publishes it; to reject, use the drawer (a reason is required).
-- Drawer: tag, title, sent date; Status (five buttons: Na fila, Em revisão, Em transcrição, Publicado, Recusado) and "Ocultar do painel público"; Motivo da recusa (only for Recusado, required); Prints (big view with arrows, thumbnails, opens full size); Dados do envio with the contact marked PRIVADO and "Apagar contato" (two clicks); link of the published book or fix; "Copiar Markdown" (new books) and "Salvar alterações"; Histórico; "Excluir card" (red, two clicks: deletes the card, its screenshots and history for good).
+- Drawer: tag, title, sent date; Status (five buttons: Na fila, Em revisão, Em transcrição, Publicado, Recusado) and "Ocultar do painel público"; Motivo da recusa (only for Recusado, required); Prints (big view with arrows and thumbnails; a click opens it full screen in the same page with zoom: wheel, + and −, double click, pinch; drag to move; arrows for the next print; Esc closes); Dados do envio with the contact marked PRIVADO and "Apagar contato" (two clicks); link of the published book or fix; "Copiar Markdown" (new books) and "Salvar alterações"; Histórico (each move with who made it); "Excluir card" (red, two clicks: deletes the card, its screenshots and history for good).
 
 ## Sobre o projeto (`/sobre`)
 

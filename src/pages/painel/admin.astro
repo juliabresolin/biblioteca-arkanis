@@ -109,9 +109,9 @@ import '@/styles/board.css';
           <span class="drawer-hint">Só você vê</span>
         </div>
         <div class="viewer">
-          <a data-d-full target="_blank" rel="noopener">
+          <button type="button" class="viewer-open" data-d-open aria-label="Ampliar o print">
             <img data-d-image alt="" />
-          </a>
+          </button>
           <button type="button" class="icon-button prev" data-d-prev aria-label="Print anterior">
             ‹
           </button>
@@ -184,6 +184,53 @@ import '@/styles/board.css';
         </div>
       </div>
     </div>
+  </dialog>
+
+  <!-- Screenshot zoom: opened from the drawer's viewer, on top of it. -->
+  <dialog class="lightbox" data-lightbox aria-label="Print ampliado">
+    <div class="lightbox-bar">
+      <span class="lightbox-count" data-lb-count></span>
+      <div class="lightbox-tools">
+        <button type="button" class="icon-button" data-lb-out aria-label="Diminuir o zoom">
+          −
+        </button>
+        <span class="lightbox-zoom" data-lb-zoom aria-live="polite">
+          100%
+        </span>
+        <button type="button" class="icon-button" data-lb-in aria-label="Aumentar o zoom">
+          +
+        </button>
+        <button type="button" class="board-button" data-lb-fit>
+          Ajustar à tela
+        </button>
+        <button type="button" class="icon-button" data-lb-close aria-label="Fechar o print">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 7 7"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage" data-lb-stage>
+      <img data-lb-image alt="" draggable="false" />
+      <button type="button" class="icon-button prev" data-lb-prev aria-label="Print anterior">
+        ‹
+      </button>
+      <button type="button" class="icon-button next" data-lb-next aria-label="Próximo print">
+        ›
+      </button>
+    </div>
+    <p class="lightbox-hint">
+      Role, use + e − ou dê dois cliques para o zoom · arraste para mover · Esc para fechar
+    </p>
   </dialog>
 </PageLayout>
 

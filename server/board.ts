@@ -129,6 +129,15 @@ async function publicBoard(env: Env): Promise<Response> {
   );
 }
 
+/** "email=Name" pairs from ADMIN_NAMES; an admin not listed shows as their email. */
+function displayName(env: Env, email: string): string {
+  for (const pair of (env.ADMIN_NAMES ?? '').split(',')) {
+    const [key, name] = pair.split('=').map((part) => part.trim());
+    if (key && name && key.toLowerCase() === email.toLowerCase()) return name;
+  }
+  return email;
+}
+
 async function adminItems(env: Env): Promise<Response> {
   const [submissions, reports, history] = await Promise.all([
     loadRows(env, 'submissions', false),
@@ -150,6 +159,7 @@ async function adminItems(env: Env): Promise<Response> {
     history: (historyOf.get(`${table}:${row.id}`) ?? []).map((h) => ({
       from: h.from_status ? stageOf(h.from_status) : null,
       to: stageOf(h.to_status),
+      by: h.actor ? displayName(env, String(h.actor)) : null,
       at: h.at,
     })),
   });
@@ -167,7 +177,7 @@ async function findRow(env: Env, table: Table, id: string): Promise<Row | null> 
 
 const now = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 
-async function updateItem(env: Env, kind: Kind, id: string, request: Request) {
+async function updateItem(env: Env, kind: Kind, id: string, request: Request, actor: string) {
   const table = TABLE_OF[kind];
   const row = await findRow(env, table, id);
   if (!row) return json({ error: 'not-found' }, 404);
@@ -220,8 +230,8 @@ async function updateItem(env: Env, kind: Kind, id: string, request: Request) {
   if (statusChange) {
     statements.push(
       env.DB.prepare(
-        'INSERT INTO status_history (item_table, item_id, from_status, to_status) VALUES (?, ?, ?, ?)',
-      ).bind(table, id, statusChange.from, statusChange.to),
+        'INSERT INTO status_history (item_table, item_id, from_status, to_status, actor) VALUES (?, ?, ?, ?, ?)',
+      ).bind(table, id, statusChange.from, statusChange.to, actor),
     );
   }
   await env.DB.batch(statements);
@@ -233,7 +243,7 @@ async function updateItem(env: Env, kind: Kind, id: string, request: Request) {
   Dropped into Concluídos, a card that wasn't there yet is published (rejecting needs a
   reason, so it is done in the drawer); one already there keeps Publicado or Recusado.
 */
-async function reorder(env: Env, request: Request) {
+async function reorder(env: Env, request: Request, actor: string) {
   let body: { column?: unknown; items?: unknown };
   try {
     body = (await request.json()) as typeof body;
@@ -263,8 +273,8 @@ async function reorder(env: Env, request: Request) {
           `UPDATE ${table} SET status = ?, position = ?, updated_at = ? WHERE id = ?`,
         ).bind(to, position, now(), id),
         env.DB.prepare(
-          'INSERT INTO status_history (item_table, item_id, from_status, to_status) VALUES (?, ?, ?, ?)',
-        ).bind(table, id, row.status, to),
+          'INSERT INTO status_history (item_table, item_id, from_status, to_status, actor) VALUES (?, ?, ?, ?, ?)',
+        ).bind(table, id, row.status, to, actor),
       );
     } else {
       statements.push(
@@ -352,11 +362,13 @@ export async function handleBoard(request: Request, env: Env): Promise<Response 
   }
 
   if (pathname === '/api/admin/items' && request.method === 'GET') return adminItems(env);
-  if (pathname === '/api/admin/order' && request.method === 'POST') return reorder(env, request);
+  if (pathname === '/api/admin/order' && request.method === 'POST')
+    return reorder(env, request, email);
   if (pathname === '/api/admin/me' && request.method === 'GET') return json({ email });
 
   const item = pathname.match(ADMIN_ITEM);
-  if (item && request.method === 'PATCH') return updateItem(env, item[1] as Kind, item[2], request);
+  if (item && request.method === 'PATCH')
+    return updateItem(env, item[1] as Kind, item[2], request, email);
   if (item && request.method === 'DELETE') return deleteItem(env, item[1] as Kind, item[2]);
 
   const print = pathname.match(ADMIN_PRINT);

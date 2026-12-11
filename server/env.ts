@@ -21,6 +21,8 @@ export interface Env {
   ACCESS_TEAM_DOMAIN?: string;
   /** Audience (AUD) tag of the Access application that protects the admin. */
   ACCESS_AUD?: string;
+  /** Names shown in the admin's history: "email=Name" pairs, comma-separated (optional). */
+  ADMIN_NAMES?: string;
   /** Local development only (.dev.vars): lets localhost into the admin as this email. */
   ACCESS_DEV_EMAIL?: string;
   /** Discord webhook of a private channel, to be told about new submissions (secret, optional). */

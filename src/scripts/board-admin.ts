@@ -15,7 +15,7 @@ interface AdminCard extends Card {
   fields: Record<string, string | number | null>;
   hidden: boolean;
   updatedAt: string | null;
-  history: { from: BoardStage | null; to: BoardStage; at: string }[];
+  history: { from: BoardStage | null; to: BoardStage; at: string; by: string | null }[];
 }
 
 const page = document.querySelector<HTMLElement>('[data-admin-page]');
@@ -176,9 +176,8 @@ if (page && drawer) {
     const image = q<HTMLImageElement>('[data-d-image]');
     image.src = url;
     image.alt = `Print ${n} de ${current.prints} de “${current.title}”`;
-    q<HTMLAnchorElement>('[data-d-full]').href = url;
-    q('[data-d-count]').textContent =
-      `Print ${n} de ${current.prints} · clique para abrir em tamanho real`;
+    q('[data-d-count]').textContent = `Print ${n} de ${current.prints} · clique para ampliar`;
+    if (lightbox?.open) lightboxShow();
     for (const thumb of drawer!.querySelectorAll<HTMLButtonElement>('[data-d-thumbs] button')) {
       thumb.setAttribute('aria-current', String(Number(thumb.dataset.n) === n));
     }
@@ -249,7 +248,8 @@ if (page && drawer) {
     const items = [...card.history].reverse().map((entry) => {
       const li = document.createElement('li');
       const from = entry.from ? stageOf(entry.from).label : '—';
-      li.textContent = `${formatDate(entry.at, true)} · ${from} → ${stageOf(entry.to).label}`;
+      const who = entry.by ? ` · por ${entry.by}` : '';
+      li.textContent = `${formatDate(entry.at, true)} · ${from} → ${stageOf(entry.to).label}${who}`;
       return li;
     });
     const sent = document.createElement('li');
@@ -327,6 +327,139 @@ if (page && drawer) {
     if (current) showShot(shot === current.prints ? 1 : shot + 1);
   });
   q('[data-d-close]').addEventListener('click', () => drawer.close());
+
+  /* Screenshot zoom (lightbox), on top of the drawer */
+
+  const lightbox = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const lb = <T extends HTMLElement>(selector: string) => lightbox!.querySelector<T>(selector)!;
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 8;
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  const pointers = new Map<number, { x: number; y: number }>();
+  let pinchStart: { distance: number; zoom: number } | null = null;
+
+  function applyZoom() {
+    const image = lb<HTMLImageElement>('[data-lb-image]');
+    if (zoom <= MIN_ZOOM) {
+      zoom = MIN_ZOOM;
+      panX = 0;
+      panY = 0;
+    }
+    image.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    image.classList.toggle('is-zoomed', zoom > MIN_ZOOM);
+    lb('[data-lb-zoom]').textContent = `${Math.round(zoom * 100)}%`;
+  }
+
+  /** Zooms to `next`, keeping the point (x, y) of the stage (from its center) in place. */
+  function zoomAt(next: number, x = 0, y = 0) {
+    const target = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next));
+    panX = x - ((x - panX) * target) / zoom;
+    panY = y - ((y - panY) * target) / zoom;
+    zoom = target;
+    applyZoom();
+  }
+
+  function fromCenter(event: { clientX: number; clientY: number }) {
+    const box = lb('[data-lb-stage]').getBoundingClientRect();
+    return {
+      x: event.clientX - (box.left + box.width / 2),
+      y: event.clientY - (box.top + box.height / 2),
+    };
+  }
+
+  function lightboxShow() {
+    if (!current || !lightbox) return;
+    const image = lb<HTMLImageElement>('[data-lb-image]');
+    image.src = `/api/admin/prints/${current.kind}/${current.id}/${shot}`;
+    image.alt = `Print ${shot} de ${current.prints} de “${current.title}”`;
+    lb('[data-lb-count]').textContent = `Print ${shot} de ${current.prints}`;
+    const several = current.prints > 1;
+    lb('[data-lb-prev]').hidden = !several;
+    lb('[data-lb-next]').hidden = !several;
+    zoom = 1;
+    applyZoom();
+  }
+
+  if (lightbox) {
+    const stage = lb('[data-lb-stage]');
+    q('[data-d-open]').addEventListener('click', () => {
+      lightboxShow();
+      lightbox.showModal();
+    });
+    lb('[data-lb-close]').addEventListener('click', () => lightbox.close());
+    lb('[data-lb-in]').addEventListener('click', () => zoomAt(zoom * 1.5));
+    lb('[data-lb-out]').addEventListener('click', () => zoomAt(zoom / 1.5));
+    lb('[data-lb-fit]').addEventListener('click', () => zoomAt(1));
+    lb('[data-lb-prev]').addEventListener('click', () => {
+      if (current) showShot(shot === 1 ? current.prints : shot - 1);
+    });
+    lb('[data-lb-next]').addEventListener('click', () => {
+      if (current) showShot(shot === current.prints ? 1 : shot + 1);
+    });
+
+    stage.addEventListener(
+      'wheel',
+      (event) => {
+        event.preventDefault();
+        const { x, y } = fromCenter(event);
+        zoomAt(zoom * (event.deltaY < 0 ? 1.2 : 1 / 1.2), x, y);
+      },
+      { passive: false },
+    );
+    stage.addEventListener('dblclick', (event) => {
+      const { x, y } = fromCenter(event);
+      zoomAt(zoom > 1 ? 1 : 2.5, x, y);
+    });
+
+    // Drag to pan; two fingers to pinch.
+    stage.addEventListener('pointerdown', (event) => {
+      if ((event.target as HTMLElement).closest('button')) return;
+      stage.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinchStart = { distance: Math.hypot(a.x - b.x, a.y - b.y), zoom };
+      }
+    });
+    stage.addEventListener('pointermove', (event) => {
+      const last = pointers.get(event.pointerId);
+      if (!last) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 2 && pinchStart) {
+        const [a, b] = [...pointers.values()];
+        const middle = fromCenter({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 });
+        zoomAt(
+          (pinchStart.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / pinchStart.distance,
+          middle.x,
+          middle.y,
+        );
+      } else if (pointers.size === 1 && zoom > 1) {
+        panX += event.clientX - last.x;
+        panY += event.clientY - last.y;
+        applyZoom();
+      }
+    });
+    const release = (event: PointerEvent) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinchStart = null;
+    };
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === '+' || event.key === '=') zoomAt(zoom * 1.5);
+      else if (event.key === '-') zoomAt(zoom / 1.5);
+      else if (event.key === '0') zoomAt(1);
+      else if (event.key === 'ArrowLeft' && current && current.prints > 1)
+        showShot(shot === 1 ? current.prints : shot - 1);
+      else if (event.key === 'ArrowRight' && current && current.prints > 1)
+        showShot(shot === current.prints ? 1 : shot + 1);
+      else return;
+      event.preventDefault();
+    });
+  }
   drawer.addEventListener('close', () => {
     current = null;
   });
