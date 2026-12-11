@@ -240,6 +240,28 @@
   background: var(--dot-color);
 }
 
+/* Concluídos: Publicado or Recusado. */
+.card-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 3px 8px;
+  border: 2px solid var(--outcome-color);
+  color: var(--outcome-color);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.card-outcome::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--outcome-color);
+}
+
 .card-reason {
   padding-top: 10px;
   border-top: 2px dashed var(--color-bevel-light);

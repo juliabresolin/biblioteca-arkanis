@@ -73,15 +73,15 @@ A small grey "‹ Voltar" Minecraft button, a divider, then `Biblioteca › <Col
 
 - Breadcrumb, "Painel da biblioteca" and a lead; filter chips Todos / Livros novos / Problemas with counts.
 - Note: the screenshots stay with the team; the board only says how many were attached.
-- Four columns (Na fila, Em andamento, Concluído, Recusado) with a colored light and a count. Each card: tag ("Livro novo" or the problem type in its color), date, title, collection (or "Problema reportado"), "N prints anexados", "Enviado por" when there is a name; rejected cards show "Motivo da recusa" and never "Enviado por"; concluded ones link "Ler o livro ›" / "Ver a correção ›".
+- Four columns (Na fila, Em revisão, Em transcrição, Concluídos) with a colored light and a count. Each card: tag ("Livro novo" or the problem type in its color), date, title, collection (or "Problema reportado"), "N prints anexados", "Enviado por" when there is a name. In Concluídos a badge says **Publicado** (green) or **Recusado** (red); rejected cards show "Motivo da recusa" and never "Enviado por"; published ones link "Ler o livro ›" / "Ver a correção ›".
 - New submissions show up right away. Success panels of both forms link here.
 - Above the filters, a small "Área da equipe ›" link (padlock icon) to `/painel/admin`; Cloudflare Access asks for the login.
 
 ## Painel admin (`/painel/admin`)
 
 - Behind Cloudflare Access; `noindex`. Same columns with an ADMIN badge, "Ver painel público" and "Sair".
-- Cards drag between columns (touch: press and hold). Dragging to Recusado without a reason opens the drawer to ask for it.
-- Drawer: tag, title, sent date; Status (four buttons) and "Ocultar do painel público"; Motivo da recusa (only for Recusado, required); Prints (big view with arrows, thumbnails, opens full size); Dados do envio with the contact marked PRIVADO and "Apagar contato" (two clicks); link of the published book or fix; "Copiar Markdown" (new books) and "Salvar alterações"; Histórico; "Excluir card" (red, two clicks: deletes the card, its screenshots and history for good).
+- Cards drag between columns (touch: press and hold). Dropping a card into Concluídos publishes it; to reject, use the drawer (a reason is required).
+- Drawer: tag, title, sent date; Status (five buttons: Na fila, Em revisão, Em transcrição, Publicado, Recusado) and "Ocultar do painel público"; Motivo da recusa (only for Recusado, required); Prints (big view with arrows, thumbnails, opens full size); Dados do envio with the contact marked PRIVADO and "Apagar contato" (two clicks); link of the published book or fix; "Copiar Markdown" (new books) and "Salvar alterações"; Histórico; "Excluir card" (red, two clicks: deletes the card, its screenshots and history for good).
 
 ## Sobre o projeto (`/sobre`)
 

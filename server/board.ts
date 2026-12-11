@@ -1,9 +1,13 @@
 /*
   The /painel board: books sent through /contribuir (table submissions, "livro") and
-  problems reported through /reportar (table reports, "problema"), in four columns.
+  problems reported through /reportar (table reports, "problema"), in four columns:
+  Na fila → Em revisão → Em transcrição → Concluídos. A card in Concluídos was either
+  published (Publicado) or rejected (Recusado): each card has a "stage" (one of five) and
+  the column it sits in follows from it. Stages are stored as the D1 status values below,
+  so no table change was needed ("accepted" means: approved, being transcribed).
   - GET  /api/painel                         public cards (no contact, no screenshots)
   - GET  /api/admin/items                    every card with all its fields and history
-  - PATCH /api/admin/items/<kind>/<id>       status, reject reason, book link, hidden, contact
+  - PATCH /api/admin/items/<kind>/<id>       stage, reject reason, book link, hidden, contact
   - DELETE /api/admin/items/<kind>/<id>      the card, its screenshots and its history, for good
   - POST /api/admin/order                    a column's new order after a drag
   - GET  /api/admin/prints/<kind>/<id>/<n>   one screenshot, from the private R2 bucket
@@ -14,24 +18,31 @@ import type { Env } from './env';
 
 type Table = 'submissions' | 'reports';
 type Kind = 'livro' | 'problema';
-export type Column = 'fila' | 'andamento' | 'concluido' | 'recusado';
+export type Stage = 'fila' | 'revisao' | 'transcricao' | 'publicado' | 'recusado';
+export type Column = 'fila' | 'revisao' | 'transcricao' | 'concluido';
 
 const TABLE_OF: Record<Kind, Table> = { livro: 'submissions', problema: 'reports' };
 const KIND_OF: Record<Table, Kind> = { submissions: 'livro', reports: 'problema' };
-const COLUMN_OF: Record<string, Column> = {
+const STAGE_OF_STATUS: Record<string, Stage> = {
   new: 'fila',
-  reviewing: 'andamento',
-  accepted: 'andamento',
-  published: 'concluido',
+  reviewing: 'revisao',
+  accepted: 'transcricao',
+  published: 'publicado',
   rejected: 'recusado',
 };
-const STATUS_OF: Record<Column, string> = {
+const STATUS_OF: Record<Stage, string> = {
   fila: 'new',
-  andamento: 'reviewing',
-  concluido: 'published',
+  revisao: 'reviewing',
+  transcricao: 'accepted',
+  publicado: 'published',
   recusado: 'rejected',
 };
-const COLUMNS = Object.keys(STATUS_OF) as Column[];
+const STAGES = Object.keys(STATUS_OF) as Stage[];
+const COLUMNS: Column[] = ['fila', 'revisao', 'transcricao', 'concluido'];
+
+const stageOf = (status: unknown): Stage => STAGE_OF_STATUS[String(status)] ?? 'fila';
+const columnOf = (stage: Stage): Column =>
+  stage === 'publicado' || stage === 'recusado' ? 'concluido' : stage;
 
 const MAX_REASON = 500;
 const MAX_URL = 300;
@@ -79,15 +90,16 @@ async function loadRows(env: Env, table: Table, onlyVisible: boolean): Promise<R
 
 /** What anyone may see of a card. */
 function publicCard(table: Table, row: Row) {
-  const column = COLUMN_OF[String(row.status)] ?? 'fila';
+  const stage = stageOf(row.status);
   const base = {
     id: row.id,
     kind: KIND_OF[table],
-    column,
+    column: columnOf(stage),
+    stage,
     createdAt: row.created_at,
     prints: printCount(row),
-    rejectReason: column === 'recusado' ? (row.reject_reason ?? '') : '',
-    link: column === 'concluido' ? (row.book_url ?? '') : '',
+    rejectReason: stage === 'recusado' ? (row.reject_reason ?? '') : '',
+    link: stage === 'publicado' ? (row.book_url ?? '') : '',
   };
   return table === 'submissions'
     ? {
@@ -95,7 +107,7 @@ function publicCard(table: Table, row: Row) {
         title: row.titulo,
         collection: row.colecao,
         // A rejected card doesn't name who sent it (the name stays in the admin's details).
-        by: column === 'recusado' ? '' : (row.nome ?? ''),
+        by: stage === 'recusado' ? '' : (row.nome ?? ''),
       }
     : { ...base, title: row.livro, type: row.tipo, bookSlug: row.livro_slug ?? '' };
 }
@@ -136,8 +148,8 @@ async function adminItems(env: Env): Promise<Response> {
     link: row.book_url ?? '',
     updatedAt: row.updated_at,
     history: (historyOf.get(`${table}:${row.id}`) ?? []).map((h) => ({
-      from: h.from_status ? COLUMN_OF[String(h.from_status)] : null,
-      to: COLUMN_OF[String(h.to_status)],
+      from: h.from_status ? stageOf(h.from_status) : null,
+      to: stageOf(h.to_status),
       at: h.at,
     })),
   });
@@ -181,9 +193,9 @@ async function updateItem(env: Env, kind: Kind, id: string, request: Request) {
   }
 
   let statusChange: { from: string; to: string } | null = null;
-  if (body.column !== undefined) {
-    if (!COLUMNS.includes(body.column as Column)) return json({ error: 'invalid-column' }, 400);
-    const to = STATUS_OF[body.column as Column];
+  if (body.stage !== undefined) {
+    if (!STAGES.includes(body.stage as Stage)) return json({ error: 'invalid-stage' }, 400);
+    const to = STATUS_OF[body.stage as Stage];
     if (to === 'rejected' && !reason) return json({ error: 'reason-required' }, 400);
     if (to !== row.status) {
       set('status', to);
@@ -216,7 +228,11 @@ async function updateItem(env: Env, kind: Kind, id: string, request: Request) {
   return json({ ok: true });
 }
 
-/** A column's order after a drag: every card listed gets that column and its position. */
+/**
+  A column's order after a drag: every card listed gets that column and its position.
+  Dropped into Concluídos, a card that wasn't there yet is published (rejecting needs a
+  reason, so it is done in the drawer); one already there keeps Publicado or Recusado.
+*/
 async function reorder(env: Env, request: Request) {
   let body: { column?: unknown; items?: unknown };
   try {
@@ -229,7 +245,6 @@ async function reorder(env: Env, request: Request) {
   if (!Array.isArray(body.items) || body.items.length > 500)
     return json({ error: 'invalid-items' }, 400);
 
-  const to = STATUS_OF[column];
   const statements: D1PreparedStatement[] = [];
   for (const [position, item] of body.items.entries()) {
     const { kind, id } = (item ?? {}) as { kind?: Kind; id?: string };
@@ -238,9 +253,11 @@ async function reorder(env: Env, request: Request) {
     const row = await findRow(env, table, id);
     if (!row) return json({ error: 'not-found', id }, 404);
 
-    if (row.status !== to && !(column === 'andamento' && row.status === 'accepted')) {
-      if (to === 'rejected' && !row.reject_reason)
-        return json({ error: 'reason-required', id }, 400);
+    const stage = stageOf(row.status);
+    const target: Stage =
+      column === 'concluido' ? (columnOf(stage) === 'concluido' ? stage : 'publicado') : column;
+    const to = STATUS_OF[target];
+    if (row.status !== to) {
       statements.push(
         env.DB.prepare(
           `UPDATE ${table} SET status = ?, position = ?, updated_at = ? WHERE id = ?`,

@@ -3,13 +3,20 @@
   /api/painel or /api/admin/items and how a card is drawn. Everything that comes from a
   submission is set with textContent, never as HTML.
 */
-import { BOARD_COLUMNS, NEW_BOOK, REPORT_TYPES, type BoardColumn } from '@/data/board';
+import {
+  BOARD_STAGES,
+  NEW_BOOK,
+  REPORT_TYPES,
+  type BoardColumn,
+  type BoardStage,
+} from '@/data/board';
 import { collectionByKey, type CollectionKey } from '@/data/collections';
 
 export interface Card {
   id: string;
   kind: 'livro' | 'problema';
   column: BoardColumn;
+  stage: BoardStage;
   createdAt: string;
   prints: number;
   rejectReason: string;
@@ -21,7 +28,7 @@ export interface Card {
   bookSlug?: string;
 }
 
-export const columnOf = (key: string) => BOARD_COLUMNS.find((c) => c.key === key)!;
+export const stageOf = (key: string) => BOARD_STAGES.find((s) => s.key === key)!;
 
 export function tagOf(card: Card): { label: string; color: string } {
   if (card.kind === 'livro') return NEW_BOOK;
@@ -96,7 +103,15 @@ export function fillCard(
 
   root.append(top, title, whereEl);
 
-  if (card.column === 'recusado' && card.rejectReason) {
+  // In Concluídos: whether the book was published or rejected.
+  if (card.column === 'concluido') {
+    const stage = stageOf(card.stage);
+    const outcome = el('span', 'card-outcome', stage.label);
+    outcome.style.setProperty('--outcome-color', stage.color);
+    root.append(outcome);
+  }
+
+  if (card.stage === 'recusado' && card.rejectReason) {
     const reason = el('span', 'card-reason');
     reason.append(el('strong', '', 'Motivo da recusa: '), el('span', '', card.rejectReason));
     root.append(reason);
@@ -110,7 +125,7 @@ export function fillCard(
   if (card.by) meta.append(el('span', '', `Enviado por ${card.by}`));
   root.append(meta);
 
-  if (withLink && card.column === 'concluido' && card.link.startsWith('/')) {
+  if (withLink && card.stage === 'publicado' && card.link.startsWith('/')) {
     const link = el('a', 'card-link', card.kind === 'livro' ? 'Ler o livro ›' : 'Ver a correção ›');
     link.href = card.link;
     root.append(link);

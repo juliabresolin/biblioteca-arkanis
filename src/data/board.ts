@@ -1,15 +1,27 @@
 /*
-  The /painel board: its columns (each maps to a status in D1, see server/board.ts) and the
-  problem types of /reportar, shared by the form, the public board and the admin.
+  The /painel board: its columns, the five stages a card goes through (each maps to a
+  status in D1, see server/board.ts) and the problem types of /reportar, shared by the
+  form, the public board and the admin. Concluídos holds both outcomes: Publicado and
+  Recusado.
 */
 export const BOARD_COLUMNS = [
   { key: 'fila', label: 'Na fila', color: 'var(--color-text-muted)' },
-  { key: 'andamento', label: 'Em andamento', color: 'var(--color-arkanya-lilac)' },
-  { key: 'concluido', label: 'Concluído', color: 'var(--color-xp)' },
-  { key: 'recusado', label: 'Recusado', color: 'var(--color-arkanis-red-text)' },
+  { key: 'revisao', label: 'Em revisão', color: 'var(--color-arkanya-lilac)' },
+  { key: 'transcricao', label: 'Em transcrição', color: 'var(--color-collection-documents)' },
+  { key: 'concluido', label: 'Concluídos', color: 'var(--color-xp)' },
 ] as const;
 
 export type BoardColumn = (typeof BOARD_COLUMNS)[number]['key'];
+
+export const BOARD_STAGES = [
+  { key: 'fila', label: 'Na fila', color: 'var(--color-text-muted)' },
+  { key: 'revisao', label: 'Em revisão', color: 'var(--color-arkanya-lilac)' },
+  { key: 'transcricao', label: 'Em transcrição', color: 'var(--color-collection-documents)' },
+  { key: 'publicado', label: 'Publicado', color: 'var(--color-xp)' },
+  { key: 'recusado', label: 'Recusado', color: 'var(--color-arkanis-red-text)' },
+] as const;
+
+export type BoardStage = (typeof BOARD_STAGES)[number]['key'];
 
 export const REPORT_TYPES = [
   { value: 'digitacao', label: 'Erro de digitação', color: '#F2D04B' },

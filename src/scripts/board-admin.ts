@@ -1,20 +1,21 @@
 /*
   Admin board (/painel/admin): loads /api/admin/items, lets cards be dragged between
-  columns (SortableJS; saved with /api/admin/order) and opens a drawer with everything
-  about a card: status, reject reason, screenshots, fields, book link, Markdown for a new
+  columns (SortableJS; saved with /api/admin/order; dropped into Concluídos a card is
+  published) and opens a drawer with everything about a card: stage (Na fila, Em revisão,
+  Em transcrição, Publicado or Recusado), reject reason, screenshots, fields, book link, Markdown for a new
   book and the history. Every change goes through the Worker (server/board.ts), which
   checks the Cloudflare Access token. Submitted text is only ever set with textContent.
 */
 import Sortable from 'sortablejs';
-import { REPORT_TYPES, type BoardColumn } from '@/data/board';
+import { REPORT_TYPES, type BoardColumn, type BoardStage } from '@/data/board';
 import { collectionByKey, type CollectionKey } from '@/data/collections';
-import { columnOf, fillCard, formatDate, tagOf, type Card } from './board-shared';
+import { fillCard, formatDate, stageOf, tagOf, type Card } from './board-shared';
 
 interface AdminCard extends Card {
   fields: Record<string, string | number | null>;
   hidden: boolean;
   updatedAt: string | null;
-  history: { from: BoardColumn | null; to: BoardColumn; at: string }[];
+  history: { from: BoardStage | null; to: BoardStage; at: string }[];
 }
 
 const page = document.querySelector<HTMLElement>('[data-admin-page]');
@@ -30,7 +31,7 @@ if (page && drawer) {
 
   // Drawer state
   let current: AdminCard | null = null;
-  let chosen: BoardColumn = 'fila';
+  let chosen: BoardStage = 'fila';
   let shot = 1;
   let clearArmed = false;
   let deleteArmed = false;
@@ -68,7 +69,7 @@ if (page && drawer) {
           button.setAttribute('aria-label', `Abrir “${card.title}”`);
           fillCard(button, card, { withLink: false, heading: false });
           // The forms promise the contact is deleted once the item is closed.
-          if ((card.column === 'concluido' || card.column === 'recusado') && card.fields.contato) {
+          if (card.column === 'concluido' && card.fields.contato) {
             const flag = document.createElement('span');
             flag.className = 'card-hidden-flag';
             flag.textContent = 'Contato ainda guardado';
@@ -132,15 +133,6 @@ if (page && drawer) {
         const card = find(item.dataset.kind!, item.dataset.id!);
         if (!card) return;
 
-        // Rejecting needs a reason: put the card back and ask for it in the drawer.
-        if (target === 'recusado' && !card.rejectReason && card.column !== 'recusado') {
-          render();
-          openDrawer(card, 'recusado');
-          showMessage('Escreva o motivo da recusa e salve para mover o card para Recusado.');
-          q<HTMLTextAreaElement>('[data-d-reason]').focus();
-          return;
-        }
-
         const items = Array.from(event.to.children, (li) => ({
           kind: (li as HTMLElement).dataset.kind,
           id: (li as HTMLElement).dataset.id,
@@ -169,12 +161,12 @@ if (page && drawer) {
     message.classList.toggle('is-error', isError);
   }
 
-  function setColumn(column: BoardColumn) {
-    chosen = column;
-    for (const button of drawer!.querySelectorAll<HTMLButtonElement>('[data-d-column]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.dColumn === column));
+  function setStage(stage: BoardStage) {
+    chosen = stage;
+    for (const button of drawer!.querySelectorAll<HTMLButtonElement>('[data-d-stage]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.dStage === stage));
     }
-    q('[data-d-reason-wrap]').hidden = column !== 'recusado';
+    q('[data-d-reason-wrap]').hidden = stage !== 'recusado';
   }
 
   function showShot(n: number) {
@@ -256,8 +248,8 @@ if (page && drawer) {
     const list = q('[data-d-history]');
     const items = [...card.history].reverse().map((entry) => {
       const li = document.createElement('li');
-      const from = entry.from ? columnOf(entry.from).label : '—';
-      li.textContent = `${formatDate(entry.at, true)} · ${from} → ${columnOf(entry.to).label}`;
+      const from = entry.from ? stageOf(entry.from).label : '—';
+      li.textContent = `${formatDate(entry.at, true)} · ${from} → ${stageOf(entry.to).label}`;
       return li;
     });
     const sent = document.createElement('li');
@@ -265,7 +257,7 @@ if (page && drawer) {
     list.replaceChildren(...items, sent);
   }
 
-  function openDrawer(card: AdminCard, column: BoardColumn = card.column) {
+  function openDrawer(card: AdminCard, stage: BoardStage = card.stage) {
     current = card;
     const tag = tagOf(card);
     const tagEl = q('[data-d-tag]');
@@ -274,7 +266,7 @@ if (page && drawer) {
     q('[data-d-title]').textContent = card.title;
     q('[data-d-sent]').textContent = `Enviado em ${formatDate(card.createdAt, true)}`;
 
-    setColumn(column);
+    setStage(stage);
     q<HTMLInputElement>('[data-d-hidden]').checked = card.hidden;
     q<HTMLTextAreaElement>('[data-d-reason]').value = card.rejectReason;
 
@@ -311,8 +303,8 @@ if (page && drawer) {
       card.kind === 'livro' ? 'Link do livro publicado' : 'Link da correção';
     q('[data-d-link-hint]').textContent =
       card.kind === 'livro'
-        ? 'Vira o botão “Ler o livro” quando o card estiver em Concluído. Use um endereço do site, como /livros/nome-do-livro.'
-        : 'Vira o botão “Ver a correção” quando o card estiver em Concluído.';
+        ? 'Vira o botão “Ler o livro” quando o card estiver como Publicado. Use um endereço do site, como /livros/nome-do-livro.'
+        : 'Vira o botão “Ver a correção” quando o card estiver como Publicado.';
     q('[data-d-markdown]').hidden = card.kind !== 'livro';
 
     fillHistory(card);
@@ -322,9 +314,9 @@ if (page && drawer) {
     if (!drawer!.open) drawer!.showModal();
   }
 
-  for (const button of drawer.querySelectorAll<HTMLButtonElement>('[data-d-column]')) {
+  for (const button of drawer.querySelectorAll<HTMLButtonElement>('[data-d-stage]')) {
     button.addEventListener('click', () => {
-      setColumn(button.dataset.dColumn as BoardColumn);
+      setStage(button.dataset.dStage as BoardStage);
       if (chosen === 'recusado') q<HTMLTextAreaElement>('[data-d-reason]').focus();
     });
   }
@@ -358,7 +350,7 @@ if (page && drawer) {
       await api(`/api/admin/items/${current.kind}/${current.id}`, {
         method: 'PATCH',
         body: JSON.stringify({
-          column: chosen,
+          stage: chosen,
           rejectReason: reason,
           link: q<HTMLInputElement>('[data-d-link]').value,
           hidden: q<HTMLInputElement>('[data-d-hidden]').checked,

@@ -72,4 +72,4 @@ npx wrangler dev                        # http://localhost:8787/painel/admin
 
 ## Reviewing submissions
 
-On `/painel/admin`: drag cards between the columns or open one to see its screenshots and change it. Rejecting needs a reason (shown on the public board). When an item is closed, answer the person if they left a contact, then use "Apagar contato", as promised on the forms; the admin flags closed cards that still hold one.
+On `/painel/admin`: drag cards between the columns (Na fila → Em revisão → Em transcrição → Concluídos; dropping into Concluídos publishes) or open one to see its screenshots and change it. Rejecting is done in the drawer and needs a reason (shown on the public board). When an item is closed, answer the person if they left a contact, then use "Apagar contato", as promised on the forms; the admin flags closed cards that still hold one.
