@@ -41,7 +41,7 @@
     "ACCESS_TEAM_DOMAIN": "https://misty-fire-a4d5.cloudflareaccess.com",
     "ACCESS_AUD": "53c9bfeb8c3008dec50ee5b5eb74113d327618d45fa9bcc8f49084b2ea8303dc",
     // Names in the admin's history of moves: "email=Name", comma-separated.
-    "ADMIN_NAMES": "juliabresolin2@gmail.com=Julia",
+    "ADMIN_NAMES": "juliabresolin2@gmail.com=Julia, marinamemoria78@gmail.com=Mari",
   },
   "observability": {
     "enabled": true,
